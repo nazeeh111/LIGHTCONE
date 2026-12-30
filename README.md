@@ -8,11 +8,14 @@ LIGHTCONE is a local, open-source research engine for three-dimensional physical
 
 ![Simulated electric field above the 441-tile antenna at 30 GHz](docs/field.png)
 
+[Programming guide](docs/api.md) · [Numerical guarantees](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md) · [Design research](docs/landscape.md)
+
 ## Check one result without installing the engine
 
-Use Python 3.11 or later. The three commands below use only the standard library.
+Use Python 3.11 or later. The commands below use only the standard library.
 
 ```sh
+python3 tools/audit_results.py
 python3 tools/verify_lattice.py examples/bulk.json results/bulk-proof.json
 python3 tools/verify_budget.py examples/bulk.json results/cooling.json
 python3 tools/verify_spectral.py examples/crystal.json results/crystal-proof.json
@@ -47,6 +50,13 @@ The [published substrate case](https://github.com/ACME-Lab-Stanford/PNGF/tree/a3
 A follow-up search reduced the five-point objective from 98.67 to 73.58. Reflection worsened at two design frequencies. The [41-point spectrum](results/spectrum.json) gives the tradeoffs. The [family benchmark](results/family-benchmark.json) compares the entire 4,096-layout family after Green precomputation. Evaluation was 14.43 times faster than the faster independent factorization baseline, or 9.85 times with common conditioning included. These ratios do not include generating the underlying Green operator.
 
 Read the [run record](results/antenna.json), [independent replay](results/replay.json), [surface checks](results/field-checks.json) and [verification scope](docs/certificates.md). Physical model error, mesh error and measurement uncertainty require separate evidence. The metal patterns have not been manufactured. Apple GPU execution is optional and has not been validated on this host.
+
+## Technical reports
+
+1. [A surface compiler for repeated three-dimensional antenna design](papers/01-surface.md)
+2. [Compiling alternative futures and checking the winner](papers/02-futures.md)
+3. [A local certificate for an unscreened thermal lattice](papers/03-lattice.md)
+4. [When a converging mesh solves the wrong material](papers/04-spectral.md)
 
 ## License
 

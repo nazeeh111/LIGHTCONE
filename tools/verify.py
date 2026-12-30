@@ -1,0 +1,74 @@
+"""Replay any portable thermal or continuum evidence with the Python standard library."""
+
+import argparse
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+if __package__:
+    from . import verify_budget, verify_heat, verify_lattice, verify_spectral
+else:
+    import verify_budget
+    import verify_heat
+    import verify_lattice
+    import verify_spectral
+
+HANDLERS = {
+    "lightcone.heat-evidence/1": verify_heat.verify,
+    "lightcone.sparse-heat-evidence/1": verify_lattice.verify,
+    "lightcone.spectral-evidence/1": verify_spectral.verify,
+    "lightcone.budget/1": verify_budget.verify,
+}
+
+
+def replay(receipt, world=None):
+    if "schema" not in receipt and "evidence" in receipt:
+        receipt = receipt["evidence"]
+    check = HANDLERS.get(receipt["schema"])
+    if check is None:
+        raise ValueError("not a supported evidence file")
+    data = receipt["world"] if world is None else world
+    claim = check(data, receipt)
+    result = dict(
+        binding="embedded input only" if world is None else "independent input matched",
+        law=data["law"],
+        status=claim.get("status", "certified"),
+        checked=claim,
+    )
+    if "center" in claim and claim["radius"] is not None:
+        mid = Fraction(claim["center"])
+        radius = Fraction(claim["radius"])
+        lo = math.nextafter(float(mid - radius), -math.inf)
+        hi = math.nextafter(float(mid + radius), math.inf)
+        if math.isfinite(lo) and math.isfinite(hi):
+            result["display_interval"] = [lo, hi]
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("receipt", type=Path)
+    p.add_argument("--world", type=Path, help="pin a separately supplied experiment")
+    args = p.parse_args()
+    try:
+        world = json.loads(args.world.read_text()) if args.world else None
+        result = replay(json.loads(args.receipt.read_text()), world)
+        print(json.dumps(result, indent=2, allow_nan=False))
+        return 0 if result["status"] == "certified" else 2
+    except (
+        ArithmeticError,
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        AttributeError,
+    ) as exc:
+        print(json.dumps(dict(status="invalid", error=str(exc))), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

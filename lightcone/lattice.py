@@ -13,6 +13,7 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import product
 from math import comb, factorial, isqrt, prod
+
 import numpy as np
 
 SPLIT = 64
@@ -145,7 +146,7 @@ def _kernel(r):
 
 def green(displacement):
     """Proved lower and upper endpoints of the infinite-space unit Green entry."""
-    if len(displacement) != 3 or any(type(v) != int for v in displacement):
+    if len(displacement) != 3 or any(type(v) is not int for v in displacement):
         raise ValueError("expected three integer offsets")
     r = tuple(sorted(map(abs, displacement)))
     if r[2] > LIMIT:
@@ -155,7 +156,7 @@ def green(displacement):
 
 
 def _point(x, shape=None):
-    if type(x) not in (tuple, list) or len(x) != 3 or any(type(z) != int for z in x):
+    if type(x) not in (tuple, list) or len(x) != 3 or any(type(z) is not int for z in x):
         raise ValueError("expected three integer coordinates")
     if shape and any(not 0 <= i < n for i, n in zip(x, shape)):
         raise ValueError("coordinate outside the grid")
@@ -163,11 +164,11 @@ def _point(x, shape=None):
 
 
 def _ports(rows, shape, sink):
-    if type(rows) != list or len(rows) > 64:
+    if type(rows) is not list or len(rows) > 64:
         raise ValueError("use at most 64 sparse sites per field")
     out = {}
     for row in rows:
-        if set(row) != {"at", "value"} or type(row["value"]) != int:
+        if set(row) != {"at", "value"} or type(row["value"]) is not int:
             raise ValueError("expected an integer coefficient at a point")
         x = _point(row["at"], shape)
         val = row["value"]
@@ -199,13 +200,13 @@ def _envelope(points, region):
     """Compare a monopole sum to a first-moment estimate at the same wall."""
     if not points:
         return Q(0), Q(0)
-    l, h = region
+    left, h = region
     low = tuple(map(min, zip(*points)))
     high = tuple(map(max, zip(*points)))
-    r = _gap(low, high, l, h)
+    r = _gap(low, high, left, h)
     simple = Q(0)
     for p, q in points.items():
-        d = _gap(p, p, l, h)
+        d = _gap(p, p, left, h)
         simple += abs(q) * (Q(7, 12 * d) if d else Q(5, 4))
     if not r:
         return simple, simple
@@ -248,6 +249,8 @@ class Lattice:
             if any(not a < b <= n for a, b, n in zip(lo, hi, shape)):
                 raise ValueError("invalid passive-loss region")
             zones.append((lo, tuple(v - 1 for v in hi)))
+        if type(doc["tolerance"]) not in (str, int):
+            raise ValueError("exact tolerance requires an integer or quoted rational")
         tol = Q(str(doc["tolerance"]))
         if tol < 0:
             raise ValueError("nonnegative tolerance required")
@@ -289,9 +292,9 @@ class Lattice:
         return [int(round(float(x) * 2**56)) for x in v]
 
     def check(self, faces, nums):
-        if len(faces) != 3 or any(type(x) != int or abs(x) > 1 for x in faces):
+        if len(faces) != 3 or any(type(x) is not int or abs(x) > 1 for x in faces):
             raise ValueError("choose zero or one grounded face on each axis")
-        if len(nums) != len(self.sinks) or any(type(v) != int for v in nums):
+        if len(nums) != len(self.sinks) or any(type(v) is not int for v in nums):
             raise ValueError("one dyadic witness per sink")
         trial = {p: Q(n, 2**56) for p, n in zip(self.sinks, nums)}
         drives = dict(self.sources)

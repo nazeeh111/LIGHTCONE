@@ -1,6 +1,7 @@
 [build-system]
-requires = ["setuptools>=77", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = []
+build-backend = "binary_wheel"
+backend-path = ["tools"]
 
 [project]
 name = "lightcone-engine"
@@ -21,11 +22,8 @@ paper = ["reportlab>=4", "pypdf>=5", "matplotlib>=3.9", "fonttools>=4"]
 lightcone = "lightcone.__main__:main"
 lc = "lightcone.__main__:main"
 
-[tool.setuptools]
-packages = ["lightcone"]
-
-[tool.setuptools.package-data]
-lightcone = ["web/*.html", "web/*.css", "web/*.js", "web/*.svg", "web/*.ttf", "web/*.txt", "web/*.json"]
+[project.urls]
+Repository = "https://github.com/nazeeh111/LIGHTCONE"
 
 [tool.pytest.ini_options]
 addopts = "-p no:cacheprovider"
@@ -36,3 +34,11 @@ markers = ["archive: requires a full local Green archive"]
 target-version = "py311"
 line-length = 100
 exclude = ["work", "build", "dist", "reviews", ".venv", ".taste-skill"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "RUF022", "B023"]
+
+[tool.ruff.lint.per-file-ignores]
+# The runner times imports. The figure generator configures its noninteractive backend before pyplot.
+"tools/reproduce.py" = ["E402"]
+"tools/figures.py" = ["E402"]

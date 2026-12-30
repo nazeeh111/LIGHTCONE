@@ -4,11 +4,12 @@ import copy
 import json
 from fractions import Fraction as Q
 from pathlib import Path
+
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import spsolve
 
-from lightcone.lattice import Lattice, green, solve_lattice
+from lightcone.lattice import Lattice, solve_lattice
 from lightcone.meter import Meter
 from tools.verify_lattice import verify
 
@@ -86,7 +87,7 @@ def main():
     ):
         raise ValueError("rebuild results/bulk-proof.json first")
     print("verified", cold, verify_time, flush=True)
-    l = Lattice.parse(w)
+    lattice = Lattice.parse(w)
     reference = list(materialized(w))
     tests = {}
     for name, low in [
@@ -123,12 +124,12 @@ def main():
 
     counts = []
     ranked = []
-    coord = tuple(l.sinks)
+    coord = tuple(lattice.sinks)
     faces = receipt["witness"]["faces"]
     m.reset()
     for i in range(1, 65):
         for j in range(1, 65):
-            v = replace(l, sinks=dict(zip(coord, (i, j))))
+            v = replace(lattice, sinks=dict(zip(coord, (i, j))))
             trial = v.propose(faces)
             claim = v.check(faces, trial)
             r = Q(claim["radius"])
@@ -146,7 +147,7 @@ def main():
         raise ArithmeticError("winner changed")
     report["sweep"] = dict(
         count=len(ranked),
-        certified=sum(x[1] <= l.tolerance for x in ranked),
+        certified=sum(x[1] <= lattice.tolerance for x in ranked),
         radius_max=max(counts),
         minimum=float(value),
         sink_strength=[a, b],

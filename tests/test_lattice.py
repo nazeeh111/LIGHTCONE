@@ -1,11 +1,12 @@
 import copy
-from fractions import Fraction as F
 import json
+from fractions import Fraction as F
 from pathlib import Path
+
 import pytest
 
 from lightcone import Lattice, green, run
-from lightcone.lattice import walks, solve_lattice
+from lightcone.lattice import solve_lattice, walks
 from tools.verify_lattice import counts, endpoints, verify
 
 

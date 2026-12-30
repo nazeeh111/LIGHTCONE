@@ -12,7 +12,7 @@ On the rectangular box with side lengths Lᵢ, set tᵢ = xᵢ / Lᵢ. Prescribe
 
     −div(K grad u) + (a + ∑ bₕ cₕ) u = ∑ fₖ sₖ.
 
-The inputs are finite rational descriptions. The quantity is u(p) in relative coordinates or its derivative with respect to a cosine amplitude. The source and coefficients are exact descriptions of this continuum problem. Converting a measured field to these data needs its own error budget.
+The inputs are finite rational descriptions. Encode noninteger values as quoted decimal strings or fractions. Bare JSON decimals are rejected to prevent rounding a probe onto a node before checking. The quantity is u(p) in relative coordinates or its derivative with respect to a cosine amplitude. The source and coefficients are exact descriptions of this continuum problem. Converting a measured field to these data needs its own error budget.
 
 [Adaptive Fourier-Galerkin methods](https://arxiv.org/abs/1201.5648) and [dynamic marking](https://arxiv.org/abs/1511.00233) motivate selecting new basis functions by residual. Here the special structure is a sparse, signed shift graph, an observation-dependent invariant subspace and an a posteriori coefficient-sum bound. This implementation does not require quadrature, a sampled coefficient field, or a dense box of modes through the largest index.
 
@@ -35,9 +35,9 @@ For a rational probe, reduce the arguments to the first quadrant. Use exact sign
 
 If pᵢ has reduced denominator d and every nonzero cosine amplitude shifts the ith component by a multiple of d, the subspace with kᵢ divisible by d is invariant under B, D⁻¹ and the inverse series. Every mode in that subspace is zero at p. An entire source component in that subspace may be deleted when evaluating u(p). The bound in Section 1 then concerns the solution with these invisible components removed. The original solution has the same value at the probe, though its field may be very different.
 
-For the derivative with respect to bₕ, set C to multiplication by cₕ. The tangent w satisfies (D+B)w = −Cu. An omitted source sector is removable only when **the derivative shift also preserves its node**. Apply the first test to v, then to a candidate z for w with right-hand side −Cv. An additional (E_num + E_disc)/δ bounds the use of v in place of u because ‖C‖ ≤ 1. This separates the tangent algebra and tail errors while preserving their provenance.
+For the derivative with respect to bₕ, set C to multiplication by cₕ. The tangent w satisfies (D+B)w = −Cu. The present test can safely discard a source sector when **the derivative shift also preserves its node**. This condition is sufficient. Other cancellations can also remove a contribution, for example when every surviving shifted term vanishes on a different axis. Apply the first test to v, then to a candidate z for w with right-hand side −Cv. An additional (E_num + E_disc)/δ bounds the use of v in place of u because ‖C‖ ≤ 1. This separates the tangent algebra and tail errors while preserving their provenance.
 
-A new query first rechecks the prior vector. If the new bound fails, the proposal may reuse a factorization only when the operator and kept index set agree. Otherwise an unconstrained sparse LU solve proposes coefficients. Missing neighbours are added in order of decreasing preconditioned residual, with a target of 80% of the current frontier mass and a growth cap. The mode budget, lost dominance or an exhausted attainable precision leads to an unresolved result.
+A new query first rechecks the prior vector. If the new bound fails, the proposal may reuse a factorization only when the operator and kept index set agree. Otherwise an unconstrained sparse LU solve proposes coefficients. Missing neighbours are added in order of decreasing preconditioned residual, with a target of 80% of the current frontier mass and a growth cap. An exhausted mode budget or attainable precision can leave an unresolved result. A failed dominance test raises ArithmeticError in Python. The CLI reports this as unresolved and exits with code 2.
 
 ## 3. Uncertainty outside the computation
 
@@ -53,7 +53,7 @@ The [input](../examples/crystal.json) uses L = (1, 3/2, 1), K = (1, 6/5, 3/4), a
 | Derivative, new odd harmonic | 81 | −0.009365137228692848 | 2.108 × 10⁻¹¹ |
 | Physical point, illustrative assumptions | 6 | 0.29345594503044226 | 3.540 × 10⁻⁴ |
 
-Radii in this table are rounded up to the displayed precision. A centered perturbation of size 10⁻⁴, using point enclosures below 10⁻¹³, differed from the derivative center by 2.98 × 10⁻¹². The calculation under physical assumptions resolved a tolerance of 4 × 10⁻⁴ and declined 10⁻¹⁰. The [exact value witness](../results/crystal-proof.json), [derivative witness](../results/tangent-proof.json) and [timings](../results/crystal.json) are available.
+Radii in this table are rounded up to the displayed precision. A centered perturbation of size 10⁻⁴, using point enclosures below 10⁻¹³, differed from the derivative center by 2.98 × 10⁻¹². This compares centers only. Dividing the two point radii by the span gives a combined uncertainty near 9.14 × 10⁻¹⁰ before accounting for the secant approximation. The calculation under physical assumptions resolved a tolerance of 4 × 10⁻⁴ and declined 10⁻¹⁰. The [exact value witness](../results/crystal-proof.json), [derivative witness](../results/tangent-proof.json) and [timings](../results/crystal.json) are available.
 
 | x intervals | Interior unknowns | Grid probe | After second-order extrapolation |
 |---:|---:|---:|---:|

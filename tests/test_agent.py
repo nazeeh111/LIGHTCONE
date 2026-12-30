@@ -1,0 +1,66 @@
+"""Exercise the actual line protocol in a fresh process, including rejected requests."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+
+def run(lines, *options):
+    process = subprocess.run(
+        [sys.executable, "-B", "-m", "lightcone", "agent", *options],
+        input="".join(x + "\n" if isinstance(x, str) else json.dumps(x) + "\n" for x in lines),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    rows = [json.loads(line) for line in process.stdout.splitlines()]
+    assert len(rows) == len(lines)
+    return rows
+
+
+def test_line_protocol_recovers_and_reuses():
+    world = json.loads(Path("examples/crystal.json").read_text())
+    case = dict(op="run", world=world)
+    answers = run(
+        [
+            {"op": "list"},
+            "invalid",
+            case,
+            case,
+            {"op": "reset"},
+            case,
+            {"op": "family", "code": 1},
+            {"op": "list", "extra": True},
+            {"op": "plan", "world": world},
+        ]
+    )
+    assert [r["ok"] for r in answers] == [True, False, True, True, True, True, False, False, True]
+    assert answers[3]["result"]["evidence"]["steps"][0]["action"] == "recheck"
+    assert answers[5]["result"]["evidence"]["steps"][0]["action"] == "factor"
+    assert answers[-1]["result"]["law"] == "sine_diffusion"
+
+
+@pytest.mark.archive
+def test_family_commands_and_malformed_input():
+    path = Path("dist/LIGHTCONE-family.npz")
+    if not path.exists():
+        pytest.skip("install the optional family archive")
+    rows = run(
+        [
+            dict(op="family", code=1802, indices=[3]),
+            dict(op="estimate", code=1802, ghz=25.85693),
+            dict(op="family", code=True),
+            dict(op="family", code=0, indices=[]),
+            dict(op="family", code=1046, indices=[20], sheet=0.12),
+        ],
+        "--family",
+        str(path),
+    )
+    assert [r["ok"] for r in rows] == [True, True, False, False, True]
+    assert abs(rows[0]["result"]["observations"][0]["reflection_db"] + 6.01245272) < 1e-7
+    assert abs(rows[1]["result"]["reflection_db"] + 5.93898026) < 1e-7
+    assert rows[1]["result"]["status"] == "estimate"
+    assert rows[4]["result"]["observations"][0]["residual"] < 1e-10

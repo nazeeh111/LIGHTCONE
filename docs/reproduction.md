@@ -1,0 +1,147 @@
+# Reproduce an observation or a benchmark
+
+All commands run from a LIGHTCONE source checkout. The reader can stop after any section. The first two sections need no numeric cache. Retain the supplied result files as historical records. Use a separate checkout for full regeneration because the research runners write new observations into `results/`.
+
+## Audit an inference with plain Python
+
+These checks need only Python 3.11 or later. The individual checkers use unbounded integers and rational numbers. A fraction such as `3/100000` denotes three divided by one hundred thousand. Every explicit uncertainty value is a bound, with omitted contributions represented by null.
+
+```sh
+python3 tools/audit_results.py
+python3 tools/verify_heat.py examples/heat.json results/heat-proof.json
+python3 tools/verify_lattice.py examples/bulk.json results/bulk-proof.json
+python3 tools/verify_budget.py examples/bulk.json results/cooling.json
+python3 tools/verify_spectral.py examples/crystal.json results/crystal-proof.json
+python3 tools/verify_spectral.py examples/crystal-tangent.json results/tangent-proof.json
+```
+
+The first witness covers a fixed integer lattice. The next two use an implicit cubic lattice and compare all positive integer splits of a 65-unit budget. The last two cover a continuous sine-series equation and an observation derivative. A successful checker verifies a stated conclusion under its mathematical assumptions. Each checker accepts a world supplied separately, so changing the question cannot silently reuse an answer.
+
+## Build and smoke-test the runtime
+
+Use Python 3.11+, NumPy 2, SciPy 1.14+, make and a C++20 compiler. Development tests also use pytest, Node and, for proofs, Lean 4.36.0. Swift and the Metal smoke test are optional on macOS. The numerical runtime has no service dependency.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install numpy scipy pytest
+make
+./lc doctor
+make native-test
+python -m pytest -q
+python -m examples.notebook
+make web-test
+sh proofs/check.sh
+```
+
+Set `LEAN` to the absolute path of the Lean executable if it is outside PATH. The proof driver writes compiled objects only under `build/proofs`. Compare axiom listings with [the recorded output](../results/lean.txt). The examples import only the Lean standard library and the local proof files. For the Swift bridge, run `make swift-test`. For a visible Metal device run `make build/check-metal && ./build/check-metal`. Exit 2 from this last program means that a usable device or pipeline was unavailable. No GPU performance result is claimed.
+
+Open `lightcone/web/index.html` from the checkout. Running `make lab` creates a self-contained `dist/LIGHTCONE.html` from the same data. To replay every JavaScript solve for all layouts at all five design frequencies, run `node tests/browser-solver.cjs --full`. The test compares computed responses with the saved numerical reference. The JavaScript tests do not test a browser's layout or GPU.
+
+### Package for another local environment
+
+```sh
+python -m pip wheel --no-index --no-deps --wheel-dir dist .
+python -m pip install dist/lightcone_engine-*.whl
+lightcone doctor
+make sdist
+```
+
+The no-index flag applies to building the package. Installation needs NumPy and SciPy. Supplying an offline wheelhouse or a prepared environment avoids any dependency download. The PEP 517 backend and direct wheel command build the same C ABI libraries. Wheels are platform-specific. Rebuild from source on other systems. Numerical libraries may use different pivot choices. Archive digests are stricter than numerical agreement.
+
+## Choose a storage budget
+
+The [storage guide](storage.md) describes the two optional data sets. A new 41-frequency portable band needs about 23.2 MB for the final file. With an existing downloaded family on disk, run
+
+```sh
+./lc family LIGHTCONE-family.npz --code 1802
+./lc family LIGHTCONE-family.npz --code 1802 --estimate-ghz 25.85693
+./lc family LIGHTCONE-family.npz --ceiling-db -10
+```
+
+The first returns a worst sample near −6.01245 dB at 25.75 GHz. The second is an estimate from an interpolated response. The independent [new-frequency solve](../results/broadband.json) checked that point at approximately 25.85693 GHz. The third searches 4,096 layouts and picks code 605 among 2,366 eligible layouts. Scores in this command are means, while the five-point reference search reports a sum. The CLI requires the binary64 archive. The browser's dense sweep uses separately checked display precision.
+
+## Check the exact five-frequency projections
+
+[Download the data tag](https://github.com/nazeeh111/LIGHTCONE/archive/refs/tags/operators-v1.zip) and extract it next to the engine. Its `greens` directory contains five pairs of NumPy arrays and JSON metadata. Use the data directory's `SHA256SUMS` for file integrity. The [branch and tag](storage.md) serve different purposes. Only the full projection contains the bytes required here.
+
+```sh
+export PYTHONPATH="$PWD"
+DATA=../LIGHTCONE-operators-v1/greens
+python tools/verify_projection.py --archive "$DATA" --output build/point.json
+python tools/verify_projection.py --archive "$DATA" --discovery results/discovery.json --output build/followup.json
+python tools/replay.py --archive "$DATA" --output build/replay.json
+python tools/bench_family.py --archive "$DATA" --output build/benchmark.json
+python tools/certify_winner.py --archive "$DATA" --output build/decision.json
+python tools/certify_family.py --archive "$DATA" --output build/all-intervals.json
+python tools/ephemeral.py --archive "$DATA"
+```
+
+The point checks trust the stored G and L entries and independently construct the conductor mask. The playback uses fresh LAPACK solutions for every accepted and rejected proposal. The threaded LU comparison and the sequential LAPACK comparison start with the same fixed-metal Schur complement as the tree. The full interval table charges every leaf. The shorter checker uses the laboratory's proposed order only to choose which terms to evaluate first. The last command checks a fresh volume reconstruction while preserving the archived projection.
+
+## Recreate the multiscale material test
+
+The [artificial material](../examples/crystal.json) has 2,048 periods across one axis. It is a dimensionless example with prescribed coefficients, without calibration to a specific substance.
+
+```sh
+./lc run examples/crystal.json --evidence-only -o build/crystal.json
+python tools/verify_spectral.py examples/crystal.json build/crystal.json
+PYTHONPATH=. python tools/spectral_bench.py
+```
+
+The full runner updates the tangent input and its witness and expects the saved nominal receipt to be reproducible. On a different BLAS implementation first run the nominal command with `-o results/crystal-proof.json` in the separate regeneration checkout. The finite differences use nodal coefficients at nested grid points and an independently evaluated stencil residual. They are an aliasing stress test.
+
+## Historical full antenna run
+
+For the original five-frequency measurement use an empty archive. Allow about 1.80 GB for reconstruction data. These scripts deliberately keep more intermediates than the compact product interface.
+
+```sh
+mkdir -p work
+export PYTHONPATH="$PWD"
+python tools/reproduce.py --cold --archive work/greens --output results/antenna.json
+python tools/discover.py --compare
+python tools/fields.py
+python tools/bench_family.py
+python tools/replay.py
+python tools/verify_projection.py
+python tools/verify_projection.py --discovery results/discovery.json --output results/discovery-certificates.json
+python tools/certify_family.py
+python tools/labdata.py --saved
+python tools/certify_winner.py
+```
+
+The first run uses the exact 111 × 111 × 101 substrate setup. It checks the released layout only after the search. Failure of the terminal map comparison or the 24 GB target exits nonzero. Fresh fields are checked against independently written discrete curls and a separate far-field integration. To test symmetry-breaking edits with an extra pair of operators run `python tools/asymmetric.py`. For matched numerical settings compare operator differences, residuals and decisions before interpreting time. The [second cold-build comparison](../results/recompile.json) shows that bitwise identities are not guaranteed even on the same host.
+
+### Additional frequency study
+
+The following runs can add about 3 GB of projected matrices and can take hours. The [streamed alternative](storage.md) avoids these caches for normal family construction. A fresh study should have no preexisting broadband, sensitivity or off-grid reports at its chosen output paths. The scripts that support resumption check the available prior results.
+
+```sh
+export PYTHONPATH="$PWD"
+python tools/spectrum.py
+python tools/atlas.py
+python tools/sensitivity.py
+python tools/hidden_peak.py
+python tools/compact.py
+python tools/band_samples.py
+python tools/broadband.py --output build/new-broadband.json
+```
+
+The check of the original 36 additional frequencies compares the same two layouts without retraining. The next study uses the original 41 outputs in development and ten additional test frequencies. Times in [the atlas](../results/atlas.json) and [broadband study](../results/broadband.json) include explicitly labeled training, evaluation and verification stages. Read [the study](../papers/02-futures.md) for the distinctions.
+
+## Other tests and examples
+
+```sh
+export PYTHONPATH="$PWD"
+python tools/waves.py
+python tools/heat_bench.py
+python tools/lattice_bench.py
+python tools/lattice_budget.py
+python tools/domains.py --archive ../LIGHTCONE-operators-v1/greens
+```
+
+The last runner needs a 30 GHz projection for the feedback loop. The wave test checks the cone against unpruned responses, a nonlinear batch against six direct trajectories and sensitivities against a directional difference. The screened heat runner tests inexact proposal schedules, nonlocal changes, variable coefficients and a loss against the full sine solver. The bulk-lattice runner compares the analytical enclosure with six explicitly assembled small systems, including signed drives and a sink of strength 2²⁰.
+
+## Interpret costs correctly
+
+All timings are observations on one Mac. Work ran concurrently with other tasks. Scheduling, thermal management, compilation, filesystem cache and BLAS library can change them. The physical footprint and resident high-water mark are distinct process counters. They are not whole-machine memory or disk use. Energy is the per-process macOS counter when available. There is no wall-plug meter, controlled battery measurement or matched run of the original 50 GB factorization. The reported reference memory belongs to [the upstream workload](https://github.com/ACME-Lab-Stanford/PNGF/tree/a3864e2841919cad9fcea1dc5478779111ff9de1). Precision claims apply at their stated boundaries.

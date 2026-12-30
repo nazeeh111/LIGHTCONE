@@ -1,0 +1,156 @@
+# Program a LIGHTCONE experiment
+
+An experiment separates a physical law, fixed inputs, editable terms and a requested observation. The first question is which data the answer actually depends on. A time-limited wave probe, a static antenna and an uncertain elliptic equation require different arguments. A response can be reused only while those arguments still hold.
+
+The examples in this guide assume the native runtime has been built with `make` or installed with `python -m pip install .`. Use the [reproduction guide](reproduction.md) to set up the environment.
+
+## First run
+
+```sh
+./lc doctor
+./lc plan examples/room.json
+./lc run examples/room.json -o build/room.json
+./lc run examples/crystal.json --evidence-only -o build/sensor.json
+python3 tools/verify_spectral.py examples/crystal.json build/sensor.json
+```
+
+The wave example runs 256 nonlinear experiments and verifies the selected history against direct time stepping. The crystal example asks for a point in a continuous solution. It returns a finite sine series and an error bound for that observation. Open the JSON output and inspect `steps`, `claim` and `witness`. The displayed center and radius are fractions of integers. Use Python's `fractions.Fraction` to compare endpoints exactly.
+
+## Portable worlds
+
+Every description below uses `"schema": "lightcone/1"` and a named law. Arrays and coordinates use x, y, z order. Integer boxes include their lower corner and exclude the upper corner. For the three interval-certified laws, use JSON integers or quoted decimals and fractions for exact parameters, tolerances and uncertainty bounds. For instance, enter the rational midpoint as `"1/2"` or `"0.5"`. A bare JSON decimal could lose significant digits at parse time, so it is rejected. Grid indices, point strengths and integer fields remain integers. Files are data. They do not execute arbitrary expressions.
+
+| Law | Editable data | Observation and acceptance |
+|---|---|---|
+| [steady_heat](../examples/heat.json) | Nonnegative integer reaction and signed integer source blocks | An adjoint patch, including the cells just outside it, gives an exact rational interval for a grid value |
+| [sparse_heat](../examples/bulk.json) | Point loads, sinks, box size and zones of arbitrary passive loss | Infinite cubic lattice response plus finite wall and unknown-region bounds for one site |
+| [sine_diffusion](../examples/crystal.json) | Positive lengths and conductivities, cosine reaction, sine source and optional derivative direction | A value or derivative at rational fractions of the side lengths, including all omitted modes |
+| [wave](../examples/room.json) | Speed squared, damping, displacement, velocity, drives and nonlinear attachments | Maximum received sum of squares in a sweep, with a fresh trajectory comparison |
+| [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
+| [substrate_antenna](../examples/antenna.json) | Saved or literal tile map, symmetric group toggles or [individual toggles](../examples/off-axis.json) | Reflection, impedance, directivity and field checks at selected frequencies |
+
+The antenna map has 21 rows of `x` and `.` printed from top to bottom. Tile coordinates start at the bottom left with (0,0). Mirrored toggles reflect in both axes. The center is the feed and its horizontal contacts must remain metal. For individual edits set `mirror` to false and start from a symmetric reference. A local edit recombines the appropriate parity sectors. A wide edit or a sensitive interface triggers a full conductor solve.
+
+The six JSON laws are a bounded interface. The SDK accepts custom sparse linear operators, nonlinear port controllers and arrays directly. A new law needs an implementation and a defined accuracy contract.
+
+### Result semantics
+
+- **certified** means the specified interval is within the requested tolerance under the named model and assumptions. Read the center, radius, scope and individual contributions.
+- **checked** means the indicated residual or comparison passed. Check which observations were recomputed. A residual alone cannot generally bound solution error near a resonance.
+- **estimate** means an approximation proposed a value. Confirm decisions with the original operator or a valid interval.
+- **unresolved** means the method could not justify the requested decision. This can happen even when the suggested center is close.
+
+The CLI uses exit code 2 for an unresolved result or invalid arguments. Machine-readable errors go to standard error. With `--evidence-only`, the status is inside `claim`. A physical-scope certificate requires all nonnegative uncertainty bounds in the applicable model. These are assumptions supplied by the caller. The antenna and wave APIs currently offer numerical checks, with no physical-scope certificate.
+
+### Change a source and then change the question
+
+```python
+import json
+from copy import deepcopy
+from fractions import Fraction
+from pathlib import Path
+from lightcone import Laboratory
+
+lab = Laboratory()
+doc = json.loads(Path("examples/crystal.json").read_text())
+for change in ("original", "edit", "derivative"):
+    query = deepcopy(doc)
+    if change == "edit":
+        query["source"][2]["amplitude"] = 5000
+    if change == "derivative":
+        query["wrt"] = [1, 0, 0]
+    result = lab.run(query)
+    evidence = result["evidence"]
+    claim = evidence["claim"]
+    print(change, result["status"], float(Fraction(claim["center"])),
+          evidence["omitted_source_modes"], evidence["steps"][0]["action"])
+```
+
+At the middle x-plane the even-x drive is invisible in the original problem. Amplifying it by a factor of 100 reuses the same point witness. Differentiating with respect to the odd harmonic breaks that invariance. The new program retains the even drive. See [the analysis](../papers/04-spectral.md).
+
+## Model and differentiate a local change
+
+For a sparse or dense K, a load b, an actuator matrix U, sensor matrix V, readout C and coefficient vector a, the family is
+
+    (K + U diag(a) Vᵀ) x = b + U g,     y = C x.
+
+The compiler factors K once. It stores H = VᵀK⁻¹U, z = VᵀK⁻¹b, P = CK⁻¹U and p = CK⁻¹b. For a new edit it solves (I + diag(a) H)c = g − diag(a)z and returns y = p + Pc. The derivative is the negative product of P, the small inverse and diag(z+Hc). Products use ordinary transposes for complex data. For a real objective |y|² use 2 Re(conjugate(y) dy). The Jacobian supplied by the engine differentiates the response, without automatically applying a loss.
+
+```python
+import numpy as np
+from lightcone import LinearWorld
+
+K = np.diag([4., 6., 9.])
+U = np.array([[1., 0.], [-1., 1.], [0., -1.]])
+world = LinearWorld(K, np.ones(3), U, np.eye(3))
+response = world.compile()
+changes = np.array([[0., 0.], [0.5, 0.2], [1.0, 0.1]])
+y, loads, jac = response.solve(changes, derivative=True)
+for i, a in enumerate(changes):
+    np.testing.assert_allclose(y[i], world.fresh(a))
+print(jac[1])
+```
+
+Use `world.evaluate(response, a)` for a full-state residual check and a fallback when the smallest singular value of the interface is below 10⁻⁷. Keep the world and compiled response paired. `response.compress(tolerance)` approximates only the readout. Its error estimate multiplies the first discarded singular value by the load norm. Floating-point SVD is outside the exact certificate path.
+
+## A nonlinear controller with linear propagation
+
+```python
+import numpy as np
+from lightcone import WaveWorld
+
+world = WaveWorld((45, 49, 47), [(13, 23, 24), (25, 23, 24)], steps=50)
+trace = world.compile()
+drive = np.zeros((50, 2))
+drive[0, 0] = 1.
+k = np.array([0., 0.25])
+def control(t, history):
+    previous = history[-1] if t else np.zeros(2)
+    return drive[t] - k * previous
+
+history = trace.program(control)
+np.testing.assert_allclose(history, world.direct(drive, k), atol=1e-12)
+cotangent = np.zeros_like(history)
+cotangent[:, 1] = 2 * history[:, 1]
+d_drive, d_k, d_cubic = trace.backward(drive, k, 0., cotangent)
+print(d_k.sum(axis=0))
+```
+
+The controller receives only the past port values. The built-in spring and cubic force laws have a reverse pass. Arbitrary Python callbacks do not acquire automatic derivatives. The fixed-grid update uses zero exterior ghosts. Velocity is the initial backward difference at unit time step. A changed medium can use `next_world.compile(previous=(world, trace))`. A fingerprint binds the prior medium to its impulse columns. A support test decides which columns must change. Nonzero initial conditions have a separate direct baseline.
+
+## Antenna families
+
+```python
+from lightcone import CompiledFamily, antenna_model, predicted_reflection
+
+family = CompiledFamily("LIGHTCONE-family.npz")
+print(family.solve(1802, indices=[3])[0]["reflection_db"])
+print(family.solve(1046, sheet=0.12, indices=[20])[0]["impedance_ohm"])
+proposal = predicted_reflection(family, antenna_model(family), 1802, 25.85693)
+print(proposal["status"], proposal["reflection_db"], proposal["slope_per_ghz"])
+best = family.optimize(ceiling_db=-10)
+print(best["code"], best["eligible"], best["objective"])
+```
+
+Use the [41-frequency file](storage.md). A sheet change applies to active optional edges only, in ohms per square, leaving the fixed metal ideal. The default rational fit requires the released frequency grid. It interpolates a terminated port response before applying the layout. Keep the frequency derivative and its units separate from those of the full Maxwell operator. To generate your own family, see [the streaming compiler](storage.md).
+
+## Machine-readable local session
+
+`./lc agent` accepts one JSON object per line over standard input. Each response has `ok` and either `result` or `error`. The transport flag indicates that the request was processed. Separately check the scientific status in `result`. Requests are serialized and the session caches only its own state. Use `--family LIGHTCONE-family.npz` to enable the family operations. Paths are specified when starting the process.
+
+```json
+{"op":"list"}
+{"op":"family","code":1802,"indices":[3]}
+{"op":"estimate","code":1802,"ghz":25.85693}
+{"op":"optimize","ceiling_db":-10}
+{"op":"reset"}
+```
+
+For a portable description send `{"op":"plan","world":...}` and `{"op":"run","world":...}` with the JSON document as the value, not a filename. For generating a heat iteration schedule use `discover` with the world and an optional integer radius. Commands, field names and numerical arguments are checked. The input protocol has no arbitrary source evaluation or network step. Executable Python programs can import the same engine for more general experiments.
+
+## Native clients
+
+- Run `make native-test` for the [header-based C++ example](../examples/native.cpp) and [C ABI test](../tests/abi.c).
+- Run `make swift-test` for [Swift on Apple Silicon](../examples/native.swift). Its module map imports [the same C interface](../include/lightcone/c_api.h).
+- Complex inputs contain consecutive real and imaginary binary64 components in row-major order. A handle owns its copy of the matrix. `lc_edit` with acceptance zero is speculative. An accepted operation advances the revision. Destroy a handle once and serialize its operations. The last native error is thread-local.
+- The stable interoperability surface in this release is the documented pivot and sweep ABI. Other dynamic-library entry points support the Python package. GPU execution is optional and experimental.

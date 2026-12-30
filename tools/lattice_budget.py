@@ -1,9 +1,10 @@
 """Choose a certified split of a fixed cooling budget under arbitrary remote losses."""
 
+import json
 from copy import deepcopy
 from fractions import Fraction as Q
-import json
 from pathlib import Path
+
 from lightcone.lattice import solve_lattice
 from lightcone.meter import Meter
 from tools.verify_budget import verify

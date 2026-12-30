@@ -1,0 +1,48 @@
+# What exactly did the engine prove?
+
+A claim needs a specified equation, input, observable and tolerance. A correct computation can answer the wrong physical question. Use the narrowest row that covers the decision.
+
+| Claim | Evidence | What remains open |
+|---|---|---|
+| The seed leads to the published tile map | [All 1,051 decisions replayed](../results/replay.json) with independent principal factorizations, then 441 tile comparisons | Entrywise or forward-norm equality to the authors' factorization |
+| The reconstructed field solves the target grid to small residual | [Independent curls, boundary, port and far-field checks](../results/field-checks.json) plus smaller sparse oracles | Near a resonance, a small backward residual may coexist with large forward error |
+| A reported antenna objective is enclosed | [Integer inverse defect and rational propagation](certificates.md) on the archived binary64 arrays | The projection is a trusted input. Geometry, PML and continuum errors are separate |
+| One layout wins within the 12-group family | [Full conditional interval proof](ranking.md) and a [short-circuit proof](../results/winner-certificate.json) | Continuous-frequency, unselected-layout or manufacturing optimality |
+| A patch answers an integer heat question | [Independent integer checker](../tools/verify_heat.py), with numerical and localization terms | A physical claim requires caller-supplied model and mesh bounds |
+| A sensor and cooling allocation survive arbitrary loss in a distant slab | [Infinite-lattice enclosure and comparison](../papers/03-lattice.md) followed by [all 64 splits](../tools/verify_budget.py) | New heat sources, conductance changes, active feedback and general geometry |
+| A continuous point or derivative has bounded error | [All-mode residual calculation](../papers/04-spectral.md) and [independent verifier](../tools/verify_spectral.py) | General anisotropy, complicated domains and uncertainty beyond the specified norm bounds |
+| A temporal edit is irrelevant to certain impulse columns | [Locality proof](../proofs/Cone.lean) and [unpruned numerical comparison](../results/wave.json) | Nonlocal force laws or physics that propagate outside the assumed stencil |
+
+## Recheck an export
+
+```sh
+python3 tools/verify.py results/crystal-proof.json --world examples/crystal.json
+python3 tools/verify.py results/cooling.json --world examples/bulk.json
+python3 tools/verify.py lightcone-bulk.json
+```
+
+The last form checks an exported laboratory receipt against the input embedded in it. For an independent question, pass a separate `--world` too. Exported thermal integers are serialized as exact decimal numerators. Reading and rewriting the file through a tool that rounds integers to binary64 can invalidate it. The verifier exits 0 for a certified claim, 2 for a valid but unresolved claim and 1 for inconsistent evidence. For exact quantities in a certified input, use integers or quoted decimal and fraction strings. This avoids accidentally moving a probe onto a symmetry plane when JSON decimals are rounded by a parser.
+
+## Why a small heat patch can suffice
+
+Let A = D + m on a finite box with the positive six-neighbour Dirichlet Laplacian D and nonnegative diagonal m. A constant comparison function gives an infinity-norm inverse bound of 1/min(m) when the minimum is positive. For side count n on the shortest axis, the comparison function (i+1)(n−i)/2 gives a second bound of (n+1)²/8. Include both faces and take the smaller valid bound B. Then ‖u‖∞ ≤ B ‖f‖∞.
+
+The solver proposes a sparse dyadic adjoint z for point p. Its trial value is zᵀf. By symmetry,
+
+    u(p) − zᵀ f = (eₚ − A z)ᵀ u.
+
+Compute the absolute residual sum inside the patch and the cut-face contribution outside separately. Multiply each by the solution bound. The result bounds the numerical and localization errors even if the candidate came from an inaccurate kernel. The independent checker enumerates each neighbour, including the exterior zeros. A changed world must re-establish the complete inequality. A rejected patch can grow until it spans the box or can be quantized more finely. This approach lost to the full sine solver when the comparison bound grew too large.
+
+If a source perturbation is at most dF and a reaction perturbation is at most dm ≤ min(m), the perturbed inverse bound uses min(m) − dm. Apply it to dF and dm B ‖f‖∞ separately. Physical scope also needs model and mesh assumptions, in units of the observable. A missing bound remains unknown. No uncertainty in this experiment came from a laboratory instrument.
+
+## Mechanics of the Lean check
+
+The Lean 4.36 files import the standard library. The proof build runs with `sh proofs/check.sh`. It checks general algebraic results and two concrete interval tables. For the latter, [the converter](../tools/decisions.py) reads every endpoint, including the exact rationals behind the saved binary64 numbers, and rounds lower bounds down and upper bounds up to multiples of 10⁻¹². Its outputs are explicit Lean lists with stable input digests in [the kernel record](../results/lean-tables.txt).
+
+[Decision.lean](../proofs/Decision.lean) defines an executable Boolean check and proves its soundness for any scores covered by the input intervals. The generated files use `decide +kernel` to establish acceptance of the concrete lists. The resulting conditional theorems ensure at least 0.05142491 separation for antenna code 1046 and at least 0.000000982 separation for the 45/20 cooling allocation. Cooling list index 44 denotes 45 units at the first sink because indexing starts at zero. A negative control gives a rival a zero lower endpoint and requires the kernel to reject that table.
+
+These proofs do not verify the JSON parser, conversion code, numerical kernels, compiler, machine or the full analytical derivations. They prove the comparison once interval coverage and the binding from input records to the generated tables are established. A client can inspect the generated Lean files in `build/proofs`, reproduce the bounds using the independent checkers, and compare the hashes with the recorded run.
+
+## If the answer comes from a GPU
+
+For steady heat, the candidate is an array of numbers on a patch. Round finite values into a guarded dyadic range. Recompute the complete residual using a separate CPU implementation. A fast kernel controls time to a candidate. Its result cannot authorize acceptance. The same principle applies to projected-current proposals through the defect inequality. The experiment on this Mac exercised CPU-generated candidates and deliberately damaged witnesses. An actual Metal dispatch remains unvalidated in the originating environment.

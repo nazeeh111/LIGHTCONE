@@ -7,10 +7,10 @@ and a Machin series to enclose pi.
 """
 
 import argparse
+import json
 from fractions import Fraction as F
 from functools import lru_cache
-from math import comb, prod, isqrt, factorial, ceil, floor
-import json
+from math import ceil, comb, factorial, floor, isqrt, prod
 from pathlib import Path
 
 
@@ -20,7 +20,7 @@ def require(condition):
 
 
 def triple(x):
-    require(type(x) == list and len(x) == 3 and all(type(v) == int for v in x))
+    require(type(x) is list and len(x) == 3 and all(type(v) is int for v in x))
     return tuple(x)
 
 
@@ -196,13 +196,13 @@ def verify(doc, receipt):
     ports = []
     for name in ("sources", "sinks"):
         a = {}
-        require(type(doc[name]) == list and len(doc[name]) <= 64)
+        require(type(doc[name]) is list and len(doc[name]) <= 64)
         for row in doc[name]:
             require(set(row) == {"at", "value"})
             p = inside(row["at"])
             v = row["value"]
             require(
-                type(v) == int and abs(v) <= 2**24 and p not in a and (name == "sources" or v >= 0)
+                type(v) is int and abs(v) <= 2**24 and p not in a and (name == "sources" or v >= 0)
             )
             a[p] = v
         ports.append({p: v for p, v in a.items() if v})
@@ -211,7 +211,7 @@ def verify(doc, receipt):
     mirror = triple(proof["faces"])
     require(all(-1 <= s <= 1 for s in mirror))
     stream = proof["dyadic_sink_values"]
-    require(type(stream) == list and len(stream) == len(m) and all(type(x) == int for x in stream))
+    require(type(stream) is list and len(stream) == len(m) and all(type(x) is int for x in stream))
     sink = {p: F(val, 2**56) for p, val in zip(m, stream)}
     for p, w in sink.items():
         loads[p] = loads.get(p, 0) - m[p] * w
@@ -246,6 +246,7 @@ def verify(doc, receipt):
         far = max(far, e)
     center, e0, e1 = _field(probe, charges)
     radius = e0 + e1 + max(wall, defect + err + far)
+    require(type(doc["tolerance"]) in (str, int))
     tol = F(str(doc["tolerance"]))
     require(tol >= 0)
     result = dict(

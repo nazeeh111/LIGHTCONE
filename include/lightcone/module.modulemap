@@ -1,0 +1,4 @@
+module LightconeC {
+  header "c_api.h"
+  export *
+}

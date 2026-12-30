@@ -1,11 +1,11 @@
 """Check all 64 positive two-sink splits and compare the winning upper bound."""
 
+import argparse
 import json
 from copy import deepcopy
 from fractions import Fraction as F
-from pathlib import Path
 from math import prod
-import argparse
+from pathlib import Path
 
 if __package__:
     from .verify_lattice import verify as lattice
@@ -43,7 +43,7 @@ def verify(world, report):
         lows[i] = value - r
         highs[i] = value + r
     best = report["winner"]
-    if type(best) != int or best not in lows:
+    if type(best) is not int or best not in lows:
         raise ValueError("invalid winner")
     closest = min((i for i in lows if i != best), key=lows.get)
     separation = lows[closest] - highs[best]

@@ -1,0 +1,5 @@
+antenna integer enclosure scale 1000000000000 Lean input SHA-256 409df19e58b2604e78dcd8ed96602a2c95933c658bac4c1d4b5cdf0f4cc86bdd
+cooling integer enclosure scale 1000000000000 Lean input SHA-256 924f5a8c2bdb827fbf4e92ddc1066044bd3d6879dd70d70618187a9e32f4f560
+'Lightcone.Decision.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'coolingResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antennaResult' depends on axioms: [propext, Classical.choice, Quot.sound]
