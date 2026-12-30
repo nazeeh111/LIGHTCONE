@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the software version and the specific experiment or report used."
+title: "LIGHTCONE"
+type: software
+authors:
+  - name: "LIGHTCONE project"
+version: "0.1.0"
+repository-code: "https://github.com/nazeeh111/LIGHTCONE"
+license: AGPL-3.0-or-later
+keywords:
+  - scientific computing
+  - electromagnetic inverse design
+  - numerical verification
+  - scientific simulation

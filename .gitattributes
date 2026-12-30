@@ -1,0 +1,9 @@
+*.pdf binary
+*.png binary
+*.ttf binary
+lightcone/web/data.js linguist-generated=true
+lightcone/web/fields.js linguist-generated=true
+lightcone/web/operator.js linguist-generated=true
+lightcone/web/spectra.js linguist-generated=true
+lightcone/web/bulk.js linguist-generated=true
+results/*.json linguist-generated=true

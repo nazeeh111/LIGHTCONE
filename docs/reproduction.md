@@ -145,3 +145,7 @@ The last runner needs a 30 GHz projection for the feedback loop. The wave test c
 ## Interpret costs correctly
 
 All timings are observations on one Mac. Work ran concurrently with other tasks. Scheduling, thermal management, compilation, filesystem cache and BLAS library can change them. The physical footprint and resident high-water mark are distinct process counters. They are not whole-machine memory or disk use. Energy is the per-process macOS counter when available. There is no wall-plug meter, controlled battery measurement or matched run of the original 50 GB factorization. The reported reference memory belongs to [the upstream workload](https://github.com/ACME-Lab-Stanford/PNGF/tree/a3864e2841919cad9fcea1dc5478779111ff9de1). Precision claims apply at their stated boundaries.
+
+## Regenerate the figures and report
+
+Use `python -m pip install ".[paper]"` for the rendering dependencies. Then run `python tools/figures.py` to instantiate font weights and reconstruct the three scientific figures from the supplied numerical arrays. Run `python tools/report.py` for [the illustrated review](../papers/LIGHTCONE.pdf). Its linked code revision is the checked numerical source. The appendix articles and machine-readable records provide the full derivations and comparison inputs. Generating a PDF needs no Green matrix or browser.

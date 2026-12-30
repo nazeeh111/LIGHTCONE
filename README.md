@@ -1,14 +1,30 @@
 # LIGHTCONE
 
-**Compile a physical experiment once. Change an assumption and ask what actually has to run again.**
+**How much of a physical world do you need to compute to answer one question?**
 
-LIGHTCONE is a local, open-source research engine for three-dimensional physical simulations and inverse design. Its primary example starts with a 3,664,100-unknown Maxwell grid, compiles a pair of surface systems and explores changes to a 441-tile antenna. It runs on a laptop with no required network service.
+LIGHTCONE compiles a three-dimensional experiment into a smaller numerical object that can answer many related questions. Change the design, ask for a different observation or tighten an accuracy requirement. The engine checks what it can reuse and reports when it cannot establish the answer.
 
-[Explore the laboratory source](lightcone/web/index.html) · [Read the surface method](papers/01-surface.md) · [Inspect the certificate](docs/certificates.md)
+[Read the illustrated report](papers/LIGHTCONE.pdf) · [Run an experiment](docs/api.md) · [Check a result](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md)
 
-![Simulated electric field above the 441-tile antenna at 30 GHz](docs/field.png)
+![Simulated electric field above a 441-tile substrate antenna, with reflection at 41 frequencies](docs/field.png)
 
-[Programming guide](docs/api.md) · [Numerical guarantees](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md) · [Design research](docs/landscape.md)
+## Try the laboratory
+
+This is a local research release. The laboratory, Python SDK, C++20 kernels, measurements and checkers run without a service. A browser can explore the supplied simulations without Python.
+
+1. [Download the source](https://github.com/nazeeh111/LIGHTCONE/archive/refs/heads/main.zip), extract it and open **lightcone/web/index.html**.
+2. In **Design space**, choose **See a peak missed by five frequencies**. Layout 1802 passed every original sample. The denser sweep exposed a mismatch near 25.75 GHz.
+3. In **Heat probe**, move the cooling split, then move the unknown-loss region closer to the sensor. The reading can look stable after its error bound has become too wide.
+
+The editor can solve the selected antenna family on your device. Run this program to change a material on the editable edges.
+
+```text
+branch(1046)
+sheet(0.12)
+frequency(30)
+```
+
+The [23 MB family](https://github.com/nazeeh111/LIGHTCONE/raw/da04a853d78b0e193882bff1da1c8a32471eb3d5/LIGHTCONE-family.npz) and [five full projection pairs](https://github.com/nazeeh111/LIGHTCONE/releases/tag/operators-v1) are optional for Python and CLI experiments. See [disk use and recovery](docs/storage.md).
 
 ## Check one result without installing the engine
 
@@ -25,7 +41,7 @@ The [heat experiment](papers/03-lattice.md) uses a box a million sites wide in e
 
 ## Run locally
 
-For a small source checkout, use `git clone --depth 1 --single-branch https://github.com/nazeeh111/LIGHTCONE.git`. The [five full projection pairs](https://github.com/nazeeh111/LIGHTCONE/releases/tag/operators-v1) and [41-frequency family](https://github.com/nazeeh111/LIGHTCONE/raw/da04a853d78b0e193882bff1da1c8a32471eb3d5/LIGHTCONE-family.npz) are optional. See [disk use and recovery](docs/storage.md).
+For a small source checkout, use `git clone --depth 1 --single-branch https://github.com/nazeeh111/LIGHTCONE.git`.
 
 Use Python 3.11 or later, NumPy 2, SciPy 1.14 or later and a C++20 toolchain. On macOS use the Xcode command line tools. Run these commands from this directory.
 
@@ -41,7 +57,7 @@ python3 tools/verify_heat.py examples/heat.json build/heat.json
 
 Build a local wheel without network access using `python3 tools/binary_wheel.py`. An installed wheel contains the native runtime and laboratory. The separate evidence checkers, Lean proofs and research runners live in the source tree.
 
-Open `lightcone/web/index.html` from disk to inspect the measured fields, move the slice plane, rank 4,096 layouts or change a resistive sheet. The experiment editor accepts bounded commands. The Heat probe view lets you vary the cooling budget and the distance to the uncertain slab. The JavaScript trace contains 186 switchable edges and works offline. For the full 2,016-edge mirror sector use `./lc compile`, then `./lc lab` on a machine where local loopback is enabled.
+For edits outside the supplied 12-group family use `./lc compile`, then `./lc lab` on a machine where local loopback is enabled. The five projections occupy 325 MB. Use `./lc compile --dry-run` to estimate disk use before writing any matrices. To run automated experiments use `./lc agent` and the [JSON protocol](docs/api.md).
 
 ## Evidence and limitations
 
@@ -57,6 +73,10 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 2. [Compiling alternative futures and checking the winner](papers/02-futures.md)
 3. [A local certificate for an unscreened thermal lattice](papers/03-lattice.md)
 4. [When a converging mesh solves the wrong material](papers/04-spectral.md)
+
+## Scope and contributions
+
+The strongest result uses the geometry of a rectangular dielectric. Current examples also cover finite-speed waves, continuous and discrete heat equations, Stokes drag, a truss, frictionless contact and electrothermal feedback. See [the design comparison](docs/landscape.md) and [contribution guide](CONTRIBUTING.md). The source includes an experimental Metal kernel. No CUDA or distributed backend is supplied.
 
 ## License
 
