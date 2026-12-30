@@ -1,169 +1,341 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>LIGHTCONE · Field laboratory</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="lab.css">
-<script defer src="data.js"></script>
-<script defer src="fields.js"></script>
-<script defer src="operator.js"></script>
-<script defer src="spectra.js"></script>
-<script defer src="bulk.js"></script>
-<script defer src="cooling.js"></script>
-<script defer src="program.js"></script>
-<script defer src="solver.js"></script>
-<script defer src="scene.js"></script>
-<script defer src="lab.js"></script>
-</head>
-<body>
-<header>
-  <div class="identity"><img src="mark.svg" width="30" height="30" alt="">LIGHTCONE</div>
-  <nav aria-label="Laboratory views">
-    <button data-page="field" aria-pressed="true">Field lab</button>
-    <button data-page="space">Design space</button>
-    <button data-page="coupling">Coupling</button>
-    <button data-page="bulk">Heat probe</button>
-    <button data-page="proof">Verification</button>
-  </nav>
-  <span id="mode" class="muted">Local dataset</span>
-</header>
-<main>
- <div class="heading">
-   <div><div class="crumb" id="topic">Electromagnetics / 01</div><h1 id="title">Substrate antenna</h1></div>
-   <div class="right">
-     <div class="switch" id="presets" aria-label="Layout">
-       <button data-design="original">Published</button><button data-design="challenger" aria-pressed="true">Optimized</button>
-     </div>
-     <button id="download" class="button" aria-label="Export result as JSON"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Export</button>
-   </div>
- </div>
- <section id="field" class="workspace">
-   <div class="left">
-     <div class="viewport">
-       <div class="viewtools">
-         <div class="switch"><button data-layer="electric" aria-pressed="true">Field lines</button><button data-layer="slice">Slice</button><button data-layer="solid">Geometry</button></div>
-         <button id="home" class="icon-button" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 20 20"><path d="M2 8a8 8 0 1 1 1.6 7M2 2v6h6"/></svg></button>
-       </div>
-       <canvas id="scene" tabindex="0" role="img" aria-label="Interactive antenna model. Drag to rotate. Use arrow keys to rotate, plus or minus to zoom, and Home to reset."></canvas>
-       <div class="readout"><span id="layername"></span><span id="offset"></span></div>
-       <div class="scene-bottom">
-         <span id="cameraTip">Drag to rotate · Scroll to zoom</span><span>10.5 × 10.5 × 1.389 mm</span>
-       </div>
-       <div id="sliceControls" hidden>
-         <label for="height">Plane height</label><input id="height" type="range" min="-24" max="36" step="1" value="6">
-         <span id="zvalue"></span>
-         <div class="scale"><span>1</span><canvas id="scale" width="132" height="8"></canvas><span>10⁷ V/m</span></div>
-       </div>
-     </div>
-     <div class="console">
-       <div class="console-top"><h2>Experiment</h2><span class="muted" id="consoleStatus">Ready</span>
-         <button id="help" class="icon-button" title="Program syntax" aria-label="Program syntax">?</button>
-         <button id="run" class="button"><svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Run</button>
-       </div>
-       <div class="codebox"><pre id="nums" aria-hidden="true"></pre>
-       <textarea id="code" aria-label="Experiment code" autocorrect="off" autocapitalize="off" spellcheck="false" rows="3">design("challenger")
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>LIGHTCONE · Field laboratory</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="data.js"></script>
+    <script defer src="fields.js"></script>
+    <script defer src="operator.js"></script>
+    <script defer src="spectra.js"></script>
+    <script defer src="bulk.js"></script>
+    <script defer src="cooling.js"></script>
+    <script defer src="program.js"></script>
+    <script defer src="solver.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="identity"><img src="mark.svg" width="30" height="30" alt="" />LIGHTCONE</div>
+      <nav aria-label="Laboratory views">
+        <button data-page="field" aria-pressed="true">Field lab</button>
+        <button data-page="space">Design space</button>
+        <button data-page="coupling">Coupling</button>
+        <button data-page="bulk">Heat probe</button>
+        <button data-page="proof">Verification</button>
+      </nav>
+      <span id="mode" class="muted">Local dataset</span>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="crumb" id="topic">Electromagnetics / 01</div>
+          <h1 id="title">Substrate antenna</h1>
+        </div>
+        <div class="right">
+          <div class="switch" id="presets" aria-label="Layout">
+            <button data-design="original">Published</button
+            ><button data-design="challenger" aria-pressed="true">Optimized</button>
+          </div>
+          <button id="download" class="button" aria-label="Export result as JSON">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M10 2v11m-4-4 4 4 4-4M3 12v5h14v-5" /></svg
+            >Export
+          </button>
+        </div>
+      </div>
+      <section id="field" class="workspace">
+        <div class="left">
+          <div class="viewport">
+            <div class="viewtools">
+              <div class="switch">
+                <button data-layer="electric" aria-pressed="true">Field lines</button
+                ><button data-layer="slice">Slice</button
+                ><button data-layer="solid">Geometry</button>
+              </div>
+              <button id="home" class="icon-button" title="Reset camera" aria-label="Reset camera">
+                <svg viewBox="0 0 20 20"><path d="M2 8a8 8 0 1 1 1.6 7M2 2v6h6" /></svg>
+              </button>
+            </div>
+            <canvas
+              id="scene"
+              tabindex="0"
+              role="img"
+              aria-label="Interactive antenna model. Drag to rotate. Use arrow keys to rotate, plus or minus to zoom, and Home to reset."
+            ></canvas>
+            <div class="readout"><span id="layername"></span><span id="offset"></span></div>
+            <div class="scene-bottom">
+              <span id="cameraTip">Drag to rotate · Scroll to zoom</span
+              ><span>10.5 × 10.5 × 1.389 mm</span>
+            </div>
+            <div id="sliceControls" hidden>
+              <label for="height">Plane height</label
+              ><input id="height" type="range" min="-24" max="36" step="1" value="6" />
+              <span id="zvalue"></span>
+              <div class="scale">
+                <span>1</span><canvas id="scale" width="132" height="8"></canvas
+                ><span>10⁷ V/m</span>
+              </div>
+            </div>
+          </div>
+          <div class="console">
+            <div class="console-top">
+              <h2>Experiment</h2>
+              <span class="muted" id="consoleStatus">Ready</span>
+              <button
+                id="help"
+                class="icon-button"
+                title="Program syntax"
+                aria-label="Program syntax"
+              >
+                ?
+              </button>
+              <button id="run" class="button">
+                <svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z" /></svg>Run
+              </button>
+            </div>
+            <div class="codebox">
+              <pre id="nums" aria-hidden="true"></pre>
+              <textarea
+                id="code"
+                aria-label="Experiment code"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                rows="3"
+              >
+design("challenger")
 frequency(30)
-sheet(0)</textarea></div>
-       <div id="alert" role="status"></div>
-     </div>
-   </div>
-   <aside class="panel results">
-     <div class="panel-title"><h2>Observation</h2><span id="activeName" class="tag"></span></div>
-     <div id="band" class="switch" aria-label="Frequency in GHz"></div>
-     <div id="fine"><label for="fineFreq">Frequency <output id="fineLabel"></output></label>
-       <input type="range" id="fineFreq" min="0" max="40" value="20">
-     </div>
-     <div id="comparison"></div><p id="detail"></p>
-     <div class="plot-title"><h3>Reflection</h3><span class="muted">S₁₁ · dB</span></div>
-     <div id="plot" class="plot"></div>
-     <div id="legend" class="legend"></div>
-     <p id="peakInfo" hidden></p>
-     <div id="bandScore" class="band-score"></div>
-     <button class="text-button" data-page="space">Explore all 4,096 layouts <span>→</span></button>
-   </aside>
- </section>
- <section id="space" class="workspace" hidden>
-   <div class="panel scatterPanel">
-     <div class="panel-title"><h2>4,096 antenna layouts</h2><span class="tag">12 tile groups</span></div>
-     <p>Each point is one solved layout. Select a point to inspect the board. Lower scores favor a better match and directivity closer to your target.</p>
-     <canvas id="scatter" role="img" aria-label="Scatter plot of worst reflection versus average broadside directivity. Use the layout number to select any observation."></canvas>
-     <div class="legend"><span>○ Layout</span><span class="cyan">◆ Best score</span><span>＋ Selected</span></div>
-     <div id="selectionStats"></div>
-     <p id="screenResult" role="status"></p>
-     <button class="text-button" id="miss">See a peak missed by five frequencies <span>→</span></button>
-   </div>
-   <aside class="panel">
-     <div class="panel-title"><h2>Layout <span id="designNumber"></span></h2><button id="openLayout" class="text-button">Open in lab →</button></div>
-     <canvas id="tilemap" role="img" aria-label="Selected copper pattern. The twelve switchable groups have blue outlines."></canvas>
-     <label for="codeNumber">Layout number <input type="number" min="0" max="4095" step="1" value="1046" id="codeNumber"></label>
-     <div class="switch" id="samplesChoice" aria-label="Scoring frequencies"><button data-samples="5" aria-pressed="true">5 points</button><button data-samples="41" aria-pressed="false">41 points</button></div>
-     <label for="weight">Reflection penalty <input type="number" min="0" max="10000" step="10" value="200" id="weight"></label>
-     <label for="target">Directivity target <input type="number" min="0" max="100" step="0.5" value="15" id="target"></label>
-     <button class="button mainAction" id="rerank">Find best layout</button>
-     <p id="rankInfo" role="status"></p>
-   </aside>
- </section>
- <section id="coupling" class="workspace" hidden>
-   <div class="panel">
-     <div class="panel-title"><h2>Feed contact</h2><span class="tag">30 GHz · Published layout</span></div>
-     <div class="switch"><button data-thermal="temperature" aria-pressed="true">Temperature rise</button><button data-thermal="motion">Expansion</button></div>
-     <canvas id="thermal" role="img" aria-label="Top surface of a heated dielectric slab at the selected drive"></canvas>
-     <div class="legend" id="thermalLegend"></div>
-     <p id="thermalNote"></p>
-   </div>
-   <aside class="panel">
-    <h2>Electrical feedback</h2>
-    <label for="current">Peak drive <output id="amps"></output></label>
-    <input type="range" id="current" min="0" max="64" value="64" aria-label="Peak current sample">
-    <div id="feedback"></div>
-    <div class="plot-title"><h3>Resistance</h3><span class="muted">Ω per square</span></div>
-    <div id="resistance" class="plot"></div>
-    <p id="lossText"></p>
-   </aside>
- </section>
- <section id="bulk" class="workspace" hidden>
-  <div class="panel heatPanel">
-   <div class="panel-title"><h2>Near a grounded surface</h2><span class="tag">23 × 13 detail from a 10¹⁸-site model</span></div>
-   <p>Two sources inject heat. Slide the split to distribute 65 units of cooling between sinks A and B. The white cross marks the probe.</p>
-   <canvas id="bulkField" role="img" aria-label="Vertical slice through two sources. The first sink is one cell behind the plane."></canvas>
-   <div class="legend heatKey"><span>＋ Probe</span><span class="cyan">○ Sinks</span><span class="warm">● Sources</span><span>Log temperature scale</span></div>
-   <p>Each side of the box spans a million sites. The engine solves for two sink temperatures, then bounds the effect of the remaining volume. The slice shows the trial field in lattice units. Only the probe has a checked interval.</p>
-   <div class="plot-title"><h3>Probe temperature by allocation</h3><span class="muted">64 tested splits</span></div>
-   <canvas id="budgetCurve" role="img" aria-label="Temperature by first sink allocation, including upper and lower bounds"></canvas>
-  </div>
-  <aside class="panel">
-   <div class="panel-title"><h2>Cooling budget</h2><button id="bestSplit" class="text-button">Best split</button></div>
-   <label for="allocation">Split <output id="splitLabel"></output></label>
-   <input id="allocation" type="range" min="1" max="64" step="1" value="45">
-   <div class="plot-title"><h3>Unknown heat loss</h3></div>
-   <p>An entire slab may absorb any nonnegative amount of heat per unit temperature. Move its edge toward the probe to test the bound.</p>
-   <label for="distance">Distance in cells <output id="distanceLabel"></output></label>
-   <input id="distance" type="range" min="0" max="12" step="1" value="10">
-   <div id="bulkReadout" aria-live="polite"></div>
-   <p id="bulkDecision"></p>
-   <p id="bulkExplain">Export saves the original input and exact witness. Run the standalone checker on this receipt to replay the result.</p>
-   <button class="text-button" id="bulkReset">Restore benchmark <span>↺</span></button>
-  </aside>
- </section>
- <section id="proof" hidden>
-   <div id="audit"></div>
- </section>
-</main>
-<dialog id="syntax"><div class="panel-title"><h2>Experiment commands</h2><button class="button" id="closeDialog">Close</button></div>
-  <p>One command per line. Run with ⌘ Enter or Ctrl Enter. No commands execute arbitrary system code.</p>
-  <dl>
-    <dt>design("original")</dt><dd>Load the published layout. Use "challenger" for the follow-up.</dd>
-    <dt>frequency(27.5)</dt><dd>Select 25 through 35 GHz in 0.25 GHz steps. New sheet and geometry solves use the five frequencies spaced 2.5 GHz apart.</dd>
-    <dt>branch(1044)</dt><dd>Choose a solved assignment by number, from 0 through 4095.</dd>
-    <dt>optimize(200, 15)</dt><dd>Search the saved family using a reflection penalty and a linear directivity target.</dd>
-    <dt>sheet(0.12)</dt><dd>Set sheet resistance in Ω per square on the editable conductor edges in the family. Zero restores ideal metal.</dd>
-    <dt>flip(2, 6)</dt><dd>Toggle a tile and its mirrors. Offline, stay in the 12-group family. Other edits require the local Python server and a compiled world.</dd>
-  </dl>
-  <button class="button" id="example">Load optimization example</button>
-</dialog>
-<noscript>This local laboratory needs JavaScript. Use the Python CLI for a text report.</noscript>
-</body>
+sheet(0)</textarea>
+            </div>
+            <div id="alert" role="status"></div>
+          </div>
+        </div>
+        <aside class="panel results">
+          <div class="panel-title">
+            <h2>Observation</h2>
+            <span id="activeName" class="tag"></span>
+          </div>
+          <div id="band" class="switch" aria-label="Frequency in GHz"></div>
+          <div id="fine">
+            <label for="fineFreq">Frequency <output id="fineLabel"></output></label>
+            <input type="range" id="fineFreq" min="0" max="40" value="20" />
+          </div>
+          <div id="comparison"></div>
+          <p id="detail"></p>
+          <div class="plot-title">
+            <h3>Reflection</h3>
+            <span class="muted">S₁₁ · dB</span>
+          </div>
+          <div id="plot" class="plot"></div>
+          <div id="legend" class="legend"></div>
+          <p id="peakInfo" hidden></p>
+          <div id="bandScore" class="band-score"></div>
+          <button class="text-button" data-page="space">
+            Explore all 4,096 layouts <span>→</span>
+          </button>
+        </aside>
+      </section>
+      <section id="space" class="workspace" hidden>
+        <div class="panel scatterPanel">
+          <div class="panel-title">
+            <h2>4,096 antenna layouts</h2>
+            <span class="tag">12 tile groups</span>
+          </div>
+          <p>
+            Each point is one solved layout. Select a point to inspect the board. Lower scores favor
+            a better match and directivity closer to your target.
+          </p>
+          <canvas
+            id="scatter"
+            role="img"
+            aria-label="Scatter plot of worst reflection versus average broadside directivity. Use the layout number to select any observation."
+          ></canvas>
+          <div class="legend">
+            <span>○ Layout</span><span class="cyan">◆ Best score</span><span>＋ Selected</span>
+          </div>
+          <div id="selectionStats"></div>
+          <p id="screenResult" role="status"></p>
+          <button class="text-button" id="miss">
+            See a peak missed by five frequencies <span>→</span>
+          </button>
+        </div>
+        <aside class="panel">
+          <div class="panel-title">
+            <h2>Layout <span id="designNumber"></span></h2>
+            <button id="openLayout" class="text-button">Open in lab →</button>
+          </div>
+          <canvas
+            id="tilemap"
+            role="img"
+            aria-label="Selected copper pattern. The twelve switchable groups have blue outlines."
+          ></canvas>
+          <label for="codeNumber"
+            >Layout number
+            <input type="number" min="0" max="4095" step="1" value="1046" id="codeNumber"
+          /></label>
+          <div class="switch" id="samplesChoice" aria-label="Scoring frequencies">
+            <button data-samples="5" aria-pressed="true">5 points</button
+            ><button data-samples="41" aria-pressed="false">41 points</button>
+          </div>
+          <label for="weight"
+            >Reflection penalty
+            <input type="number" min="0" max="10000" step="10" value="200" id="weight"
+          /></label>
+          <label for="target"
+            >Directivity target
+            <input type="number" min="0" max="100" step="0.5" value="15" id="target"
+          /></label>
+          <button class="button mainAction" id="rerank">Find best layout</button>
+          <p id="rankInfo" role="status"></p>
+        </aside>
+      </section>
+      <section id="coupling" class="workspace" hidden>
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Feed contact</h2>
+            <span class="tag">30 GHz · Published layout</span>
+          </div>
+          <div class="switch">
+            <button data-thermal="temperature" aria-pressed="true">Temperature rise</button
+            ><button data-thermal="motion">Expansion</button>
+          </div>
+          <canvas
+            id="thermal"
+            role="img"
+            aria-label="Top surface of a heated dielectric slab at the selected drive"
+          ></canvas>
+          <div class="legend" id="thermalLegend"></div>
+          <p id="thermalNote"></p>
+        </div>
+        <aside class="panel">
+          <h2>Electrical feedback</h2>
+          <label for="current">Peak drive <output id="amps"></output></label>
+          <input
+            type="range"
+            id="current"
+            min="0"
+            max="64"
+            value="64"
+            aria-label="Peak current sample"
+          />
+          <div id="feedback"></div>
+          <div class="plot-title">
+            <h3>Resistance</h3>
+            <span class="muted">Ω per square</span>
+          </div>
+          <div id="resistance" class="plot"></div>
+          <p id="lossText"></p>
+        </aside>
+      </section>
+      <section id="bulk" class="workspace" hidden>
+        <div class="panel heatPanel">
+          <div class="panel-title">
+            <h2>Near a grounded surface</h2>
+            <span class="tag">23 × 13 detail from a 10¹⁸-site model</span>
+          </div>
+          <p>
+            Two sources inject heat. Slide the split to distribute 65 units of cooling between sinks
+            A and B. The white cross marks the probe.
+          </p>
+          <canvas
+            id="bulkField"
+            role="img"
+            aria-label="Vertical slice through two sources. The first sink is one cell behind the plane."
+          ></canvas>
+          <div class="legend heatKey">
+            <span>＋ Probe</span><span class="cyan">○ Sinks</span><span class="warm">● Sources</span
+            ><span>Log temperature scale</span>
+          </div>
+          <p>
+            Each side of the box spans a million sites. The engine solves for two sink temperatures,
+            then bounds the effect of the remaining volume. The slice shows the trial field in
+            lattice units. Only the probe has a checked interval.
+          </p>
+          <div class="plot-title">
+            <h3>Probe temperature by allocation</h3>
+            <span class="muted">64 tested splits</span>
+          </div>
+          <canvas
+            id="budgetCurve"
+            role="img"
+            aria-label="Temperature by first sink allocation, including upper and lower bounds"
+          ></canvas>
+        </div>
+        <aside class="panel">
+          <div class="panel-title">
+            <h2>Cooling budget</h2>
+            <button id="bestSplit" class="text-button">Best split</button>
+          </div>
+          <label for="allocation">Split <output id="splitLabel"></output></label>
+          <input id="allocation" type="range" min="1" max="64" step="1" value="45" />
+          <div class="plot-title"><h3>Unknown heat loss</h3></div>
+          <p>
+            An entire slab may absorb any nonnegative amount of heat per unit temperature. Move its
+            edge toward the probe to test the bound.
+          </p>
+          <label for="distance">Distance in cells <output id="distanceLabel"></output></label>
+          <input id="distance" type="range" min="0" max="12" step="1" value="10" />
+          <div id="bulkReadout" aria-live="polite"></div>
+          <p id="bulkDecision"></p>
+          <p id="bulkExplain">
+            Export saves the original input and exact witness. In the source checkout, run
+            <code>python3 tools/verify.py lightcone-bulk.json</code> to replay this result.
+          </p>
+          <button class="text-button" id="bulkReset">Restore benchmark <span>↺</span></button>
+        </aside>
+      </section>
+      <section id="proof" hidden>
+        <div id="audit"></div>
+      </section>
+    </main>
+    <footer class="source-link">
+      <span>LIGHTCONE 0.1.0 · Simulated observations</span>
+      <a href="https://github.com/nazeeh111/LIGHTCONE" target="_blank" rel="noopener noreferrer"
+        >Source and verification tools ↗</a
+      >
+      <span>AGPL-3.0-or-later</span>
+    </footer>
+    <dialog id="syntax">
+      <div class="panel-title">
+        <h2>Experiment commands</h2>
+        <button class="button" id="closeDialog">Close</button>
+      </div>
+      <p>
+        One command per line. Run with ⌘ Enter or Ctrl Enter. No commands execute arbitrary system
+        code.
+      </p>
+      <dl>
+        <dt>design("original")</dt>
+        <dd>Load the published layout. Use "challenger" for the follow-up.</dd>
+        <dt>frequency(27.5)</dt>
+        <dd>
+          Select 25 through 35 GHz in 0.25 GHz steps. New sheet and geometry solves use the five
+          frequencies spaced 2.5 GHz apart.
+        </dd>
+        <dt>branch(1044)</dt>
+        <dd>Choose a solved assignment by number, from 0 through 4095.</dd>
+        <dt>optimize(200, 15)</dt>
+        <dd>Search the saved family using a reflection penalty and a linear directivity target.</dd>
+        <dt>sheet(0.12)</dt>
+        <dd>
+          Set sheet resistance in Ω per square on the editable conductor edges in the family. Zero
+          restores ideal metal.
+        </dd>
+        <dt>flip(2, 6)</dt>
+        <dd>
+          Toggle a tile and its mirrors. Offline, stay in the 12-group family. Other edits require
+          the local Python server and a compiled world.
+        </dd>
+      </dl>
+      <button class="button" id="example">Load optimization example</button>
+    </dialog>
+    <noscript
+      >This local laboratory needs JavaScript. Use the Python CLI for a text report.</noscript
+    >
+  </body>
 </html>

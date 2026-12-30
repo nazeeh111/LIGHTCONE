@@ -29,6 +29,12 @@ class Validate(HTMLParser):
             self.ids.add(attrs["id"])
         for key in ["src", "href"]:
             if key in attrs and not attrs[key].startswith("data:"):
+                if (
+                    tag == "a"
+                    and key == "href"
+                    and attrs[key] == "https://github.com/nazeeh111/LIGHTCONE"
+                ):
+                    continue
                 self.sources.append(attrs[key])
         self.active = tag == "script" and "type" not in attrs
 
@@ -43,17 +49,23 @@ class Validate(HTMLParser):
 
 def build():
     html = (WEB / "index.html").read_text()
-    css = (
-        (WEB / "lab.css")
-        .read_text()
-        .replace("url(PublicSans.ttf)", 'url("' + uri("font/ttf", "PublicSans.ttf") + '")')
+    css, count = re.subn(
+        r"""url\(\s*["']?PublicSans\.ttf["']?\s*\)""",
+        lambda _: 'url("' + uri("font/ttf", "PublicSans.ttf") + '")',
+        (WEB / "lab.css").read_text(),
     )
+    if count != 1 or re.search(
+        r"""url\(\s*["']?(?!["']?data:)""", css.replace('url("data:', "url(data:")
+    ):
+        raise ValueError("unresolved asset in laboratory CSS")
     html = re.sub(
         r'<link rel="stylesheet" href="lab.css"\s*/?>', lambda _: "<style>" + css + "</style>", html
     )
     html = html.replace('href="mark.svg"', 'href="' + uri("image/svg+xml", "mark.svg") + '"')
     html = html.replace('src="mark.svg"', 'src="' + uri("image/svg+xml", "mark.svg") + '"')
     scripts = re.findall(r'<script defer src="([^"]+)"></script>', html)
+    if len(scripts) != 10 or len(set(scripts)) != len(scripts):
+        raise ValueError("incomplete or duplicate laboratory script list")
     signature = []
     for file in scripts:
         html = html.replace('<script defer src="' + file + '"></script>', "")
@@ -73,6 +85,13 @@ def build():
         "</body>",
         '<script type="text/plain" id="font-license">' + license_text + "</script></body>",
     )
+    # Include attribution and the complete program license in the single-file distribution.
+    from html import escape
+
+    legal = "\n\n".join((WEB.parents[1] / f).read_text() for f in ("NOTICE.md", "LICENSE"))
+    html = html.replace(
+        "</body>", '<pre id="source-license" hidden>' + escape(legal) + "</pre></body>"
+    )
     check = Validate()
     check.feed(html)
     check.close()
@@ -80,11 +99,17 @@ def build():
         raise ArithmeticError("incomplete standalone assets")
     for name in ("scene.js", "lab.js"):
         source = (WEB / name).read_text()
-        lookups = set(re.findall(r"(?:\$|el)\('([a-zA-Z0-9_-]+)'\)", source))
+        lookups = set(re.findall(r"""(?:\$|el)\(["']([a-zA-Z0-9_-]+)["']\)""", source))
         dynamic = set(re.findall(r'id="([a-zA-Z0-9_-]+)"', source))
         missing = lookups - check.ids - dynamic
         if missing:
             raise ValueError(str(missing))
+    if (
+        "url(PublicSans.ttf)" in html
+        or "<script defer src=" in html
+        or 'data-offline="true"' not in html
+    ):
+        raise ValueError("document has external dependencies")
     destination = WEB.parents[1] / "dist" / "LIGHTCONE.html"
     destination.parent.mkdir(exist_ok=True)
     destination.write_text(html)
