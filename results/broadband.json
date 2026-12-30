@@ -1,0 +1,3073 @@
+{
+  "family_sha256": "cacd51a3157fea1e07c3c0f828c8810b161dc678169e25d4683e324ba45f6645",
+  "method": {
+    "supports": 17,
+    "loading": 30.0,
+    "stride": 2
+  },
+  "atlas_validation": {
+    "cases": 81920,
+    "frequencies_ghz": [
+      25.25,
+      25.75,
+      26.25,
+      26.75,
+      27.25,
+      27.75,
+      28.25,
+      28.75,
+      29.25,
+      29.75,
+      30.25,
+      30.75,
+      31.25,
+      31.75,
+      32.25,
+      32.75,
+      33.25,
+      33.75,
+      34.25,
+      34.75
+    ],
+    "models": [
+      {
+        "training_ghz": [
+          25.0,
+          26.0,
+          27.0,
+          28.0,
+          29.0,
+          30.0,
+          31.0,
+          32.0,
+          33.0,
+          34.0,
+          35.0
+        ],
+        "nodes_ghz": [
+          35.0,
+          25.0,
+          29.0,
+          33.0,
+          27.0,
+          34.0,
+          31.0,
+          26.0
+        ],
+        "loading": 0.0,
+        "supports": 8,
+        "fit": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 170082904,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.016246098,
+          "wall_s": 0.9804760419938248,
+          "cpu_s": 0.039965999999999724
+        },
+        "max_relative_matrix": 0.0026150824494144864,
+        "max_scaled_error": 0.017185740701374796,
+        "max_objective": 6.808179190612634,
+        "max_absolute_db": 1.985079640131962,
+        "max_power": 0.020760139309388387,
+        "tests": [
+          {
+            "ghz": 25.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031532825,
+              "wall_s": 2.086251250002533,
+              "cpu_s": 0.0811860000000002
+            },
+            "max_relative_matrix": 0.0004773391402524038,
+            "max_scaled_error": 0.004288143034167291,
+            "max_objective": 0.5434785875409887,
+            "threshold_mistakes": 11,
+            "max_absolute_db": 0.1097039314182329,
+            "max_power": 0.0029085810809584833
+          },
+          {
+            "ghz": 25.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.03344674,
+              "wall_s": 2.4708048749889713,
+              "cpu_s": 0.07067099999999993
+            },
+            "max_relative_matrix": 0.0002616582129714587,
+            "max_scaled_error": 0.0017848776641393727,
+            "max_objective": 0.4146139946824974,
+            "threshold_mistakes": 1,
+            "max_absolute_db": 0.06311373226190709,
+            "max_power": 0.0011648579432851913
+          },
+          {
+            "ghz": 26.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030304403,
+              "wall_s": 2.368682375003118,
+              "cpu_s": 0.06662899999999983
+            },
+            "max_relative_matrix": 0.000197630558360677,
+            "max_scaled_error": 0.0012553918811931616,
+            "max_objective": 0.2018421852607446,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.7500538640425886,
+            "max_power": 0.0006686182107771277
+          },
+          {
+            "ghz": 26.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030786034,
+              "wall_s": 2.529548040998634,
+              "cpu_s": 0.06709299999999985
+            },
+            "max_relative_matrix": 0.00020283473547791462,
+            "max_scaled_error": 0.001360226910917305,
+            "max_objective": 0.23783377913713366,
+            "threshold_mistakes": 2,
+            "max_absolute_db": 0.1132040335907792,
+            "max_power": 0.0004406401270763416
+          },
+          {
+            "ghz": 27.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030949127,
+              "wall_s": 1.629557875014143,
+              "cpu_s": 0.06527600000000033
+            },
+            "max_relative_matrix": 0.0003003184125872685,
+            "max_scaled_error": 0.0019389665379600796,
+            "max_objective": 0.24562382546579897,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.3812636975202064,
+            "max_power": 0.0004200378161296342
+          },
+          {
+            "ghz": 27.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029591556,
+              "wall_s": 1.6758460420242045,
+              "cpu_s": 0.06742199999999965
+            },
+            "max_relative_matrix": 0.0009443607226670877,
+            "max_scaled_error": 0.006223106329170847,
+            "max_objective": 0.7573691930892323,
+            "threshold_mistakes": 6,
+            "max_absolute_db": 0.18704868123399107,
+            "max_power": 0.0026895958514169815
+          },
+          {
+            "ghz": 28.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030380472,
+              "wall_s": 3.5623675000097137,
+              "cpu_s": 0.0721740000000004
+            },
+            "max_relative_matrix": 0.0011345696845634736,
+            "max_scaled_error": 0.010101677351133275,
+            "max_objective": 0.8719522236262662,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.17163881864479524,
+            "max_power": 0.005853559472179137
+          },
+          {
+            "ghz": 28.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029525113,
+              "wall_s": 1.9960180000052787,
+              "cpu_s": 0.07057499999999983
+            },
+            "max_relative_matrix": 0.0005172332476850096,
+            "max_scaled_error": 0.0038917674986539198,
+            "max_objective": 0.3587089745410381,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.15722526632472308,
+            "max_power": 0.0030984317646606807
+          },
+          {
+            "ghz": 29.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027929669,
+              "wall_s": 1.5278138330031652,
+              "cpu_s": 0.07051200000000035
+            },
+            "max_relative_matrix": 0.0005273684312526344,
+            "max_scaled_error": 0.0023413804079374027,
+            "max_objective": 0.4044133044935947,
+            "threshold_mistakes": 2,
+            "max_absolute_db": 0.2699222972232594,
+            "max_power": 0.002507083687800171
+          },
+          {
+            "ghz": 29.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029446062,
+              "wall_s": 2.2521659579942934,
+              "cpu_s": 0.06671899999999997
+            },
+            "max_relative_matrix": 0.0012504758601258046,
+            "max_scaled_error": 0.005056222572040999,
+            "max_objective": 1.612171427463636,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.3905578539186134,
+            "max_power": 0.004471324508335539
+          },
+          {
+            "ghz": 30.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030803501,
+              "wall_s": 1.7662234579911456,
+              "cpu_s": 0.06662200000000018
+            },
+            "max_relative_matrix": 0.001226375563406122,
+            "max_scaled_error": 0.007903522676936703,
+            "max_objective": 2.2122970804343822,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.7226324343589396,
+            "max_power": 0.0021111114494919425
+          },
+          {
+            "ghz": 30.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031425146,
+              "wall_s": 2.4045449169934727,
+              "cpu_s": 0.06678899999999999
+            },
+            "max_relative_matrix": 0.0005072848837516562,
+            "max_scaled_error": 0.0027241551098220757,
+            "max_objective": 0.7031564226965656,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.3399099899420601,
+            "max_power": 0.0016249006305847913
+          },
+          {
+            "ghz": 31.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.03191741,
+              "wall_s": 2.211677958985092,
+              "cpu_s": 0.064187
+            },
+            "max_relative_matrix": 0.0005201601935683381,
+            "max_scaled_error": 0.002585741612905035,
+            "max_objective": 0.7260974014791657,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.5526318266268906,
+            "max_power": 0.002187901047147389
+          },
+          {
+            "ghz": 31.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027478628,
+              "wall_s": 2.409958040982019,
+              "cpu_s": 0.06888000000000005
+            },
+            "max_relative_matrix": 0.001325190898160094,
+            "max_scaled_error": 0.00698594640063982,
+            "max_objective": 3.7584566246040936,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.985079640131962,
+            "max_power": 0.00935561914046279
+          },
+          {
+            "ghz": 32.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02667979,
+              "wall_s": 2.1622697499988135,
+              "cpu_s": 0.06485299999999983
+            },
+            "max_relative_matrix": 0.001433069123227811,
+            "max_scaled_error": 0.010323436227624105,
+            "max_objective": 3.379246307521214,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.2650723598174896,
+            "max_power": 0.01397497435552647
+          },
+          {
+            "ghz": 32.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031269184,
+              "wall_s": 2.8743548750062473,
+              "cpu_s": 0.06623400000000013
+            },
+            "max_relative_matrix": 0.0006446087075203587,
+            "max_scaled_error": 0.01076764673430451,
+            "max_objective": 1.0020758112534054,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.30207121958409017,
+            "max_power": 0.006112072353359754
+          },
+          {
+            "ghz": 33.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028820291,
+              "wall_s": 2.162095292005688,
+              "cpu_s": 0.06408900000000006
+            },
+            "max_relative_matrix": 0.0006510632243459903,
+            "max_scaled_error": 0.012584048273295541,
+            "max_objective": 0.6862446520083267,
+            "threshold_mistakes": 6,
+            "max_absolute_db": 0.1878425958462574,
+            "max_power": 0.0037197337821643917
+          },
+          {
+            "ghz": 33.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02866179,
+              "wall_s": 2.8611437499930616,
+              "cpu_s": 0.06779400000000013
+            },
+            "max_relative_matrix": 0.0009619136245618425,
+            "max_scaled_error": 0.00830574790575452,
+            "max_objective": 0.4110072879658446,
+            "threshold_mistakes": 11,
+            "max_absolute_db": 0.0908199227723187,
+            "max_power": 0.0018672832012239515
+          },
+          {
+            "ghz": 34.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029495305,
+              "wall_s": 2.528362124983687,
+              "cpu_s": 0.06658899999999957
+            },
+            "max_relative_matrix": 0.0016486381062305988,
+            "max_scaled_error": 0.015533319339436602,
+            "max_objective": 2.4765286733064897,
+            "threshold_mistakes": 4,
+            "max_absolute_db": 0.2078110646101838,
+            "max_power": 0.0014482466378867298
+          },
+          {
+            "ghz": 34.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030733942,
+              "wall_s": 2.2408004160097335,
+              "cpu_s": 0.06671300000000002
+            },
+            "max_relative_matrix": 0.0026150824494144864,
+            "max_scaled_error": 0.017185740701374796,
+            "max_objective": 6.808179190612634,
+            "threshold_mistakes": 4,
+            "max_absolute_db": 0.649282723786737,
+            "max_power": 0.020760139309388387
+          }
+        ],
+        "threshold_mistakes": 47,
+        "prediction_wall_s": 45.720486331993015,
+        "prediction_cpu_s": 1.3610070000000003,
+        "comparison": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.630378534,
+          "wall_s": 47.25533083299524,
+          "cpu_s": 1.440197
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          34.5,
+          25.0,
+          28.5,
+          32.5,
+          35.0,
+          26.5,
+          30.5,
+          33.5,
+          25.5,
+          29.5,
+          34.0
+        ],
+        "loading": 0.0,
+        "supports": 11,
+        "fit": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0444079,
+          "wall_s": 1.4832598750072066,
+          "cpu_s": 0.09588799999999953
+        },
+        "max_relative_matrix": 3.279811286387103e-05,
+        "max_scaled_error": 8.980627730442355e-05,
+        "max_objective": 0.01971756740095998,
+        "max_absolute_db": 0.04598698704138964,
+        "max_power": 5.151860268010067e-05,
+        "tests": [
+          {
+            "ghz": 25.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.026976898,
+              "wall_s": 2.2518494999967515,
+              "cpu_s": 0.07424900000000001
+            },
+            "max_relative_matrix": 1.2717041269063843e-05,
+            "max_scaled_error": 5.478784453020561e-05,
+            "max_objective": 0.004839640555871938,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0010932770173619735,
+            "max_power": 2.743712621725014e-05
+          },
+          {
+            "ghz": 25.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031981379,
+              "wall_s": 2.7622829580213875,
+              "cpu_s": 0.07004300000000008
+            },
+            "max_relative_matrix": 1.3132836319147031e-05,
+            "max_scaled_error": 7.087972644305532e-05,
+            "max_objective": 0.01971756740095998,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0013502614215948274,
+            "max_power": 2.3697875960210224e-05
+          },
+          {
+            "ghz": 26.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02917352,
+              "wall_s": 1.8849354999838397,
+              "cpu_s": 0.07207499999999989
+            },
+            "max_relative_matrix": 1.1910241501123378e-05,
+            "max_scaled_error": 4.924491343084962e-05,
+            "max_objective": 0.010302185863963587,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.02750469890428986,
+            "max_power": 3.120710449858177e-05
+          },
+          {
+            "ghz": 26.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027274534,
+              "wall_s": 2.057100541976979,
+              "cpu_s": 0.06910099999999986
+            },
+            "max_relative_matrix": 1.3934446981591421e-05,
+            "max_scaled_error": 4.3751831512839345e-05,
+            "max_objective": 0.0039044544003061787,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.01824305016672113,
+            "max_power": 2.7428203680901486e-05
+          },
+          {
+            "ghz": 27.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027456605,
+              "wall_s": 1.9034622920153197,
+              "cpu_s": 0.07547900000000052
+            },
+            "max_relative_matrix": 3.279811286387103e-05,
+            "max_scaled_error": 8.38128712295827e-05,
+            "max_objective": 0.009042734115183748,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.04598698704138964,
+            "max_power": 5.151860268010067e-05
+          },
+          {
+            "ghz": 27.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028869276,
+              "wall_s": 2.0353906660166103,
+              "cpu_s": 0.06679499999999994
+            },
+            "max_relative_matrix": 2.841138651853419e-05,
+            "max_scaled_error": 8.980627730442355e-05,
+            "max_objective": 0.008311614973848691,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.004885765241732547,
+            "max_power": 5.078161931859615e-05
+          },
+          {
+            "ghz": 28.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028503377,
+              "wall_s": 2.5545095830166247,
+              "cpu_s": 0.06681399999999993
+            },
+            "max_relative_matrix": 8.751848660056497e-06,
+            "max_scaled_error": 2.648290908418005e-05,
+            "max_objective": 0.0032866854927817712,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0008794052124687862,
+            "max_power": 1.98426866626078e-05
+          },
+          {
+            "ghz": 28.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030418837,
+              "wall_s": 2.4171055000042543,
+              "cpu_s": 0.06603799999999982
+            },
+            "max_relative_matrix": 5.0031580170779705e-06,
+            "max_scaled_error": 1.1306293236090781e-05,
+            "max_objective": 0.002242101406409347,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0004634430077093551,
+            "max_power": 1.0624375031187405e-05
+          },
+          {
+            "ghz": 29.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029796443,
+              "wall_s": 2.2977234999998473,
+              "cpu_s": 0.06988700000000048
+            },
+            "max_relative_matrix": 3.526531888252114e-06,
+            "max_scaled_error": 9.886954122724963e-06,
+            "max_objective": 0.0014087681982104527,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0007200312145801026,
+            "max_power": 5.599736740719008e-06
+          },
+          {
+            "ghz": 29.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.025307304,
+              "wall_s": 2.2728159170073923,
+              "cpu_s": 0.07157999999999998
+            },
+            "max_relative_matrix": 2.93915397484549e-06,
+            "max_scaled_error": 1.1232580082184048e-05,
+            "max_objective": 0.0016909767432196077,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0003069845366394529,
+            "max_power": 3.1349652155343577e-06
+          },
+          {
+            "ghz": 30.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029749581,
+              "wall_s": 2.588581999996677,
+              "cpu_s": 0.0659029999999996
+            },
+            "max_relative_matrix": 2.9891839731869257e-06,
+            "max_scaled_error": 1.0619752598846807e-05,
+            "max_objective": 0.0010706000821905093,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.001605880461802016,
+            "max_power": 8.268770559261007e-06
+          },
+          {
+            "ghz": 30.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028969113,
+              "wall_s": 2.6896650420094375,
+              "cpu_s": 0.07003100000000018
+            },
+            "max_relative_matrix": 4.05836351577293e-06,
+            "max_scaled_error": 1.8653612866237346e-05,
+            "max_objective": 0.0037702597089150913,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0014479444193958163,
+            "max_power": 1.4196653611464605e-05
+          },
+          {
+            "ghz": 31.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.023521187,
+              "wall_s": 2.3527777080016676,
+              "cpu_s": 0.06638300000000008
+            },
+            "max_relative_matrix": 1.1096704258554482e-05,
+            "max_scaled_error": 7.832527472595441e-05,
+            "max_objective": 0.014776476730730792,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.004641146616340097,
+            "max_power": 2.2160294868067698e-05
+          },
+          {
+            "ghz": 31.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02995968,
+              "wall_s": 1.9772020420059562,
+              "cpu_s": 0.06547199999999975
+            },
+            "max_relative_matrix": 1.1262098451722684e-05,
+            "max_scaled_error": 7.333188497571363e-05,
+            "max_objective": 0.01713387045555237,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.008931137256790359,
+            "max_power": 3.464213724413412e-05
+          },
+          {
+            "ghz": 32.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028604241,
+              "wall_s": 1.4901665830111597,
+              "cpu_s": 0.06301799999999957
+            },
+            "max_relative_matrix": 4.200284814063516e-06,
+            "max_scaled_error": 2.888220048735679e-05,
+            "max_objective": 0.011584652643477966,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.002088654570447977,
+            "max_power": 3.265759945941804e-05
+          },
+          {
+            "ghz": 32.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033510896,
+              "wall_s": 2.30537445799564,
+              "cpu_s": 0.061786999999999814
+            },
+            "max_relative_matrix": 3.0286891346878116e-06,
+            "max_scaled_error": 3.1246342879853727e-05,
+            "max_objective": 0.005022053984902186,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0014428894735833786,
+            "max_power": 3.2444599325776036e-05
+          },
+          {
+            "ghz": 33.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028828991,
+              "wall_s": 2.3165924999921117,
+              "cpu_s": 0.06656200000000023
+            },
+            "max_relative_matrix": 2.5659215249115053e-06,
+            "max_scaled_error": 4.8002156545242276e-05,
+            "max_objective": 0.0013246309218502006,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0006982067141247195,
+            "max_power": 2.0789937794030156e-05
+          },
+          {
+            "ghz": 33.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029654613,
+              "wall_s": 2.6628133749763947,
+              "cpu_s": 0.0698129999999999
+            },
+            "max_relative_matrix": 1.4968728182750078e-06,
+            "max_scaled_error": 1.583015220158283e-05,
+            "max_objective": 0.0006103273142308296,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0001331605550265063,
+            "max_power": 4.237427240122438e-06
+          },
+          {
+            "ghz": 34.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028464102,
+              "wall_s": 1.6655437079898547,
+              "cpu_s": 0.0737230000000002
+            },
+            "max_relative_matrix": 2.5505685082842057e-06,
+            "max_scaled_error": 7.751237810064519e-06,
+            "max_objective": 0.0008292143894550463,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.00014204315241002108,
+            "max_power": 2.8075122913140405e-06
+          },
+          {
+            "ghz": 34.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02736262,
+              "wall_s": 1.3202564579842146,
+              "cpu_s": 0.06716699999999953
+            },
+            "max_relative_matrix": 7.254046457515135e-06,
+            "max_scaled_error": 4.25270974742394e-05,
+            "max_objective": 0.014204181136705074,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0008355105753265112,
+            "max_power": 1.5097542032355138e-05
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 43.80614983200212,
+        "prediction_cpu_s": 1.3719199999999994,
+        "comparison": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.603235991,
+          "wall_s": 45.39946504202089,
+          "cpu_s": 1.449477
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          34.5,
+          25.0,
+          28.5,
+          32.5,
+          35.0,
+          26.5,
+          30.5,
+          33.5,
+          25.5,
+          29.5,
+          34.0,
+          27.5,
+          31.5,
+          26.0,
+          33.0,
+          28.0,
+          32.0
+        ],
+        "loading": 0.0,
+        "supports": 17,
+        "fit": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.039482751,
+          "wall_s": 1.9913824170071166,
+          "cpu_s": 0.09386199999999967
+        },
+        "max_relative_matrix": 7.62102838181634e-08,
+        "max_scaled_error": 3.718251388562521e-07,
+        "max_objective": 6.186415049569405e-05,
+        "max_absolute_db": 2.2857350320364323e-05,
+        "max_power": 2.6661184196474785e-07,
+        "tests": [
+          {
+            "ghz": 25.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027870143,
+              "wall_s": 2.2879544160095975,
+              "cpu_s": 0.07030000000000047
+            },
+            "max_relative_matrix": 4.25583169938686e-09,
+            "max_scaled_error": 5.184037803473984e-08,
+            "max_objective": 3.717809931913507e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.3148840375523738e-06,
+            "max_power": 3.361901312892712e-08
+          },
+          {
+            "ghz": 25.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032977826,
+              "wall_s": 1.746239375002915,
+              "cpu_s": 0.06604600000000005
+            },
+            "max_relative_matrix": 8.173204525488283e-10,
+            "max_scaled_error": 6.35238345259026e-09,
+            "max_objective": 7.552299052804301e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.8292541519680884e-07,
+            "max_power": 5.060689312053057e-09
+          },
+          {
+            "ghz": 26.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028206045,
+              "wall_s": 1.8135371670068707,
+              "cpu_s": 0.07028699999999954
+            },
+            "max_relative_matrix": 3.6037262008139773e-10,
+            "max_scaled_error": 2.4817516375286175e-09,
+            "max_objective": 3.458426647284796e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.877512075825876e-06,
+            "max_power": 1.4631753031402184e-09
+          },
+          {
+            "ghz": 26.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.024764704,
+              "wall_s": 1.8776330830005463,
+              "cpu_s": 0.06984300000000054
+            },
+            "max_relative_matrix": 4.719710246459978e-10,
+            "max_scaled_error": 3.9686960680758904e-09,
+            "max_objective": 5.30448332369815e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.3541299556792463e-06,
+            "max_power": 1.8975145621435985e-09
+          },
+          {
+            "ghz": 27.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029525328,
+              "wall_s": 2.0639317909954116,
+              "cpu_s": 0.06675399999999954
+            },
+            "max_relative_matrix": 3.1936616838642054e-10,
+            "max_scaled_error": 3.6553913081623554e-09,
+            "max_objective": 4.4320754000182205e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.357634374253205e-07,
+            "max_power": 1.7300121057939322e-09
+          },
+          {
+            "ghz": 27.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032675908,
+              "wall_s": 2.0918960839917418,
+              "cpu_s": 0.06464599999999976
+            },
+            "max_relative_matrix": 1.0977749693516725e-10,
+            "max_scaled_error": 1.1987043061859973e-09,
+            "max_objective": 1.223359760160747e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.498546648800233e-08,
+            "max_power": 7.032792126437926e-10
+          },
+          {
+            "ghz": 28.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031284551,
+              "wall_s": 2.1228158750163857,
+              "cpu_s": 0.07239400000000007
+            },
+            "max_relative_matrix": 1.0826382057392275e-10,
+            "max_scaled_error": 6.109984740376717e-10,
+            "max_objective": 5.4483663802784577e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.015767353686851e-08,
+            "max_power": 5.705023675695031e-10
+          },
+          {
+            "ghz": 28.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.025967534,
+              "wall_s": 1.9560535000055097,
+              "cpu_s": 0.0710999999999995
+            },
+            "max_relative_matrix": 3.029342105682223e-10,
+            "max_scaled_error": 1.2590932883978223e-09,
+            "max_objective": 3.0837466624689114e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.3755762623008934e-07,
+            "max_power": 8.139144913599239e-10
+          },
+          {
+            "ghz": 29.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034334391,
+              "wall_s": 2.2256885829847306,
+              "cpu_s": 0.06786199999999987
+            },
+            "max_relative_matrix": 4.438026802338265e-10,
+            "max_scaled_error": 2.986128440814658e-09,
+            "max_objective": 5.554093718274089e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.0485165385817047e-07,
+            "max_power": 5.388439694442582e-10
+          },
+          {
+            "ghz": 29.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032111999,
+              "wall_s": 1.7930482499941718,
+              "cpu_s": 0.0682109999999998
+            },
+            "max_relative_matrix": 5.229883307484237e-10,
+            "max_scaled_error": 2.567366408356975e-09,
+            "max_objective": 3.5820735888592026e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.754116023084595e-07,
+            "max_power": 1.0490893154191383e-09
+          },
+          {
+            "ghz": 30.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029152795,
+              "wall_s": 1.6556078339926898,
+              "cpu_s": 0.06764100000000006
+            },
+            "max_relative_matrix": 5.451701661050578e-10,
+            "max_scaled_error": 1.8779157784365454e-09,
+            "max_objective": 3.4263672432643943e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 9.186278165051676e-07,
+            "max_power": 9.003474077395879e-10
+          },
+          {
+            "ghz": 30.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02766181,
+              "wall_s": 1.6425265000143554,
+              "cpu_s": 0.06861899999999999
+            },
+            "max_relative_matrix": 5.081724437553677e-10,
+            "max_scaled_error": 1.6907303890256742e-09,
+            "max_objective": 3.645318713552115e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 8.6845556981677e-07,
+            "max_power": 1.440927821505511e-09
+          },
+          {
+            "ghz": 31.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.026702213,
+              "wall_s": 1.6876207499881275,
+              "cpu_s": 0.06928100000000015
+            },
+            "max_relative_matrix": 3.969434619001994e-10,
+            "max_scaled_error": 1.550763607804928e-09,
+            "max_objective": 4.6273561338239233e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.4932062138420839e-06,
+            "max_power": 1.4131660286409442e-09
+          },
+          {
+            "ghz": 31.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032312701,
+              "wall_s": 1.328600542008644,
+              "cpu_s": 0.06627399999999994
+            },
+            "max_relative_matrix": 1.7902606444547282e-10,
+            "max_scaled_error": 6.960925465667363e-10,
+            "max_objective": 2.15397307101739e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 6.188289694021269e-07,
+            "max_power": 4.868391245693715e-10
+          },
+          {
+            "ghz": 32.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.025581037,
+              "wall_s": 1.8301720419840422,
+              "cpu_s": 0.0681509999999994
+            },
+            "max_relative_matrix": 2.1144432546104476e-10,
+            "max_scaled_error": 1.3195479671897677e-09,
+            "max_objective": 3.5611338944363524e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.546370892600179e-07,
+            "max_power": 3.767405831744952e-10
+          },
+          {
+            "ghz": 32.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031872745,
+              "wall_s": 2.0400008329888806,
+              "cpu_s": 0.06679600000000008
+            },
+            "max_relative_matrix": 5.319488810171188e-10,
+            "max_scaled_error": 2.9609016349851913e-09,
+            "max_objective": 5.773232487626956e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.6235182069036306e-06,
+            "max_power": 3.2191005971959896e-09
+          },
+          {
+            "ghz": 33.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.038691515,
+              "wall_s": 1.0699382500024512,
+              "cpu_s": 0.06083499999999997
+            },
+            "max_relative_matrix": 2.182938594913267e-09,
+            "max_scaled_error": 3.0427761762060375e-08,
+            "max_objective": 2.382318456284338e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.607317362858575e-06,
+            "max_power": 8.597087597372877e-09
+          },
+          {
+            "ghz": 33.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032485213,
+              "wall_s": 1.6542740000004414,
+              "cpu_s": 0.0682469999999995
+            },
+            "max_relative_matrix": 5.107940262837049e-09,
+            "max_scaled_error": 2.4084977686319083e-08,
+            "max_objective": 1.387285301746033e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.3854209644892148e-06,
+            "max_power": 8.032010001546297e-09
+          },
+          {
+            "ghz": 34.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.026333229,
+              "wall_s": 1.9078900419990532,
+              "cpu_s": 0.06880600000000037
+            },
+            "max_relative_matrix": 1.5997301866377027e-08,
+            "max_scaled_error": 8.421191732092362e-08,
+            "max_objective": 8.035313932452937e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.3949942911448245e-06,
+            "max_power": 3.127850209394545e-08
+          },
+          {
+            "ghz": 34.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.025645069,
+              "wall_s": 1.900339209008962,
+              "cpu_s": 0.06990600000000047
+            },
+            "max_relative_matrix": 7.62102838181634e-08,
+            "max_scaled_error": 3.718251388562521e-07,
+            "max_objective": 6.186415049569405e-05,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.2857350320364323e-05,
+            "max_power": 2.6661184196474785e-07
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 36.69576812599553,
+        "prediction_cpu_s": 1.361998999999999,
+        "comparison": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.62317437,
+          "wall_s": 38.588178959005745,
+          "cpu_s": 1.431083
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          35.0,
+          25.0,
+          32.0,
+          28.0,
+          34.0,
+          30.0,
+          26.0,
+          34.5,
+          33.0,
+          27.0,
+          29.0,
+          25.5,
+          33.5,
+          31.0,
+          26.5,
+          32.5,
+          31.5
+        ],
+        "loading": 30.0,
+        "supports": 17,
+        "fit": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.071809999,
+          "wall_s": 3.3067709160095546,
+          "cpu_s": 0.16405899999999995
+        },
+        "max_relative_matrix": 9.162707382726373e-09,
+        "max_scaled_error": 5.73790578310233e-08,
+        "max_objective": 2.1557477595024466e-05,
+        "max_absolute_db": 1.2818711277155969e-06,
+        "max_power": 3.991112595969071e-08,
+        "tests": [
+          {
+            "ghz": 25.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033110904,
+              "wall_s": 2.3544595829735044,
+              "cpu_s": 0.07101099999999949
+            },
+            "max_relative_matrix": 6.367338072827704e-10,
+            "max_scaled_error": 8.529101928426523e-09,
+            "max_objective": 1.029178093858718e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.2565125472626398e-07,
+            "max_power": 5.557239834974581e-09
+          },
+          {
+            "ghz": 25.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.035558549,
+              "wall_s": 2.3086847079975996,
+              "cpu_s": 0.0725579999999999
+            },
+            "max_relative_matrix": 1.3111581403787922e-10,
+            "max_scaled_error": 1.4427474326339506e-09,
+            "max_objective": 1.745438851230574e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.0603217896839423e-08,
+            "max_power": 1.2965793438901585e-09
+          },
+          {
+            "ghz": 26.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027321899,
+              "wall_s": 1.8639280409843195,
+              "cpu_s": 0.07316300000000009
+            },
+            "max_relative_matrix": 5.6161607152475437e-11,
+            "max_scaled_error": 3.699693329473064e-10,
+            "max_objective": 6.678374120383523e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.630765747332183e-07,
+            "max_power": 4.5534248593881443e-10
+          },
+          {
+            "ghz": 26.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030522447,
+              "wall_s": 2.2296171670022886,
+              "cpu_s": 0.07198299999999946
+            },
+            "max_relative_matrix": 4.711200901339061e-11,
+            "max_scaled_error": 3.273052107122254e-10,
+            "max_objective": 7.11972774070091e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.751377863069647e-08,
+            "max_power": 2.1604756872406483e-10
+          },
+          {
+            "ghz": 27.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030253802,
+              "wall_s": 2.1535243329999503,
+              "cpu_s": 0.0705480000000005
+            },
+            "max_relative_matrix": 1.1220331537504415e-10,
+            "max_scaled_error": 9.156837658489773e-10,
+            "max_objective": 1.293872742280655e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 9.36874991773428e-08,
+            "max_power": 3.672440129776078e-10
+          },
+          {
+            "ghz": 27.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031077818,
+              "wall_s": 1.9498382910096552,
+              "cpu_s": 0.076511
+            },
+            "max_relative_matrix": 1.475167237049981e-10,
+            "max_scaled_error": 1.512490636438694e-09,
+            "max_objective": 1.0635748992626759e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.066024629428553e-08,
+            "max_power": 8.948989327350887e-10
+          },
+          {
+            "ghz": 28.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.02684363,
+              "wall_s": 1.9197925829794258,
+              "cpu_s": 0.07678299999999982
+            },
+            "max_relative_matrix": 1.6126693592020002e-10,
+            "max_scaled_error": 1.3590909730964994e-09,
+            "max_objective": 8.144719032543435e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.9261906467537084e-08,
+            "max_power": 1.276945604811175e-09
+          },
+          {
+            "ghz": 28.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029781301,
+              "wall_s": 2.201475042005768,
+              "cpu_s": 0.07371000000000016
+            },
+            "max_relative_matrix": 1.5848555476344399e-10,
+            "max_scaled_error": 1.0043040010732085e-09,
+            "max_objective": 2.020368441435494e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.831000146087297e-08,
+            "max_power": 1.088478140953697e-09
+          },
+          {
+            "ghz": 29.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028334303,
+              "wall_s": 2.521217458008323,
+              "cpu_s": 0.0715950000000003
+            },
+            "max_relative_matrix": 1.4422268637317486e-10,
+            "max_scaled_error": 1.4579631132013068e-09,
+            "max_objective": 3.557209424798202e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.4940543292611295e-08,
+            "max_power": 6.625759940703801e-10
+          },
+          {
+            "ghz": 29.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034487046,
+              "wall_s": 1.8451805840013549,
+              "cpu_s": 0.06743099999999913
+            },
+            "max_relative_matrix": 1.2251283175794943e-10,
+            "max_scaled_error": 2.4044408538278125e-09,
+            "max_objective": 3.2683684025869297e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.046084128503018e-08,
+            "max_power": 6.106634087288398e-10
+          },
+          {
+            "ghz": 30.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033245901,
+              "wall_s": 2.411292415985372,
+              "cpu_s": 0.07361700000000049
+            },
+            "max_relative_matrix": 9.48409755321389e-11,
+            "max_scaled_error": 1.488603610747911e-09,
+            "max_objective": 1.2332299093031907e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 6.030363222848091e-08,
+            "max_power": 1.060088128390646e-09
+          },
+          {
+            "ghz": 30.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034516998,
+              "wall_s": 2.9207511659769807,
+              "cpu_s": 0.07777500000000082
+            },
+            "max_relative_matrix": 6.100177556124844e-11,
+            "max_scaled_error": 4.2519621157310894e-10,
+            "max_objective": 1.8309518168280192e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 4.309891000845639e-08,
+            "max_power": 6.835874089006211e-10
+          },
+          {
+            "ghz": 31.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.035170447,
+              "wall_s": 3.0114311249926686,
+              "cpu_s": 0.07676399999999894
+            },
+            "max_relative_matrix": 2.1208167216088232e-11,
+            "max_scaled_error": 1.9393227764415619e-10,
+            "max_objective": 8.930106787374825e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.659589161555096e-08,
+            "max_power": 9.925316124537176e-11
+          },
+          {
+            "ghz": 31.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032510297,
+              "wall_s": 2.9506538750138134,
+              "cpu_s": 0.07853300000000019
+            },
+            "max_relative_matrix": 2.0323333798946976e-11,
+            "max_scaled_error": 1.6431359976346963e-10,
+            "max_objective": 5.144255510458606e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 6.025497817814468e-08,
+            "max_power": 1.1778145125873607e-10
+          },
+          {
+            "ghz": 32.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027247358,
+              "wall_s": 2.2309314160083886,
+              "cpu_s": 0.07978700000000138
+            },
+            "max_relative_matrix": 6.189823172463793e-11,
+            "max_scaled_error": 5.046883207645199e-10,
+            "max_objective": 1.617086695659964e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.1438021585953711e-07,
+            "max_power": 5.825279703053354e-10
+          },
+          {
+            "ghz": 32.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030378613,
+              "wall_s": 2.2225689579790924,
+              "cpu_s": 0.07293699999999959
+            },
+            "max_relative_matrix": 1.8769140811089187e-10,
+            "max_scaled_error": 2.8683414162363383e-09,
+            "max_objective": 4.934073274398543e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 4.711316178002001e-07,
+            "max_power": 1.148874884115969e-09
+          },
+          {
+            "ghz": 33.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031281766,
+              "wall_s": 2.2850426670047455,
+              "cpu_s": 0.07191100000000006
+            },
+            "max_relative_matrix": 4.532558930861712e-10,
+            "max_scaled_error": 4.840793366156504e-09,
+            "max_objective": 4.2945437428443256e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.775030987550265e-07,
+            "max_power": 9.822574420503827e-10
+          },
+          {
+            "ghz": 33.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.025528819,
+              "wall_s": 1.1385234580084216,
+              "cpu_s": 0.07214099999999846
+            },
+            "max_relative_matrix": 6.11064166026556e-10,
+            "max_scaled_error": 3.3374922973431845e-09,
+            "max_objective": 4.600137373245161e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.7972456931100331e-07,
+            "max_power": 1.1789325626843095e-09
+          },
+          {
+            "ghz": 34.25,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032866031,
+              "wall_s": 1.9189604590064846,
+              "cpu_s": 0.06871899999999975
+            },
+            "max_relative_matrix": 1.847407097751032e-09,
+            "max_scaled_error": 1.6351505038869618e-08,
+            "max_objective": 2.0191014868942148e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.5156420884718385e-07,
+            "max_power": 2.9030337023172592e-09
+          },
+          {
+            "ghz": 34.75,
+            "timing": {
+              "rss_peak_bytes": 113377280,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029168939,
+              "wall_s": 2.2748730829916894,
+              "cpu_s": 0.07381700000000002
+            },
+            "max_relative_matrix": 9.162707382726373e-09,
+            "max_scaled_error": 5.73790578310233e-08,
+            "max_objective": 2.1557477595024466e-05,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.2818711277155969e-06,
+            "max_power": 3.991112595969071e-08
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 44.712746412929846,
+        "prediction_cpu_s": 1.4712939999999985,
+        "comparison": {
+          "rss_peak_bytes": 113377280,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.659537787,
+          "wall_s": 46.649845667008776,
+          "cpu_s": 1.5654890000000004
+        }
+      }
+    ]
+  },
+  "test_setup": {
+    "direct_gap": 3.865352482534945e-12,
+    "time": {
+      "rss_peak_bytes": 133611520,
+      "footprint_peak_bytes": 171426392,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 1.480550864,
+      "wall_s": 95.04125783298514,
+      "cpu_s": 3.8254600000000014
+    }
+  },
+  "offgrid_test": {
+    "cases": 40960,
+    "frequencies_ghz": [
+      25.037,
+      25.711,
+      25.813,
+      26.383,
+      27.839,
+      28.581,
+      29.967,
+      31.719,
+      33.659,
+      34.943
+    ],
+    "models": [
+      {
+        "training_ghz": [
+          25.0,
+          26.0,
+          27.0,
+          28.0,
+          29.0,
+          30.0,
+          31.0,
+          32.0,
+          33.0,
+          34.0,
+          35.0
+        ],
+        "nodes_ghz": [
+          35.0,
+          25.0,
+          29.0,
+          33.0,
+          27.0,
+          34.0,
+          31.0,
+          26.0
+        ],
+        "loading": 0.0,
+        "supports": 8,
+        "fit": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.018322547,
+          "wall_s": 0.5967846660059877,
+          "cpu_s": 0.046924999999999883
+        },
+        "max_relative_matrix": 0.0013385551779635848,
+        "max_scaled_error": 0.011621840063259963,
+        "max_objective": 3.660362514030112,
+        "max_absolute_db": 5.976239345446786,
+        "max_power": 0.008850085426354237,
+        "tests": [
+          {
+            "ghz": 25.037,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031507886,
+              "wall_s": 2.4060666660079733,
+              "cpu_s": 0.06877099999999992
+            },
+            "max_relative_matrix": 0.00011350061758686906,
+            "max_scaled_error": 0.0011674458702280789,
+            "max_objective": 0.172346716348585,
+            "threshold_mistakes": 1,
+            "max_absolute_db": 0.033856493000374174,
+            "max_power": 0.0009446797123708328
+          },
+          {
+            "ghz": 25.711,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034555529,
+              "wall_s": 2.288392207992729,
+              "cpu_s": 0.06989100000000015
+            },
+            "max_relative_matrix": 0.00030200333461587105,
+            "max_scaled_error": 0.0021182010125041727,
+            "max_objective": 0.503980217313142,
+            "threshold_mistakes": 4,
+            "max_absolute_db": 0.07393328972260173,
+            "max_power": 0.0014257371487543802
+          },
+          {
+            "ghz": 25.813,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029327957,
+              "wall_s": 2.076743917015847,
+              "cpu_s": 0.06781299999999924
+            },
+            "max_relative_matrix": 0.0001946749551881902,
+            "max_scaled_error": 0.0012780012117830364,
+            "max_objective": 0.2718952347080972,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.045663523185005495,
+            "max_power": 0.0008344877066947531
+          },
+          {
+            "ghz": 26.383,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031718117,
+              "wall_s": 2.3936155840056017,
+              "cpu_s": 0.06782800000000044
+            },
+            "max_relative_matrix": 0.00025469273466638176,
+            "max_scaled_error": 0.0016380938943098657,
+            "max_objective": 0.2532693539116053,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.7287293414750324,
+            "max_power": 0.0007826284517583604
+          },
+          {
+            "ghz": 27.839,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029997244,
+              "wall_s": 1.5071070840058383,
+              "cpu_s": 0.06715400000000038
+            },
+            "max_relative_matrix": 0.0010286037831657429,
+            "max_scaled_error": 0.007422778740030012,
+            "max_objective": 0.8453602298257294,
+            "threshold_mistakes": 9,
+            "max_absolute_db": 0.1580092969365981,
+            "max_power": 0.003395233571104439
+          },
+          {
+            "ghz": 28.581,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027881937,
+              "wall_s": 2.313759208016563,
+              "cpu_s": 0.06873200000000068
+            },
+            "max_relative_matrix": 0.0008083395031473109,
+            "max_scaled_error": 0.00686589177580276,
+            "max_objective": 0.5450351823074087,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.18326626547580524,
+            "max_power": 0.004819583173125086
+          },
+          {
+            "ghz": 29.967,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027429832,
+              "wall_s": 2.042984666011762,
+              "cpu_s": 0.06593999999999944
+            },
+            "max_relative_matrix": 0.0013385551779635848,
+            "max_scaled_error": 0.0069416401959614404,
+            "max_objective": 2.1063973741385666,
+            "threshold_mistakes": 1,
+            "max_absolute_db": 0.4053767183317025,
+            "max_power": 0.0038093359800789317
+          },
+          {
+            "ghz": 31.719,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.03348565,
+              "wall_s": 2.2834655409969855,
+              "cpu_s": 0.06424600000000069
+            },
+            "max_relative_matrix": 0.0012915457110779438,
+            "max_scaled_error": 0.006880272337114857,
+            "max_objective": 3.660362514030112,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.976239345446786,
+            "max_power": 0.008850085426354237
+          },
+          {
+            "ghz": 33.659,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033455315,
+              "wall_s": 2.234810375026427,
+              "cpu_s": 0.06356599999999979
+            },
+            "max_relative_matrix": 0.0010904349585387136,
+            "max_scaled_error": 0.011621840063259963,
+            "max_objective": 0.5543829959856481,
+            "threshold_mistakes": 9,
+            "max_absolute_db": 0.10630504520316289,
+            "max_power": 0.0025186004571109977
+          },
+          {
+            "ghz": 34.943,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029113613,
+              "wall_s": 1.9353681250067893,
+              "cpu_s": 0.06725700000000145
+            },
+            "max_relative_matrix": 0.0008102325259021909,
+            "max_scaled_error": 0.009393165867962128,
+            "max_objective": 2.9627950114759187,
+            "threshold_mistakes": 1,
+            "max_absolute_db": 0.41635216211434073,
+            "max_power": 0.007666662359626042
+          }
+        ],
+        "threshold_mistakes": 25,
+        "prediction_wall_s": 21.482313374086516,
+        "prediction_cpu_s": 0.6711980000000022,
+        "comparison": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.324971678,
+          "wall_s": 22.179035166976973,
+          "cpu_s": 0.703869000000001
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          34.5,
+          25.0,
+          28.5,
+          32.5,
+          35.0,
+          26.5,
+          30.5,
+          33.5,
+          25.5,
+          29.5,
+          34.0
+        ],
+        "loading": 0.0,
+        "supports": 11,
+        "fit": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.044615356,
+          "wall_s": 2.2312178330030292,
+          "cpu_s": 0.09613700000000058
+        },
+        "max_relative_matrix": 2.5469227625987117e-05,
+        "max_scaled_error": 8.249775045795123e-05,
+        "max_objective": 0.021968993814368787,
+        "max_absolute_db": 0.02051838881751749,
+        "max_power": 4.8574141373769475e-05,
+        "tests": [
+          {
+            "ghz": 25.037,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.031371021,
+              "wall_s": 2.3229062499885913,
+              "cpu_s": 0.06740299999999877
+            },
+            "max_relative_matrix": 5.106520234295222e-06,
+            "max_scaled_error": 2.192710735918202e-05,
+            "max_objective": 0.0019610098469797776,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.000681878594738298,
+            "max_power": 1.4476993185796871e-05
+          },
+          {
+            "ghz": 25.711,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032955571,
+              "wall_s": 2.8497928750002757,
+              "cpu_s": 0.07080799999999954
+            },
+            "max_relative_matrix": 1.1562754722791462e-05,
+            "max_scaled_error": 6.114592467951022e-05,
+            "max_objective": 0.017538688014838044,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0010788086977871793,
+            "max_power": 2.1299230189869567e-05
+          },
+          {
+            "ghz": 25.813,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.037284673,
+              "wall_s": 2.181255458999658,
+              "cpu_s": 0.06353099999999934
+            },
+            "max_relative_matrix": 1.5171827114001378e-05,
+            "max_scaled_error": 8.180119959497745e-05,
+            "max_objective": 0.021968993814368787,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0018529815963418672,
+            "max_power": 2.715065293623642e-05
+          },
+          {
+            "ghz": 26.383,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033507214,
+              "wall_s": 2.8594125419913325,
+              "cpu_s": 0.0738669999999999
+            },
+            "max_relative_matrix": 6.101332315665236e-06,
+            "max_scaled_error": 2.0638744261821292e-05,
+            "max_objective": 0.0037898984331832253,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.02051838881751749,
+            "max_power": 1.5535907208180655e-05
+          },
+          {
+            "ghz": 27.839,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.035524586,
+              "wall_s": 2.8524575000046752,
+              "cpu_s": 0.07032400000000116
+            },
+            "max_relative_matrix": 2.5469227625987117e-05,
+            "max_scaled_error": 8.249775045795123e-05,
+            "max_objective": 0.007383617843572665,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0034622459281636003,
+            "max_power": 4.8574141373769475e-05
+          },
+          {
+            "ghz": 28.581,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.0295151,
+              "wall_s": 3.1436369589937385,
+              "cpu_s": 0.0695800000000002
+            },
+            "max_relative_matrix": 2.0881242160145475e-06,
+            "max_scaled_error": 5.167465638677981e-06,
+            "max_objective": 0.0009094637423316954,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0001546321495838797,
+            "max_power": 4.7855634637272715e-06
+          },
+          {
+            "ghz": 29.967,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.041743979,
+              "wall_s": 5.46997162498883,
+              "cpu_s": 0.07462400000000002
+            },
+            "max_relative_matrix": 4.0507344919124255e-06,
+            "max_scaled_error": 1.7145317321028604e-05,
+            "max_objective": 0.0019696297223958936,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0006015240174242333,
+            "max_power": 7.222458252964525e-06
+          },
+          {
+            "ghz": 31.719,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.036918382,
+              "wall_s": 6.113719290995505,
+              "cpu_s": 0.07517800000000108
+            },
+            "max_relative_matrix": 1.1500320483972077e-05,
+            "max_scaled_error": 7.408536337430438e-05,
+            "max_objective": 0.01534784119530741,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.009566424539470162,
+            "max_power": 3.190690810606078e-05
+          },
+          {
+            "ghz": 33.659,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.035017477,
+              "wall_s": 3.4476537500158884,
+              "cpu_s": 0.07460500000000003
+            },
+            "max_relative_matrix": 1.2380232319097868e-06,
+            "max_scaled_error": 1.5669030925143565e-05,
+            "max_objective": 0.0005797501942979011,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.00013998136470409428,
+            "max_power": 4.490150359554024e-06
+          },
+          {
+            "ghz": 34.943,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034050864,
+              "wall_s": 1.8143297909991816,
+              "cpu_s": 0.06808799999999948
+            },
+            "max_relative_matrix": 4.746922635553007e-06,
+            "max_scaled_error": 3.5954236590847914e-05,
+            "max_objective": 0.013302827501348702,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 0.0014412463831125514,
+            "max_power": 7.0910574959254236e-06
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 33.055136041977676,
+        "prediction_cpu_s": 0.7080079999999995,
+        "comparison": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.363148464,
+          "wall_s": 33.85403812499135,
+          "cpu_s": 0.7458019999999994
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          34.5,
+          25.0,
+          28.5,
+          32.5,
+          35.0,
+          26.5,
+          30.5,
+          33.5,
+          25.5,
+          29.5,
+          34.0,
+          27.5,
+          31.5,
+          26.0,
+          33.0,
+          28.0,
+          32.0
+        ],
+        "loading": 0.0,
+        "supports": 17,
+        "fit": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.040355048,
+          "wall_s": 1.9214613339863718,
+          "cpu_s": 0.1035629999999994
+        },
+        "max_relative_matrix": 6.000580242772796e-08,
+        "max_scaled_error": 3.355684770056655e-07,
+        "max_objective": 7.462733111651687e-05,
+        "max_absolute_db": 5.122809332623538e-05,
+        "max_power": 3.5466285086549476e-07,
+        "tests": [
+          {
+            "ghz": 25.037,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034717304,
+              "wall_s": 2.633588291995693,
+              "cpu_s": 0.07206099999999971
+            },
+            "max_relative_matrix": 2.7374141805030333e-09,
+            "max_scaled_error": 3.834648142723533e-08,
+            "max_objective": 2.642912932060426e-06,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 9.172077790365369e-07,
+            "max_power": 2.342753213646631e-08
+          },
+          {
+            "ghz": 25.711,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.034407547,
+              "wall_s": 3.045732832979411,
+              "cpu_s": 0.06928900000000127
+            },
+            "max_relative_matrix": 8.740965996315048e-10,
+            "max_scaled_error": 6.80108652728606e-09,
+            "max_objective": 8.21409400941775e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 4.09727658415938e-07,
+            "max_power": 5.565140070995511e-09
+          },
+          {
+            "ghz": 25.813,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.033590734,
+              "wall_s": 2.3619677080132533,
+              "cpu_s": 0.0676559999999995
+            },
+            "max_relative_matrix": 6.508395838709661e-10,
+            "max_scaled_error": 5.001437319851476e-09,
+            "max_objective": 5.789781596376997e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.794656636486895e-07,
+            "max_power": 3.8360754017752186e-09
+          },
+          {
+            "ghz": 26.383,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032503605,
+              "wall_s": 1.420342792000156,
+              "cpu_s": 0.06692799999999899
+            },
+            "max_relative_matrix": 2.252227741900598e-10,
+            "max_scaled_error": 1.608016969578685e-09,
+            "max_objective": 2.2721744130649313e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.327214492993187e-06,
+            "max_power": 9.20239690005431e-10
+          },
+          {
+            "ghz": 27.839,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032533414,
+              "wall_s": 1.9513892079994548,
+              "cpu_s": 0.06878799999999963
+            },
+            "max_relative_matrix": 8.753808281023952e-11,
+            "max_scaled_error": 8.927526569853701e-10,
+            "max_objective": 8.884936164577084e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.3469032893232004e-08,
+            "max_power": 5.591148100059229e-10
+          },
+          {
+            "ghz": 28.581,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030990789,
+              "wall_s": 2.4934530000027735,
+              "cpu_s": 0.07028299999999987
+            },
+            "max_relative_matrix": 8.614249550618674e-11,
+            "max_scaled_error": 3.3932114062995566e-10,
+            "max_objective": 6.479581315943506e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.8609343169441498e-08,
+            "max_power": 2.9230756704023975e-10
+          },
+          {
+            "ghz": 29.967,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.028810677,
+              "wall_s": 2.3751856659946498,
+              "cpu_s": 0.06751900000000077
+            },
+            "max_relative_matrix": 7.588480773077812e-10,
+            "max_scaled_error": 3.4408735416491256e-09,
+            "max_objective": 4.213896218629998e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 4.891050823813398e-07,
+            "max_power": 1.4584611851553575e-09
+          },
+          {
+            "ghz": 31.719,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.037009899,
+              "wall_s": 2.2546186659892555,
+              "cpu_s": 0.06692199999999993
+            },
+            "max_relative_matrix": 1.7652340093528748e-10,
+            "max_scaled_error": 6.781103678576983e-10,
+            "max_objective": 2.1904162395003368e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.8018949782717625e-06,
+            "max_power": 5.111034928617642e-10
+          },
+          {
+            "ghz": 33.659,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.027799445,
+              "wall_s": 1.7794996250013355,
+              "cpu_s": 0.06927100000000053
+            },
+            "max_relative_matrix": 3.676470061464674e-09,
+            "max_scaled_error": 1.2769777499310742e-08,
+            "max_objective": 8.360417904640371e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.8397003835315112e-06,
+            "max_power": 4.744614590102003e-09
+          },
+          {
+            "ghz": 34.943,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.03295699,
+              "wall_s": 2.753597999981139,
+              "cpu_s": 0.07162600000000019
+            },
+            "max_relative_matrix": 6.000580242772796e-08,
+            "max_scaled_error": 3.355684770056655e-07,
+            "max_objective": 7.462733111651687e-05,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 5.122809332623538e-05,
+            "max_power": 3.5466285086549476e-07
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 23.06937578995712,
+        "prediction_cpu_s": 0.6903430000000004,
+        "comparison": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.338557154,
+          "wall_s": 23.599449917004677,
+          "cpu_s": 0.7210629999999991
+        }
+      },
+      {
+        "training_ghz": [
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0
+        ],
+        "nodes_ghz": [
+          35.0,
+          25.0,
+          32.0,
+          28.0,
+          34.0,
+          30.0,
+          26.0,
+          34.5,
+          33.0,
+          27.0,
+          29.0,
+          25.5,
+          33.5,
+          31.0,
+          26.5,
+          32.5,
+          31.5
+        ],
+        "loading": 30.0,
+        "supports": 17,
+        "fit": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.080736995,
+          "wall_s": 6.290400333004072,
+          "cpu_s": 0.21677299999999988
+        },
+        "max_relative_matrix": 7.488610848709877e-09,
+        "max_scaled_error": 6.993684843100331e-08,
+        "max_objective": 2.4666953123642088e-05,
+        "max_absolute_db": 1.0535275614618903e-06,
+        "max_power": 2.243912927690772e-08,
+        "tests": [
+          {
+            "ghz": 25.037,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.037127033,
+              "wall_s": 2.6086867089907173,
+              "cpu_s": 0.08078000000000074
+            },
+            "max_relative_matrix": 3.9152303546148224e-10,
+            "max_scaled_error": 5.03033573314345e-09,
+            "max_objective": 6.17713823203303e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 6.897693872303817e-08,
+            "max_power": 3.055075747937508e-09
+          },
+          {
+            "ghz": 25.711,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030828478,
+              "wall_s": 2.2843968340021092,
+              "cpu_s": 0.07083200000000112
+            },
+            "max_relative_matrix": 1.3980840937581564e-10,
+            "max_scaled_error": 1.6011178161079442e-09,
+            "max_objective": 1.8576255911284534e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.2265147559114797e-08,
+            "max_power": 1.3839531742831923e-09
+          },
+          {
+            "ghz": 25.813,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.029908565,
+              "wall_s": 1.7377547920041252,
+              "cpu_s": 0.07232400000000005
+            },
+            "max_relative_matrix": 1.0480013575609088e-10,
+            "max_scaled_error": 1.0678350056044412e-09,
+            "max_objective": 1.3393523090599047e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.6001886014835895e-08,
+            "max_power": 1.0301770547727074e-09
+          },
+          {
+            "ghz": 26.383,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032954439,
+              "wall_s": 2.3900693749892525,
+              "cpu_s": 0.07106699999999933
+            },
+            "max_relative_matrix": 3.3557288256225874e-11,
+            "max_scaled_error": 2.25399809927751e-10,
+            "max_objective": 4.492034122449695e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.0182080174717973e-07,
+            "max_power": 2.4271029630540397e-10
+          },
+          {
+            "ghz": 27.839,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032328432,
+              "wall_s": 1.74533279100433,
+              "cpu_s": 0.0675920000000012
+            },
+            "max_relative_matrix": 1.0372700415850392e-10,
+            "max_scaled_error": 1.0358813066583632e-09,
+            "max_objective": 6.797294815896748e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.2816382603385771e-08,
+            "max_power": 6.793524631731884e-10
+          },
+          {
+            "ghz": 28.581,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030788602,
+              "wall_s": 2.0306473749806173,
+              "cpu_s": 0.06861299999999915
+            },
+            "max_relative_matrix": 2.2031593112104584e-10,
+            "max_scaled_error": 1.2142453709174106e-09,
+            "max_objective": 2.0426019631258896e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 3.628143485988379e-08,
+            "max_power": 1.6611020337009563e-09
+          },
+          {
+            "ghz": 29.967,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.0302855,
+              "wall_s": 1.9238999160006642,
+              "cpu_s": 0.0716759999999983
+            },
+            "max_relative_matrix": 1.6276188526057257e-11,
+            "max_scaled_error": 3.222035379243001e-10,
+            "max_objective": 3.90149637041759e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 4.47831939447011e-09,
+            "max_power": 1.2445738883926083e-10
+          },
+          {
+            "ghz": 31.719,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.030520543,
+              "wall_s": 1.9174780409957748,
+              "cpu_s": 0.07128800000000268
+            },
+            "max_relative_matrix": 1.9605780303936983e-11,
+            "max_scaled_error": 1.7357907703778133e-10,
+            "max_objective": 5.472125508276804e-08,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 2.3529855893728596e-07,
+            "max_power": 1.038942265552123e-10
+          },
+          {
+            "ghz": 33.659,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032017889,
+              "wall_s": 2.007690625003306,
+              "cpu_s": 0.06716399999999823
+            },
+            "max_relative_matrix": 4.46494933631509e-10,
+            "max_scaled_error": 1.9519205807227992e-09,
+            "max_objective": 2.7261305746151265e-07,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.5437782360362342e-07,
+            "max_power": 8.11360978403286e-10
+          },
+          {
+            "ghz": 34.943,
+            "timing": {
+              "rss_peak_bytes": 133611520,
+              "footprint_peak_bytes": 171426392,
+              "host_ram_bytes": 34359738368,
+              "cpus": 10,
+              "thermal": 0,
+              "process_energy_j": 0.032633591,
+              "wall_s": 2.3212160839757416,
+              "cpu_s": 0.07029999999999959
+            },
+            "max_relative_matrix": 7.488610848709877e-09,
+            "max_scaled_error": 6.993684843100331e-08,
+            "max_objective": 2.4666953123642088e-05,
+            "threshold_mistakes": 0,
+            "max_absolute_db": 1.0535275614618903e-06,
+            "max_power": 2.243912927690772e-08
+          }
+        ],
+        "threshold_mistakes": 0,
+        "prediction_wall_s": 20.96717254194664,
+        "prediction_cpu_s": 0.7116360000000004,
+        "comparison": {
+          "rss_peak_bytes": 133611520,
+          "footprint_peak_bytes": 171426392,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.330567737,
+          "wall_s": 21.77987983400817,
+          "cpu_s": 0.7411280000000016
+        }
+      }
+    ]
+  },
+  "proposals": {
+    "status": "estimate",
+    "sample_count": 401,
+    "layout_frequencies": 1642496,
+    "eligible": 2366,
+    "coarse_passes": 2395,
+    "missed_by_5": [
+      1554,
+      1558,
+      1562,
+      1566,
+      1682,
+      1686,
+      1690,
+      1694,
+      1802,
+      1806,
+      1810,
+      1814,
+      1818,
+      1822,
+      1938,
+      1942,
+      1946,
+      1950,
+      3395,
+      3427,
+      3555,
+      3602,
+      3850,
+      3854,
+      3907,
+      3939,
+      3982,
+      3998,
+      4067
+    ],
+    "missed_by_41": [],
+    "worst_missed_by_5": 1802,
+    "worst_missed_by_41": null,
+    "mean_winner": 669,
+    "mean_score": 10.300156873065418,
+    "maximin_id": 4052,
+    "min_matched_directivity": 8.683597217887252,
+    "cost": {
+      "rss_peak_bytes": 133611520,
+      "footprint_peak_bytes": 218727072,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 13.287265593,
+      "wall_s": 988.8845054580015,
+      "cpu_s": 29.485686999999995
+    },
+    "to_test": [
+      {
+        "code": 1802,
+        "ghz": 25.85693046760823,
+        "bracket_ghz": [
+          25.825,
+          25.875
+        ],
+        "estimate": {
+          "status": "estimate",
+          "ghz": 25.85693046760823,
+          "s11": [
+            0.29334193577373785,
+            -0.4107229496239367
+          ],
+          "reflection_db": -5.9389802633028275,
+          "power": 0.25474283263127057,
+          "slope_per_ghz": -1.2359561104303668e-15
+        },
+        "reason": "maximum among original five-point passes"
+      }
+    ]
+  },
+  "fresh_solves": [
+    {
+      "spec": {
+        "code": 1802,
+        "ghz": 25.85693046760823,
+        "bracket_ghz": [
+          25.825,
+          25.875
+        ],
+        "estimate": {
+          "status": "estimate",
+          "ghz": 25.85693046760823,
+          "s11": [
+            0.29334193577373785,
+            -0.4107229496239367
+          ],
+          "reflection_db": -5.9389802633028275,
+          "power": 0.25474283263127057,
+          "slope_per_ghz": -1.2359561104303668e-15
+        },
+        "reason": "maximum among original five-point passes"
+      },
+      "tiles": [
+        "xx.................xx",
+        "....x.x..xxx..x.x....",
+        ".......x..x..x.......",
+        ".x...x.x..x..x.x...x.",
+        "..x....xx.x.xx....x..",
+        ".x.x....x.x.x....x.x.",
+        "..xx.x.xx...xx.x.xx..",
+        ".xx...x.x...x.x...xx.",
+        ".xx......x.x......xx.",
+        "....xx.x.x.x.x.xx....",
+        ".xxxxx.x.x.x.x.xxxxx.",
+        "....xx.x.x.x.x.xx....",
+        ".xx......x.x......xx.",
+        ".xx...x.x...x.x...xx.",
+        "..xx.x.xx...xx.x.xx..",
+        ".x.x....x.x.x....x.x.",
+        "..x....xx.x.xx....x..",
+        ".x...x.x..x..x.x...x.",
+        ".......x..x..x.......",
+        "....x.x..xxx..x.x....",
+        "xx.................xx"
+      ],
+      "predicted": {
+        "status": "estimate",
+        "ghz": 25.85693046760823,
+        "s11": [
+          0.29334193577373785,
+          -0.4107229496239367
+        ],
+        "reflection_db": -5.9389802633028275,
+        "power": 0.25474283263127057,
+        "slope_per_ghz": -1.2359561104303668e-15
+      },
+      "full": {
+        "relative_rhs": 6.031544858664316e-12,
+        "relative_field": 6.376833249178948e-11,
+        "far_relative": 8.835810687711698e-13,
+        "cross_relative": 2.785279122149477e-18,
+        "voltage_relative": 3.759443689423586e-13,
+        "pec_max_over_port": 5.431229740300951e-14,
+        "measurements": {
+          "ghz": 25.85693046760823,
+          "impedance_ohm": [
+            55.77779888675507,
+            -61.480044942492306
+          ],
+          "s11": [
+            0.29334193571710654,
+            -0.4107229495066275
+          ],
+          "reflection_db": -5.938980265512085,
+          "directivity": 6.761650208829798,
+          "objective": 118.81897378201064
+        },
+        "active_edges": 3240
+      },
+      "violates": true,
+      "db_gap": 2.2092576656973506e-09,
+      "cost": {
+        "rss_peak_bytes": 742162432,
+        "footprint_peak_bytes": 1137739144,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 8.312354106,
+        "wall_s": 266.22035837499425,
+        "cpu_s": 33.488113
+      }
+    }
+  ]
+}

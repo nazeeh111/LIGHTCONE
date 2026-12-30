@@ -1,0 +1,906 @@
+{
+  "workers": 4,
+  "repetitions": 3,
+  "band": [
+    {
+      "ghz": 25.0,
+      "edges": 186,
+      "leaves": 4096,
+      "shared_root": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 78692904,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.028231768,
+        "wall_s": 2.2922133749962086,
+        "cpu_s": 0.10602500000000004
+      },
+      "index_generation": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 82608680,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.008851398,
+        "wall_s": 0.5227256670041243,
+        "cpu_s": 0.017783000000000104
+      },
+      "methods": {
+        "tree": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.052747505,
+            "wall_s": 5.19740124999953,
+            "cpu_s": 0.14074299999999984
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.05510648,
+            "wall_s": 5.588740708990372,
+            "cpu_s": 0.12831899999999763
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.071217076,
+            "wall_s": 2.0140466669981834,
+            "cpu_s": 0.13723400000000296
+          }
+        ],
+        "parallel_lu": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.944362968,
+            "wall_s": 53.29351154199685,
+            "cpu_s": 5.571104
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.966299239,
+            "wall_s": 52.126137791987276,
+            "cpu_s": 5.632337999999999
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.95472555,
+            "wall_s": 46.68953054198937,
+            "cpu_s": 5.571932
+          }
+        ],
+        "lapack": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.676311778,
+            "wall_s": 61.65249520800717,
+            "cpu_s": 1.8196089999999998
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.667656018,
+            "wall_s": 47.84965362500225,
+            "cpu_s": 1.8484749999999988
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 82625064,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.819178733,
+            "wall_s": 33.23582924999937,
+            "cpu_s": 2.0152490000000007
+          }
+        ]
+      },
+      "medians": {
+        "tree": {
+          "wall_s": 5.19740124999953,
+          "cpu_s": 0.13723400000000296
+        },
+        "parallel_lu": {
+          "wall_s": 52.126137791987276,
+          "cpu_s": 5.571932
+        },
+        "lapack": {
+          "wall_s": 47.84965362500225,
+          "cpu_s": 1.8484749999999988
+        }
+      },
+      "max_error": 3.439026841078885e-12
+    },
+    {
+      "ghz": 27.5,
+      "edges": 186,
+      "leaves": 4096,
+      "shared_root": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 85672488,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.028781105,
+        "wall_s": 2.30979795899475,
+        "cpu_s": 0.08993500000000054
+      },
+      "index_generation": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 85672488,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.009257434,
+        "wall_s": 0.0297125409997534,
+        "cpu_s": 0.017253000000000185
+      },
+      "methods": {
+        "tree": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.052716477,
+            "wall_s": 4.963347415992757,
+            "cpu_s": 0.12446299999999866
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.055083937,
+            "wall_s": 3.430053208008758,
+            "cpu_s": 0.11937799999999754
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.051534545,
+            "wall_s": 2.1769739169976674,
+            "cpu_s": 0.11904900000000396
+          }
+        ],
+        "parallel_lu": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.905950787,
+            "wall_s": 51.39013533300022,
+            "cpu_s": 5.599291999999998
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.914718079,
+            "wall_s": 52.75270879200252,
+            "cpu_s": 5.63776
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.910824168,
+            "wall_s": 45.32557729200926,
+            "cpu_s": 5.534953999999999
+          }
+        ],
+        "lapack": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.628753229,
+            "wall_s": 58.874880082992604,
+            "cpu_s": 1.7782250000000026
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.643726611,
+            "wall_s": 53.132556957993074,
+            "cpu_s": 1.7895089999999954
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.61407848,
+            "wall_s": 49.651161292000324,
+            "cpu_s": 1.6612700000000018
+          }
+        ]
+      },
+      "medians": {
+        "tree": {
+          "wall_s": 3.430053208008758,
+          "cpu_s": 0.11937799999999754
+        },
+        "parallel_lu": {
+          "wall_s": 51.39013533300022,
+          "cpu_s": 5.599291999999998
+        },
+        "lapack": {
+          "wall_s": 53.132556957993074,
+          "cpu_s": 1.7782250000000026
+        }
+      },
+      "max_error": 2.4442670110147446e-12
+    },
+    {
+      "ghz": 30.0,
+      "edges": 186,
+      "leaves": 4096,
+      "shared_root": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 85672488,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.029105656,
+        "wall_s": 1.6830900000059046,
+        "cpu_s": 0.10463500000000181
+      },
+      "index_generation": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 85672488,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.009742869,
+        "wall_s": 0.6489390000060666,
+        "cpu_s": 0.02036099999999408
+      },
+      "methods": {
+        "tree": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 85672488,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.060416441,
+            "wall_s": 1.5852598750061588,
+            "cpu_s": 0.10883499999999913
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.046385735,
+            "wall_s": 3.1284162499941885,
+            "cpu_s": 0.12265099999999762
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.07077628,
+            "wall_s": 1.3881367090070853,
+            "cpu_s": 0.13743700000000558
+          }
+        ],
+        "parallel_lu": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.96397663,
+            "wall_s": 55.21274362500117,
+            "cpu_s": 5.597817999999997
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.974871556,
+            "wall_s": 49.31557662499836,
+            "cpu_s": 5.641677999999999
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 3.22104557,
+            "wall_s": 30.023687916997005,
+            "cpu_s": 5.64192899999999
+          }
+        ],
+        "lapack": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.69863759,
+            "wall_s": 62.30996149999555,
+            "cpu_s": 1.879680999999998
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.645428006,
+            "wall_s": 53.69244349999644,
+            "cpu_s": 1.752668
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.828737417,
+            "wall_s": 31.636397790993215,
+            "cpu_s": 2.0708729999999917
+          }
+        ]
+      },
+      "medians": {
+        "tree": {
+          "wall_s": 1.5852598750061588,
+          "cpu_s": 0.12265099999999762
+        },
+        "parallel_lu": {
+          "wall_s": 49.31557662499836,
+          "cpu_s": 5.641677999999999
+        },
+        "lapack": {
+          "wall_s": 53.69244349999644,
+          "cpu_s": 1.879680999999998
+        }
+      },
+      "max_error": 9.29389898374211e-12
+    },
+    {
+      "ghz": 32.5,
+      "edges": 186,
+      "leaves": 4096,
+      "shared_root": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 87540264,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.032379674,
+        "wall_s": 0.7532971249893308,
+        "cpu_s": 0.09966999999998905
+      },
+      "index_generation": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 87540264,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.011663466,
+        "wall_s": 0.057087957990006544,
+        "cpu_s": 0.01814600000000155
+      },
+      "methods": {
+        "tree": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.071957605,
+            "wall_s": 3.0365375830006087,
+            "cpu_s": 0.14695199999999886
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.053529007,
+            "wall_s": 4.042852917002165,
+            "cpu_s": 0.11953100000000916
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.060892313,
+            "wall_s": 1.5198196249984903,
+            "cpu_s": 0.13594799999999907
+          }
+        ],
+        "parallel_lu": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 3.473541932,
+            "wall_s": 29.2180792500003,
+            "cpu_s": 5.644154
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 3.068824214,
+            "wall_s": 25.2832181660051,
+            "cpu_s": 5.657528999999997
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.956875496,
+            "wall_s": 43.4886760829977,
+            "cpu_s": 5.600975000000005
+          }
+        ],
+        "lapack": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 1.140985113,
+            "wall_s": 27.675573207990965,
+            "cpu_s": 2.587541999999999
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.863801601,
+            "wall_s": 34.148344667002675,
+            "cpu_s": 2.145513000000008
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.621725364,
+            "wall_s": 37.743757167001604,
+            "cpu_s": 1.7215300000000013
+          }
+        ]
+      },
+      "medians": {
+        "tree": {
+          "wall_s": 3.0365375830006087,
+          "cpu_s": 0.13594799999999907
+        },
+        "parallel_lu": {
+          "wall_s": 29.2180792500003,
+          "cpu_s": 5.644154
+        },
+        "lapack": {
+          "wall_s": 34.148344667002675,
+          "cpu_s": 2.145513000000008
+        }
+      },
+      "max_error": 1.432454155292362e-11
+    },
+    {
+      "ghz": 35.0,
+      "edges": 186,
+      "leaves": 4096,
+      "shared_root": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 87540264,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.028533085,
+        "wall_s": 1.285682916000951,
+        "cpu_s": 0.08499399999999468
+      },
+      "index_generation": {
+        "rss_peak_bytes": 110313472,
+        "footprint_peak_bytes": 87540264,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.008436023,
+        "wall_s": 0.04420816600031685,
+        "cpu_s": 0.01908799999999644
+      },
+      "methods": {
+        "tree": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.052789253,
+            "wall_s": 2.8385239170020213,
+            "cpu_s": 0.11808100000000366
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.04875949,
+            "wall_s": 2.688965624998673,
+            "cpu_s": 0.12602200000000607
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.052814854,
+            "wall_s": 4.907714584012865,
+            "cpu_s": 0.12315499999999702
+          }
+        ],
+        "parallel_lu": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.929152849,
+            "wall_s": 41.31343429199478,
+            "cpu_s": 5.544435000000007
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.909925341,
+            "wall_s": 50.0867455000116,
+            "cpu_s": 5.6292179999999945
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 2.824856165,
+            "wall_s": 53.74050212500151,
+            "cpu_s": 5.736452999999997
+          }
+        ],
+        "lapack": [
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.658552038,
+            "wall_s": 49.06079033299466,
+            "cpu_s": 1.8034309999999891
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.613733633,
+            "wall_s": 55.32840045799094,
+            "cpu_s": 1.8303760000000011
+          },
+          {
+            "rss_peak_bytes": 110313472,
+            "footprint_peak_bytes": 87540264,
+            "host_ram_bytes": 34359738368,
+            "cpus": 10,
+            "thermal": 0,
+            "process_energy_j": 0.66958368,
+            "wall_s": 47.49364020800567,
+            "cpu_s": 1.9274049999999932
+          }
+        ]
+      },
+      "medians": {
+        "tree": {
+          "wall_s": 2.8385239170020213,
+          "cpu_s": 0.12315499999999702
+        },
+        "parallel_lu": {
+          "wall_s": 50.0867455000116,
+          "cpu_s": 5.6292179999999945
+        },
+        "lapack": {
+          "wall_s": 49.06079033299466,
+          "cpu_s": 1.8303760000000011
+        }
+      },
+      "max_error": 6.110667527536862e-12
+    }
+  ],
+  "best": 1046,
+  "score": 73.58003714587473,
+  "runner_up": 1044,
+  "margin": 0.051424924346619605,
+  "small": {
+    "ghz": 30.0,
+    "edges": 26,
+    "leaves": 4,
+    "shared_root": {
+      "rss_peak_bytes": 110313472,
+      "footprint_peak_bytes": 87540264,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.019780294,
+      "wall_s": 2.136309416993754,
+      "cpu_s": 0.08445799999999792
+    },
+    "index_generation": {
+      "rss_peak_bytes": 110313472,
+      "footprint_peak_bytes": 87540264,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.0,
+      "wall_s": 0.00030849999166093767,
+      "cpu_s": 0.0002329999999943766
+    },
+    "methods": {
+      "tree": [
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000327669,
+          "wall_s": 0.015271500000380911,
+          "cpu_s": 0.00131799999999771
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.000197458008187823,
+          "cpu_s": 0.00019700000000000273
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 7.531e-05,
+          "wall_s": 0.000204333002329804,
+          "cpu_s": 0.00017400000000122873
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 3.9291e-05,
+          "wall_s": 0.00031995899917092174,
+          "cpu_s": 0.00023199999999690135
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.00021016699611209333,
+          "cpu_s": 0.00021099999999307784
+        }
+      ],
+      "parallel_lu": [
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000718262,
+          "wall_s": 0.01572758299880661,
+          "cpu_s": 0.0014630000000011023
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000348697,
+          "wall_s": 0.01231874999939464,
+          "cpu_s": 0.0011310000000008813
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 9.9748e-05,
+          "wall_s": 0.0008715000003576279,
+          "cpu_s": 0.0004969999999957508
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 9.3032e-05,
+          "wall_s": 0.002468916994985193,
+          "cpu_s": 0.0006460000000032551
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000230173,
+          "wall_s": 0.007608333995449357,
+          "cpu_s": 0.0009919999999965512
+        }
+      ],
+      "lapack": [
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000614899,
+          "wall_s": 0.027959250001003966,
+          "cpu_s": 0.002135000000009768
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.00035008399572689086,
+          "cpu_s": 0.00034999999999740794
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000150959,
+          "wall_s": 0.00036308300332166255,
+          "cpu_s": 0.00034600000000750697
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 5.5001e-05,
+          "wall_s": 0.0004039999912492931,
+          "cpu_s": 0.00033299999999769625
+        },
+        {
+          "rss_peak_bytes": 110313472,
+          "footprint_peak_bytes": 87540264,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 5.0809e-05,
+          "wall_s": 0.0005367499979911372,
+          "cpu_s": 0.00043399999999849115
+        }
+      ]
+    },
+    "medians": {
+      "tree": {
+        "wall_s": 0.00021016699611209333,
+        "cpu_s": 0.00021099999999307784
+      },
+      "parallel_lu": {
+        "wall_s": 0.007608333995449357,
+        "cpu_s": 0.0009919999999965512
+      },
+      "lapack": {
+        "wall_s": 0.0004039999912492931,
+        "cpu_s": 0.00034999999999740794
+      }
+    },
+    "max_error": 2.6645352591003757e-14
+  },
+  "totals_s": {
+    "tree": 16.087775833017076,
+    "parallel_lu": 232.13667449999775,
+    "lapack": 237.8837890829891
+  },
+  "conditioning_s": 8.324081374987145,
+  "query_ratio": 14.429382713276109,
+  "with_conditioning_ratio": 9.850162313588415
+}

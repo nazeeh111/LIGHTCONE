@@ -1,0 +1,12 @@
+{
+  "schema": "lightcone/1",
+  "law": "steady_heat",
+  "shape": [81, 81, 81],
+  "boundary": "dirichlet_zero",
+  "mass": {"fill": 4, "blocks": [{"lo": [40, 35, 35], "hi": [44, 46, 46], "value": 7}]},
+  "source": {"fill": 0, "blocks": [{"lo": [37, 38, 38], "hi": [40, 43, 43], "value": 9}]},
+  "probe": [40, 40, 40],
+  "tolerance": "0.00001",
+  "scope": "discrete",
+  "uncertainty": {"source": "0.005", "mass": "0.02"}
+}

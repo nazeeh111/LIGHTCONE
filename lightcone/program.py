@@ -1,0 +1,247 @@
+"""Portable problem descriptions. No source strings are evaluated."""
+import json
+import math
+from pathlib import Path
+import numpy as np
+from .wave import WaveWorld
+from .thermal import solve_heat,read_patch
+from .antenna import Board,FREQUENCIES
+from .compile import Archive
+from .ports import LinearWorld
+from .validate import full_check
+from .meter import Meter
+from .spectral import SpectralSession
+
+LAWS={
+    'sine_diffusion':('−div(K grad u) + m(x)u = f(x)','adaptive Fourier support with an infinite residual bound'),
+    'sparse_heat':('6u + m u − sum(neighbors) = f','infinite cubic lattice with grounded images and passive exterior bounds'),
+    'steady_heat':('6u + m u − sum(neighbors) = f','integer residual and maximum principle'),
+    'wave':('u(t+1) = (2−d)u(t) − (1−d)u(t−1) + c² Δu(t) + port loads','cone intersection and causal port convolution'),
+    'linear_ports':('(K + U diag(a) Vᵀ)x = b','eliminate the fixed operator and differentiate the remaining system'),
+    'substrate_antenna':('curl μ⁻¹ curl E − ω² ε E = −iωJ','fold mirror sectors and close the ground after eliminating the air and substrate')
+}
+
+
+def _triplet(v):
+    if not (type(v) in (tuple,list) and len(v)==3 and all(type(q)==int for q in v)):
+        raise ValueError("expected three integer coordinates")
+    return tuple(v)
+
+
+def _number(x):
+    if type(x) not in (float,int) or not math.isfinite(x):
+        raise ValueError("expected a finite number")
+    return x
+
+
+def field(spec,shape):
+    if type(spec)!=dict:
+        return np.full(shape,_number(spec))
+    if set(spec)-{'fill','blocks'}:
+        raise ValueError("unknown field property")
+    out=np.full(shape,_number(spec['fill']),dtype=float)
+    for block in spec.get('blocks',[]):
+        if set(block)!={'lo','hi','value'}:
+            raise ValueError("expected lo, hi and value")
+        lo,hi=_triplet(block['lo']),_triplet(block['hi'])
+        if not all(0<=a<b<=n for a,b,n in zip(lo,hi,shape)):
+            raise ValueError("block outside volume")
+        out[tuple(slice(a,b) for a,b in zip(lo,hi))]=_number(block['value'])
+    return out
+
+
+def _port(idx,n):
+    if type(idx)!=int or not 0<=idx<n:
+        raise ValueError("invalid port number")
+    return idx
+
+
+def _sample_wave(doc):
+    expected={'schema','law','shape','boundary','steps','ports','speed2','damping','drive','sweep','observation','tolerance'}
+    if set(doc)-expected-{'displacement','velocity'} or not expected<=doc.keys() or doc['boundary']!='dirichlet_zero':
+        raise ValueError("invalid wave world")
+    shape=_triplet(doc['shape'])
+    if min(shape)<1 or math.prod(shape)>2**25:
+        raise ValueError("invalid portable wave grid")
+    T=doc['steps']
+    P=len(doc['ports'])
+    spec=doc['sweep']
+    B=spec['count']
+    if (type(B)!=int or type(T)!=int or not 1<=B<=65536 or not 1<=T<=20000 or
+            T*P*B>2**26 or set(spec)!={'count','stiffness','port','cubic'}):
+        raise ValueError("invalid experiment size or sweep")
+    initial={k:field(doc[k],shape) for k in ['displacement','velocity'] if k in doc}
+    w=WaveWorld(shape,doc['ports'],T,field(doc['speed2'],shape),field(doc['damping'],shape),**initial)
+    drive=np.zeros((T,P))
+    t=np.arange(T)
+    for term in doc['drive']:
+        p=_port(term['port'],P)
+        if term['kind']=='burst' and set(term)=={'port','kind','width','center','radians_per_step','amplitude'}:
+            if _number(term['width'])<=0:
+                raise ValueError("expected positive envelope width")
+            drive[:,p]+=_number(term['amplitude'])*np.sin(_number(term['radians_per_step'])*t)*np.exp(
+                -((t-_number(term['center']))/term['width'])**2)
+        elif term['kind']=='samples' and set(term)=={'kind','port','values'} and len(term['values'])==T:
+            drive[:,p]+=[_number(x) for x in term['values']]
+        else:
+            raise ValueError("invalid drive program")
+    a,b=spec['stiffness']
+    k=np.zeros((1,P,B))
+    cubic=np.zeros((1,P,1))
+    p=_port(spec['port'],P)
+    k[0,p]=np.linspace(_number(a),_number(b),B)
+    cubic[0,p]=_number(spec['cubic'])
+    sensor=_port(doc['observation']['port'],P)
+    if set(doc['observation'])!={'port','quantity'} or doc['observation']['quantity']!='sum_squared':
+        raise ValueError("unknown wave observation")
+    return w,drive,k,cubic,sensor,p
+
+
+def layouts():
+    # Portable resources shared by the CLI, wheel and static laboratory.
+    path=Path(__file__).with_name('web')/'layouts.json'
+    return json.loads(path.read_text())
+
+
+def layout(spec,flips=()):
+    b=Board()
+    a=b.parse(layouts()[spec] if isinstance(spec,str) else spec)
+    for pair in flips:
+        a=b.flip(a,*pair)
+    return a
+
+
+def plan(doc):
+    if (type(doc)!=dict or doc.get('schema')!='lightcone/1' or doc.get('law') not in LAWS):
+        raise ValueError("expected a lightcone/1 world with a supported law")
+    law=doc['law']
+    equation,method=LAWS[law]
+    if law=='wave' and doc['sweep']['count']<=len(doc['ports']):
+        method='direct grid, fewer experiments than impulse columns'
+    if law=='substrate_antenna' and doc.get('mirror',True) is False:
+        method='couple four mirror sectors through changed edges, expand globally for wide edits'
+    if law=='steady_heat':
+        method='grow an adjoint patch until the exact residual bound is sufficient'
+    return dict(law=law,equation=equation,method=method)
+
+
+class Laboratory:
+    """A reusable, thread-confined session. A stateless call is Laboratory().run(spec)."""
+    def __init__(self,archive='work/greens',workers=4):
+        if type(workers)!=int or not 1<=workers<=64:
+            raise ValueError("expected 1..64 CPU workers")
+        self.archive=Archive(archive)
+        self.workers=workers
+        self.wave=None
+        self.patch=None
+        self.shared=None
+        self.spectral=SpectralSession()
+
+    def run(self,doc):
+        meter=Meter()
+        info=plan(doc)
+        law=info['law']
+        if law=='sine_diffusion':
+            receipt=self.spectral.run(doc)
+            result=dict(status=receipt['claim']['status'],evidence=receipt)
+        elif law=='sparse_heat':
+            from .lattice import solve_lattice
+            receipt=solve_lattice(doc)
+            result=dict(status=receipt['claim']['status'],evidence=receipt)
+        elif law=='steady_heat':
+            receipt=solve_heat(doc,prior=self.patch)
+            self.patch=read_patch(receipt)
+            result=dict(status=receipt['claim']['status'],evidence=receipt)
+        else:
+            tol=_number(doc['tolerance'])
+            if tol<0:
+                raise ValueError("negative tolerance")
+            if law=='wave':
+                result=self._waves(doc,tol)
+            elif law=='substrate_antenna':
+                result=self._board(doc,tol)
+            else:
+                result=self._linear(doc,tol)
+        return dict(plan=info,**result,counters=meter.read())
+
+    def _waves(self,doc,tol):
+        w,d,k,c,sensor,p=_sample_wave(doc)
+        B=k.shape[-1]
+        def full(i):
+            return w.direct(d,k[0,:,i],c[0,:,0])
+        if B<=len(w.ports):
+            y=np.stack([full(i) for i in range(B)],axis=-1)
+            physical=dict(route='full grid',cell_updates=int(B*w.steps*math.prod(w.shape)))
+        else:
+            op=w.compile(previous=self.wave)
+            y=op.solve(d,k,c,self.workers)
+            self.wave=(w,op)
+            physical=dict(route='finite cones',rebuilt_columns=list(op.columns),
+                          cell_updates=op.updates+op.initial_updates,
+                          unpruned_impulses=op.dense_updates)
+        energies=(y[:,sensor,:]**2).sum(0)
+        best=int(np.argmax(energies))
+        fresh=full(best)
+        gap=float(np.max(abs(fresh-y[:,:,best])))
+        return dict(status="checked" if gap<=tol else "unresolved",execution=physical,
+                    comparison="selected trajectory against direct time stepping",
+                    checked_index=best,max_abs_difference=gap,stiffness=float(k[0,p,best]),
+                    value=float(energies[best]),values=energies.tolist(),trace=y[:,sensor,best].tolist())
+
+    def _linear(self,doc,tol):
+        expected={'schema','law','matrix','load','actuators','observers','edits','tolerance'}
+        if set(doc)-expected-{'sensors'} or not expected<=doc.keys():
+            raise ValueError("unrecognized linear system")
+        def a(key):
+            return np.asarray(doc[key],dtype=float)
+        w=LinearWorld(a('matrix'),a('load'),a('actuators'),a('observers'),a('sensors') if 'sensors' in doc else None)
+        r=w.compile()
+        edits=a('edits')
+        if edits.ndim!=2 or not len(edits):
+            raise ValueError("expected one or more edit rows")
+        y,c,J=r.solve(edits,derivative=True)
+        residual=max(w.residual(w.recover(control),x) for x,control in zip(edits,c))
+        return dict(status="checked" if residual<=tol else "unresolved",max_relative_residual=residual,
+                    outputs=y.tolist(),jacobians=J.tolist())
+
+    def _board(self,doc,tol):
+        expected={'schema','law','layout','frequencies_ghz','tolerance'}
+        if set(doc)-expected-{'flips','mirror'} or not expected<=doc.keys():
+            raise ValueError("unrecognized antenna option")
+        mirrored=doc.get('mirror',True)
+        if type(mirrored)!=bool:
+            raise ValueError("mirror must be true or false")
+        base=layout(doc['layout'])
+        a=base.copy()
+        for x,y in doc.get('flips',[]):
+            if mirrored:
+                a=Board().flip(a,x,y)
+            else:
+                if type(x)!=int or type(y)!=int or not 0<=x<21 or not 0<=y<21:
+                    raise ValueError("tile outside the board")
+                a[y,x]^=True
+        gs=doc['frequencies_ghz']
+        if not gs or len(gs)!=len(set(gs)) or any(_number(g) not in FREQUENCIES for g in gs):
+            raise ValueError("choose distinct compiled antenna frequencies")
+        records=[]
+        for g in gs:
+            if mirrored:
+                data=self.archive.load(g,True)
+                records.append(full_check(data,a,self.archive.box))
+            else:
+                from .asymmetric import SharedBoard
+                if self.shared is None or self.shared.ghz!=g or not np.array_equal(self.shared.reference,base):
+                    self.shared=SharedBoard(self.archive.path,g,base)
+                records.append(self.shared.solve(a,verify=True))
+        if mirrored:
+            gap=max(x[k] for x in records for k in ['relative_rhs','relative_field','far_relative',
+                    'cross_relative','voltage_relative','pec_max_over_port'])
+        else:
+            gap=max(max(*x['checks'].values(),x['free_current_error'],x['relative_metal_field']) for x in records)
+        return dict(status="checked" if gap<=tol else "unresolved",checks=records,
+                    tiles=[''.join('x' if b else '.' for b in row) for row in a[::-1]],largest_check=gap,
+                    objective=sum(r['measurements']['objective'] for r in records))
+
+
+def run(doc,**options):
+    return Laboratory(**options).run(doc)

@@ -1,0 +1,19 @@
+{
+  "schema": "lightcone/1",
+  "law": "wave",
+  "shape": [65, 61, 39],
+  "boundary": "dirichlet_zero",
+  "steps": 70,
+  "speed2": {"fill": 0.265, "blocks": [
+    {"lo": [33, 5, 3], "hi": [35, 56, 36], "value": 0},
+    {"lo": [33, 27, 16], "hi": [35, 35, 24], "value": 0.265}
+  ]},
+  "damping": 0.018,
+  "displacement": {"fill": 0, "blocks": [{"lo": [22, 30, 19], "hi": [23, 31, 20], "value": 0.02}]},
+  "velocity": 0,
+  "ports": [[16, 30, 19], [31, 30, 19], [45, 30, 19]],
+  "drive": [{"kind": "burst", "port": 0, "amplitude": 1, "center": 8, "width": 4, "radians_per_step": 0.7}],
+  "sweep": {"port": 1, "stiffness": [0, 0.55], "cubic": 0.12, "count": 256},
+  "observation": {"port": 2, "quantity": "sum_squared"},
+  "tolerance": 1e-9
+}

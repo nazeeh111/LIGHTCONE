@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
+if [ -n "${LIGHTCONE_PYTHON:-}" ]; then
+    exec "$LIGHTCONE_PYTHON" -B -m lightcone "$@"
+fi
+for python in "$root/.venv/bin/python" python3 "$HOME/.local/share/stackplus/runtime-assets/simulation-venv/bin/python"; do
+    if "$python" -B -c 'import importlib.util as u, sys
+assert sys.version_info >= (3,11) and u.find_spec("numpy") and u.find_spec("scipy")' 2>/dev/null; then
+        exec "$python" -B -m lightcone "$@"
+    fi
+done
+echo "Install NumPy and SciPy in Python 3.11+ or set LIGHTCONE_PYTHON to your interpreter." >&2
+exit 2

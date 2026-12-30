@@ -1,0 +1,184 @@
+"""Local simulator and machine-readable experiment protocol."""
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import sys
+from . import Box,Compiler,__version__
+from .antenna import Board,FREQUENCIES,SEED
+from .compile import Archive
+from .program import LAWS,Laboratory,plan
+from .search import search
+from .thermal import parse
+from .discovery import discover
+from .meter import Meter
+
+
+def _load(name):
+    return json.loads(sys.stdin.read() if name=='-' else Path(name).read_text())
+
+
+def _options(p,output=True,archive=False):
+    if output:
+        p.add_argument('-o','--output',type=Path,help='save JSON here in place of stdout')
+    if archive:
+        p.add_argument('--archive',default=os.environ.get('LIGHTCONE_ARCHIVE','work/greens'))
+
+
+def parser():
+    p=argparse.ArgumentParser(prog='lc',description=__doc__)
+    p.add_argument('--version',action='version',version=__version__)
+    subs=p.add_subparsers(dest='command',required=True)
+    _options(subs.add_parser('doctor',help='inspect the host and perform a small solve'))
+    for key,helptext in [('plan','inspect the mathematical model and strategy'),
+                         ('run','execute a portable experiment'),('discover','synthesize a heat iteration program')]:
+        cmd=subs.add_parser(key,help=helptext)
+        cmd.add_argument('file',help='world JSON path or - for stdin')
+        _options(cmd,archive=key=='run')
+        if key=='run':
+            cmd.add_argument('--workers',type=int,default=4)
+            cmd.add_argument('--evidence-only',action='store_true',help='write a standalone heat witness')
+        if key=='discover':
+            cmd.add_argument('--backend',choices=['cpu','metal'],default='cpu')
+            cmd.add_argument('--radius',type=int,default=8)
+    cmd=subs.add_parser('compile',help='precompute or reopen the antenna Green operators')
+    cmd.add_argument('--asymmetric',action='store_true',help='prepare three tensors for off-axis edits')
+    cmd.add_argument('--ghz',type=float,choices=FREQUENCIES,nargs='+',default=FREQUENCIES)
+    _options(cmd,archive=True)
+    cmd=subs.add_parser('optimize',help='search for a five-frequency antenna layout')
+    cmd.add_argument('--seed',type=int,default=SEED)
+    cmd.add_argument('--limit',type=int,default=10000)
+    _options(cmd,archive=True)
+    cmd=subs.add_parser('family',help='solve or optimize a portable multi-frequency operator')
+    cmd.add_argument('path',type=Path)
+    cmd.add_argument('--code',type=int)
+    cmd.add_argument('--sheet',type=float,default=0.)
+    cmd.add_argument('--ceiling-db',type=float)
+    cmd.add_argument('--weight',type=float,default=200.)
+    cmd.add_argument('--target',type=float,default=15.)
+    cmd.add_argument('--fixed-order',action='store_true')
+    _options(cmd)
+    cmd=subs.add_parser('lab',help='run the loopback lab and numerical API')
+    _options(cmd,False,True)
+    cmd.add_argument('--port',type=int,default=8765)
+    cmd=subs.add_parser('agent',help='read and write one JSON object per line')
+    _options(cmd,False,True)
+    return p
+
+
+def doctor():
+    from .wave import WaveWorld
+    from .heat import relax
+    import numpy as np
+    import scipy
+    meter=Meter()
+    c=Compiler(Box(cells=(3,3,3),padding=(3,3,3),pml=1))
+    result=c.compile(30,far=False)
+    w=WaveWorld((7,7,7),[(2,3,3),(4,3,3)],7)
+    trace=w.compile()
+    force=np.eye(7,2)
+    discrepancy=float(np.max(abs(trace.solve(force)-w.direct(force))))
+    CPU,_=relax(np.ones((3,3,3)),np.ones((3,3,3)),[1/7])
+    if discrepancy>1e-12 or not np.allclose(CPU,1/7):
+        raise ArithmeticError("native smoke test failed")
+    return dict(version=__version__,system=platform.system(),architecture=platform.machine(),
+                python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
+                status='checked',small_reciprocity=result['reciprocity'],wave_gap=discrepancy,
+                metal=meter.lib.lc_device().decode() if meter.lib else 'unavailable',
+                laws=sorted(LAWS),counters=meter.read())
+
+
+def agent(archive):
+    session=Laboratory(archive)
+    for line in sys.stdin:
+        try:
+            request=json.loads(line)
+            op=request['op']
+            if op=='run':
+                result=session.run(request['world'])
+            elif op=='plan':
+                result=plan(request['world'])
+            elif op=='list':
+                result=LAWS
+            elif op=='reset':
+                session=Laboratory(archive)
+                result={'reset':True}
+            else:
+                raise ValueError("unknown operation")
+            response=json.dumps(dict(ok=True,result=result),allow_nan=False,separators=(',',':'))
+        except (ValueError,KeyError,RuntimeError,OSError,ArithmeticError,TypeError,IndexError) as exc:
+            response=json.dumps(dict(ok=False,error=str(exc)))
+        print(response,flush=True)
+
+
+def execute(a):
+    if a.command=='doctor':
+        return doctor()
+    if a.command=='plan':
+        return plan(_load(a.file))
+    if a.command=='run':
+        result=Laboratory(a.archive,a.workers).run(_load(a.file))
+        return result['evidence'] if a.evidence_only else result
+    if a.command=='discover':
+        doc=_load(a.file)
+        return discover(parse(doc),doc['probe'],doc['tolerance'],a.radius,a.backend)[0]
+    if a.command=='compile':
+        result=[]
+        for g in a.ghz:
+            def report(name,t):
+                print(f"{g:g} GHz {name} {t:.3f} s",file=sys.stderr,flush=True)
+            if a.asymmetric:
+                from .asymmetric import prepare
+                objects=prepare(a.archive,g,report)
+            else:
+                objects=[Archive(a.archive).build(g,retain=True,log=report)]
+            for obj,reused in objects:
+                result.append(dict(ghz=g,key=obj['key'],reused=reused))
+        return dict(objects=result)
+    if a.command=='optimize':
+        if not 1<=a.limit<=100000:
+            raise ValueError("choose a positive trial limit at most 100000")
+        records=[Archive(a.archive).load(g) for g in FREQUENCIES]
+        return search(records,Board(),a.seed,1280,a.limit,20)
+    if a.command=='family':
+        from .family import CompiledFamily
+        meter=Meter()
+        family=CompiledFamily(a.path)
+        if a.code is not None:
+            if a.ceiling_db is not None or a.weight!=200. or a.target!=15.:
+                raise ValueError("score and ceiling options belong to optimization")
+            rows=family.solve(a.code,sheet=a.sheet)
+            worst=max(rows,key=lambda m:m['reflection_db'])
+            return dict(status='checked',code=a.code,sheet_ohm=a.sheet,observations=rows,
+                        worst_db=worst['reflection_db'],frequency_ghz=worst['ghz'],counters=meter.read())
+        if a.sheet:
+            raise ValueError("use --code with --sheet")
+        return dict(**family.optimize(a.weight,a.target,a.ceiling_db,not a.fixed_order),counters=meter.read())
+    if a.command=='agent':
+        agent(a.archive)
+    if a.command=='lab':
+        from .lab import serve
+        serve(a.archive,a.port)
+    return None
+
+
+def main():
+    a=parser().parse_args()
+    try:
+        result=execute(a)
+        if result is None:
+            return 0
+        text=json.dumps(result,indent=2,allow_nan=False)+'\n'
+        if a.output:
+            a.output.write_text(text)
+        else:
+            sys.stdout.write(text)
+        return 2 if result.get('status',result.get('claim',{}).get('status'))=='unresolved' else 0
+    except (ValueError,KeyError,RuntimeError,ArithmeticError,OSError,TypeError,IndexError) as exc:
+        print(json.dumps(dict(status='unresolved',reason=str(exc))),file=sys.stderr)
+        return 2
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

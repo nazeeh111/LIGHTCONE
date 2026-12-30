@@ -1,0 +1,666 @@
+{
+  "nominal": {
+    "value": 0.2934529030497218,
+    "radius": 6.945014592735365e-11,
+    "status": "certified",
+    "modes": 43,
+    "steps": [
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.02603942,
+      "wall_s": 1.3654692920099478,
+      "cpu_s": 0.07478799999999985
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.019151245,
+      "wall_s": 1.4359602920012549,
+      "cpu_s": 0.03952599999999995
+    },
+    "parts": {
+      "numerical": 8.30942447019e-17,
+      "discretization": 6.945006283310872e-11,
+      "observation": 2.2149696037735717e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 8.884927264716736e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "blind_edit": {
+    "value": 0.2934529030497218,
+    "radius": 6.945014592735365e-11,
+    "status": "certified",
+    "modes": 43,
+    "steps": [
+      "recheck"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.004221952,
+      "wall_s": 0.31084150000242516,
+      "cpu_s": 0.012205999999999939
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.00987979,
+      "wall_s": 0.3567501670040656,
+      "cpu_s": 0.02272400000000019
+    },
+    "parts": {
+      "numerical": 8.30942447019e-17,
+      "discretization": 6.945006283310872e-11,
+      "observation": 2.2149696037735717e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 0.0007298749266146814,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "visible_edit": {
+    "value": 0.2637635337293666,
+    "radius": 6.599080221441816e-11,
+    "status": "certified",
+    "modes": 43,
+    "steps": [
+      "recheck",
+      "reuse factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.00891723,
+      "wall_s": 0.30653349999920465,
+      "cpu_s": 0.019762000000000057
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.007975882,
+      "wall_s": 0.2519604580011219,
+      "cpu_s": 0.02241099999999996
+    },
+    "parts": {
+      "numerical": 3.38418444769e-17,
+      "discretization": 6.599076837257348e-11,
+      "observation": 1.997546498777179e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 8.739272719393511e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "symmetry_breaking_derivative": {
+    "value": -0.009365137228692848,
+    "radius": 2.1076806069030472e-11,
+    "status": "certified",
+    "modes": 81,
+    "steps": [
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.155844014,
+      "wall_s": 3.3379587910021655,
+      "cpu_s": 0.21065099999999992
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.107767111,
+      "wall_s": 1.0660968339943793,
+      "cpu_s": 0.054622999999999866
+    },
+    "parts": {
+      "numerical": 1.36549120992e-17,
+      "discretization": 2.1076792414118357e-11,
+      "observation": 1.3422289060681288e-26,
+      "drive": 2.9131020242140726e-06,
+      "coefficient": 6.781814295648367e-07,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": []
+  },
+  "positive": {
+    "value": 0.2934519665502678,
+    "radius": 9.146026782893247e-14,
+    "status": "certified",
+    "modes": 171,
+    "steps": [
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.427130869,
+      "wall_s": 2.5686961250030436,
+      "cpu_s": 0.14183900000000005
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.148026597,
+      "wall_s": 0.6345871659868862,
+      "cpu_s": 0.03652500000000014
+    },
+    "parts": {
+      "numerical": 2.820180291315e-16,
+      "discretization": 9.11782497990608e-14,
+      "observation": 7.401699693355872e-25,
+      "drive": 7.6329866499626e-05,
+      "coefficient": 8.884995083247935e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": []
+  },
+  "negative": {
+    "value": 0.2934538395777129,
+    "radius": 9.136977936709528e-14,
+    "status": "certified",
+    "modes": 171,
+    "steps": [
+      "recheck",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.408535697,
+      "wall_s": 2.5340666660049465,
+      "cpu_s": 0.17061600000000032
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.157797292,
+      "wall_s": 0.8895116659987252,
+      "cpu_s": 0.046237000000000084
+    },
+    "parts": {
+      "numerical": 1.953067122113e-16,
+      "discretization": 9.11744726541438e-14,
+      "observation": 7.401717134694246e-25,
+      "drive": 7.6329866499626e-05,
+      "coefficient": 8.884995083247935e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": []
+  },
+  "centered_difference": {
+    "value": -0.009365137225714193,
+    "step": 0.0001,
+    "difference": 2.978655516683304e-12
+  },
+  "physical": {
+    "value": 0.29345594503044226,
+    "radius": 0.00035396234100879025,
+    "status": "certified",
+    "modes": 6,
+    "steps": [
+      "recheck",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.073640465,
+      "wall_s": 0.3630467079929076,
+      "cpu_s": 0.019004000000000243
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.00164524,
+      "wall_s": 0.003159583982778713,
+      "cpu_s": 0.003114999999999757
+    },
+    "parts": {
+      "numerical": 5.58568524128e-17,
+      "discretization": 3.874783855570586e-05,
+      "observation": 2.214774164765153e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 8.884927264716736e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "unjustified_precision": {
+    "value": 0.29345594503044226,
+    "radius": 0.00035396234100879025,
+    "status": "unresolved",
+    "modes": 6,
+    "steps": [
+      "recheck",
+      "reuse factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.001716643,
+      "wall_s": 0.0031700420076958835,
+      "cpu_s": 0.0030079999999998996
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.001726927,
+      "wall_s": 0.003536040981998667,
+      "cpu_s": 0.003295000000000048
+    },
+    "parts": {
+      "numerical": 5.58568524128e-17,
+      "discretization": 3.874783855570586e-05,
+      "observation": 2.214774164765153e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 8.884927264716736e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "limited": {
+    "value": 0.2938142229761274,
+    "radius": 0.001736919428767474,
+    "status": "unresolved",
+    "modes": 3,
+    "steps": [
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.001510585,
+      "wall_s": 0.0027358339866623282,
+      "cpu_s": 0.002690999999999999
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.001130158,
+      "wall_s": 0.002000999986194074,
+      "cpu_s": 0.0019780000000002573
+    },
+    "parts": {
+      "numerical": 3.03229817261e-17,
+      "discretization": 0.0017369194287674436,
+      "observation": 2.205274933807923e-25,
+      "drive": 7.632957518831181e-05,
+      "coefficient": 8.884927264716736e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "remove_fast": {
+    "value": 0.29345290364033155,
+    "radius": 6.89670339863476e-11,
+    "status": "certified",
+    "modes": 39,
+    "steps": [
+      "recheck",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.024145604,
+      "wall_s": 0.5031869169906713,
+      "cpu_s": 0.0260539999999998
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.042714308,
+      "wall_s": 0.01124920800793916,
+      "cpu_s": 0.003854000000000024
+    },
+    "parts": {
+      "numerical": 3.44564378829e-17,
+      "discretization": 6.89669995299095e-11,
+      "observation": 2.2149695992858704e-25,
+      "drive": 7.537073910538791e-05,
+      "coefficient": 8.663108530526342e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "aliased_law": {
+    "value": 0.28995112796428124,
+    "radius": 6.834140604568112e-11,
+    "status": "certified",
+    "modes": 39,
+    "steps": [
+      "recheck",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor",
+      "factor"
+    ],
+    "solve": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.060582628,
+      "wall_s": 0.1499110829900019,
+      "cpu_s": 0.027411999999999992
+    },
+    "independent": {
+      "rss_peak_bytes": 100712448,
+      "footprint_peak_bytes": 85262888,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.016124008,
+      "wall_s": 0.21123883398831822,
+      "cpu_s": 0.007015999999999689
+    },
+    "parts": {
+      "numerical": 9.81856434369e-17,
+      "discretization": 6.834130786003746e-11,
+      "observation": 2.1891288236532455e-25,
+      "drive": 7.443569356541335e-05,
+      "coefficient": 8.449494079562677e-06,
+      "measurement": 3e-05,
+      "model": 0.0002
+    },
+    "omitted": [
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "mesh": [
+    {
+      "intervals": [
+        16,
+        20,
+        24
+      ],
+      "unknowns": 6555,
+      "value": 0.2904691987322403,
+      "high_cosine_distance_to_one": 0.0,
+      "max_residual": 5.222489107836736e-13,
+      "iterations": 8,
+      "resources": {
+        "rss_peak_bytes": 100712448,
+        "footprint_peak_bytes": 85262888,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.003998528,
+        "wall_s": 0.02351845899829641,
+        "cpu_s": 0.004241999999999635
+      },
+      "error_vs_continuum": 0.002983704317481517,
+      "error_vs_alias": 0.0005180707679590668
+    },
+    {
+      "intervals": [
+        32,
+        40,
+        48
+      ],
+      "unknowns": 56823,
+      "value": 0.29008061998747614,
+      "high_cosine_distance_to_one": 0.0,
+      "max_residual": 2.5792701308091637e-12,
+      "iterations": 8,
+      "resources": {
+        "rss_peak_bytes": 102088704,
+        "footprint_peak_bytes": 87556648,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.053976531,
+        "wall_s": 0.020811499998671934,
+        "cpu_s": 0.00998600000000005
+      },
+      "error_vs_continuum": 0.0033722830622456845,
+      "error_vs_alias": 0.00012949202319489928,
+      "second_order_extrapolation": 0.2899510937392214,
+      "extrapolated_error_vs_continuum": 0.0035018093105004255,
+      "extrapolated_error_vs_alias": 3.422505984174151e-08
+    },
+    {
+      "intervals": [
+        64,
+        80,
+        96
+      ],
+      "unknowns": 472815,
+      "value": 0.289983499344727,
+      "high_cosine_distance_to_one": 0.0,
+      "max_residual": 1.4589218721994257e-11,
+      "iterations": 8,
+      "resources": {
+        "rss_peak_bytes": 132710400,
+        "footprint_peak_bytes": 118194752,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.350135408,
+        "wall_s": 1.6757620830030646,
+        "cpu_s": 0.09501900000000019
+      },
+      "error_vs_continuum": 0.0034694037049948223,
+      "error_vs_alias": 3.237138044576149e-05,
+      "second_order_extrapolation": 0.28995112579714394,
+      "extrapolated_error_vs_continuum": 0.0035017772525778867,
+      "extrapolated_error_vs_alias": 2.1671373029441554e-09
+    },
+    {
+      "intervals": [
+        128,
+        160,
+        192
+      ],
+      "unknowns": 3856863,
+      "value": 0.2899592207147516,
+      "high_cosine_distance_to_one": 0.0,
+      "max_residual": 7.155875891839969e-11,
+      "iterations": 8,
+      "resources": {
+        "rss_peak_bytes": 311246848,
+        "footprint_peak_bytes": 366117632,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 2.841469427,
+        "wall_s": 17.3325795000128,
+        "cpu_s": 0.8769289999999996
+      },
+      "error_vs_continuum": 0.003493682334970216,
+      "error_vs_alias": 8.092750470367616e-06,
+      "second_order_extrapolation": 0.2899511278380931,
+      "extrapolated_error_vs_continuum": 0.0035017752116286993,
+      "extrapolated_error_vs_alias": 1.2618811551234899e-10
+    }
+  ]
+}

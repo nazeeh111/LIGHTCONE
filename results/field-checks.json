@@ -1,0 +1,388 @@
+{
+  "direct_sparse": [
+    {
+      "box": {
+        "cells": [
+          3,
+          3,
+          3
+        ],
+        "padding": [
+          3,
+          3,
+          3
+        ],
+        "step": [
+          1.0,
+          1.0,
+          0.3333333333333333
+        ],
+        "pml": 1,
+        "dx": 0.00016666666666666666,
+        "eps": 3.5,
+        "ground": true,
+        "parity": [
+          -1,
+          1,
+          0
+        ]
+      },
+      "ghz": 30.0,
+      "seed": 802,
+      "components": [
+        1.6319296560339663e-13,
+        1.8692223235652833e-13,
+        2.7084308748271746e-13
+      ],
+      "trace": 5.388741791425626e-14,
+      "residual": {
+        "relative_rhs": 1.20170978837306e-13,
+        "relative_field": 2.6912532625969496e-13
+      },
+      "oracle": {
+        "relative_rhs": 5.880588062388125e-13,
+        "relative_field": 1.31696953474243e-12
+      }
+    },
+    {
+      "box": {
+        "cells": [
+          5,
+          3,
+          3
+        ],
+        "padding": [
+          3,
+          3,
+          3
+        ],
+        "step": [
+          1.0,
+          1.0,
+          0.3333333333333333
+        ],
+        "pml": 1,
+        "dx": 0.00016666666666666666,
+        "eps": 2.2,
+        "ground": false,
+        "parity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ghz": 30.0,
+      "seed": 802,
+      "components": [
+        2.3469042109428844e-13,
+        2.7441328892177415e-13,
+        4.2844708297739226e-13
+      ],
+      "trace": 7.885106555233736e-14,
+      "residual": {
+        "relative_rhs": 2.3435169682024894e-13,
+        "relative_field": 5.604674422192122e-13
+      },
+      "oracle": {
+        "relative_rhs": 6.483105566163058e-13,
+        "relative_field": 1.5504771860438199e-12
+      }
+    },
+    {
+      "box": {
+        "cells": [
+          5,
+          5,
+          3
+        ],
+        "padding": [
+          4,
+          4,
+          4
+        ],
+        "step": [
+          1.0,
+          1.0,
+          0.3333333333333333
+        ],
+        "pml": 2,
+        "dx": 0.00016666666666666666,
+        "eps": 4.1,
+        "ground": true,
+        "parity": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "ghz": 30.0,
+      "seed": 802,
+      "components": [
+        2.032241342310845e-13,
+        1.835001011147804e-13,
+        3.1779504749028337e-13
+      ],
+      "trace": 8.265759461317168e-14,
+      "residual": {
+        "relative_rhs": 1.4794408857894845e-13,
+        "relative_field": 3.5356954036951823e-13
+      },
+      "oracle": {
+        "relative_rhs": 1.3700969709478543e-12,
+        "relative_field": 3.2743758870851193e-12
+      }
+    }
+  ],
+  "fields": [
+    {
+      "layout": "original",
+      "relative_rhs": 9.377626639926602e-12,
+      "relative_field": 8.858569494285541e-11,
+      "far_relative": 4.925332219396146e-13,
+      "cross_relative": 1.4342546930743856e-18,
+      "voltage_relative": 3.47519180829253e-13,
+      "pec_max_over_port": 4.48678230891187e-14,
+      "measurements": {
+        "ghz": 30.0,
+        "impedance_ohm": [
+          59.702976091599666,
+          -2.327234194590204
+        ],
+        "s11": [
+          0.0888577447157368,
+          -0.019328932433547205
+        ],
+        "reflection_db": -20.82530914683521,
+        "directivity": 11.990311457199406,
+        "objective": 10.712086409662703
+      },
+      "active_edges": 3120,
+      "relative_feed": 2.6873374491293733e-11
+    },
+    {
+      "layout": "challenger",
+      "relative_rhs": 9.180529946369491e-12,
+      "relative_field": 8.644564447796312e-11,
+      "far_relative": 5.00160995431998e-13,
+      "cross_relative": 2.549264006663842e-18,
+      "voltage_relative": 3.53348582321466e-13,
+      "pec_max_over_port": 5.135011355747796e-14,
+      "measurements": {
+        "ghz": 30.0,
+        "impedance_ohm": [
+          55.91888873247304,
+          -0.7272080013258647
+        ],
+        "s11": [
+          0.055925835077457464,
+          -0.006481736117065446
+        ],
+        "reflection_db": -24.9898020527112,
+        "directivity": 13.239942589607221,
+        "objective": 3.731744474318984
+      },
+      "active_edges": 3168,
+      "relative_feed": 2.5942165241793044e-11
+    },
+    {
+      "layout": "original",
+      "relative_rhs": 3.7888196105003965e-12,
+      "relative_field": 4.1728564715083195e-11,
+      "far_relative": 7.917377122811796e-13,
+      "cross_relative": 3.591567450746635e-19,
+      "voltage_relative": 3.4948368191078064e-13,
+      "pec_max_over_port": 6.186654312406793e-14,
+      "measurements": {
+        "ghz": 25.0,
+        "impedance_ohm": [
+          51.28704030025903,
+          -22.150176239853483
+        ],
+        "s11": [
+          0.05776822686093418,
+          -0.2060540003138642
+        ],
+        "reflection_db": -13.391779623406084,
+        "directivity": 7.812037601350184,
+        "objective": 60.82588726040408
+      },
+      "active_edges": 3120,
+      "relative_feed": 9.246286484172652e-12
+    },
+    {
+      "layout": "challenger",
+      "relative_rhs": 3.6377172189338597e-12,
+      "relative_field": 3.999113326594801e-11,
+      "far_relative": 7.924985276910625e-13,
+      "cross_relative": 1.3374332780877885e-18,
+      "voltage_relative": 3.8300041631220717e-13,
+      "pec_max_over_port": 6.524567336275539e-14,
+      "measurements": {
+        "ghz": 25.0,
+        "impedance_ohm": [
+          45.37339467014343,
+          -19.17896726292944
+        ],
+        "s11": [
+          -0.0077581269270319145,
+          -0.2026535827117327
+        ],
+        "reflection_db": -13.858554069347742,
+        "directivity": 8.374327098308658,
+        "objective": 52.125274024070364
+      },
+      "active_edges": 3168,
+      "relative_feed": 8.48916064786919e-12
+    },
+    {
+      "layout": "original",
+      "relative_rhs": 2.3504672835038116e-11,
+      "relative_field": 2.3372115546262187e-10,
+      "far_relative": 6.499775677640476e-13,
+      "cross_relative": 1.3998318900312377e-18,
+      "voltage_relative": 2.660824436668649e-13,
+      "pec_max_over_port": 4.7708083961012876e-14,
+      "measurements": {
+        "ghz": 27.5,
+        "impedance_ohm": [
+          62.73939877295208,
+          2.804163957482644
+        ],
+        "s11": [
+          0.11354705752458899,
+          0.022048719598905243
+        ],
+        "reflection_db": -18.735737393855278,
+        "directivity": 10.837847707003261,
+        "objective": 19.999327771786703
+      },
+      "active_edges": 3120,
+      "relative_feed": 6.440616683602601e-11
+    },
+    {
+      "layout": "challenger",
+      "relative_rhs": 1.4135683253215254e-11,
+      "relative_field": 1.3418583676173086e-10,
+      "far_relative": 6.813084382197005e-13,
+      "cross_relative": 1.8459961639670746e-18,
+      "voltage_relative": 2.8176183829031847e-13,
+      "pec_max_over_port": 4.0779414266816887e-14,
+      "measurements": {
+        "ghz": 27.5,
+        "impedance_ohm": [
+          64.42166636016178,
+          4.928756879197858
+        ],
+        "s11": [
+          0.12765826634059743,
+          0.03757645258592516
+        ],
+        "reflection_db": -17.51815213715844,
+        "directivity": 12.143961270544262,
+        "objective": 11.698681774956988
+      },
+      "active_edges": 3168,
+      "relative_feed": 3.859761683580735e-11
+    },
+    {
+      "layout": "original",
+      "relative_rhs": 1.0250120343652993e-11,
+      "relative_field": 9.46163332149912e-11,
+      "far_relative": 3.9595985508381607e-13,
+      "cross_relative": 1.6256327260178308e-18,
+      "voltage_relative": 4.931782798827605e-13,
+      "pec_max_over_port": 5.4615043231284836e-14,
+      "measurements": {
+        "ghz": 32.5,
+        "impedance_ohm": [
+          53.54978602412799,
+          12.239347986451577
+        ],
+        "s11": [
+          0.04758683769684765,
+          0.11257305850529623
+        ],
+        "reflection_db": -18.25730785907633,
+        "directivity": 14.335307542382884,
+        "objective": 3.4292561878576753
+      },
+      "active_edges": 3120,
+      "relative_feed": 3.115838811648412e-11
+    },
+    {
+      "layout": "challenger",
+      "relative_rhs": 9.658483688465213e-12,
+      "relative_field": 8.729548887454026e-11,
+      "far_relative": 3.9142935846120924e-13,
+      "cross_relative": 2.8438177234365346e-18,
+      "voltage_relative": 5.20762618272329e-13,
+      "pec_max_over_port": 5.930584331818734e-14,
+      "measurements": {
+        "ghz": 32.5,
+        "impedance_ohm": [
+          56.49153439183164,
+          13.812525273265187
+        ],
+        "s11": [
+          0.07649479733634067,
+          0.11978359617628086
+        ],
+        "reflection_db": -16.946580059877725,
+        "directivity": 14.857147644327764,
+        "objective": 4.060319582011139
+      },
+      "active_edges": 3168,
+      "relative_feed": 2.9619698115368764e-11
+    },
+    {
+      "layout": "original",
+      "relative_rhs": 8.586481359272493e-12,
+      "relative_field": 6.365049998049023e-11,
+      "far_relative": 3.3895627689258134e-13,
+      "cross_relative": 2.8077488960492925e-18,
+      "voltage_relative": 4.959757983431726e-13,
+      "pec_max_over_port": 5.526906152685802e-14,
+      "measurements": {
+        "ghz": 35.0,
+        "impedance_ohm": [
+          59.70461934665476,
+          11.24162888124037
+        ],
+        "s11": [
+          0.09793347634853639,
+          0.09243637273866184
+        ],
+        "reflection_db": -17.414716925407202,
+        "directivity": 14.718593567293626,
+        "objective": 3.70627933932656
+      },
+      "active_edges": 3120,
+      "relative_feed": 2.631123247396648e-11
+    },
+    {
+      "layout": "challenger",
+      "relative_rhs": 8.938129490474813e-12,
+      "relative_field": 6.512831804775017e-11,
+      "far_relative": 3.485595765350901e-13,
+      "cross_relative": 3.711027906612947e-18,
+      "voltage_relative": 5.43690737065421e-13,
+      "pec_max_over_port": 6.717418497712416e-14,
+      "measurements": {
+        "ghz": 35.0,
+        "impedance_ohm": [
+          55.49523980274246,
+          8.776708080415817
+        ],
+        "s11": [
+          0.058605752014450126,
+          0.0783195764908528
+        ],
+        "reflection_db": -20.19152043419346,
+        "directivity": 14.775725069747821,
+        "objective": 1.964017290516773
+      },
+      "active_edges": 3168,
+      "relative_feed": 2.4653002070472907e-11
+    }
+  ]
+}

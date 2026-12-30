@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightcone-engine"
+version = "0.1.0"
+description = "Compile three-dimensional physical experiments into reusable, testable observations."
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.14"]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE","NOTICE.md"]
+readme = "README.md"
+keywords = ["Maxwell", "simulation", "physics", "inverse design", "numerics"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+paper = ["reportlab>=4", "pypdf>=5", "matplotlib>=3.9", "fonttools>=4"]
+
+[project.scripts]
+lightcone = "lightcone.__main__:main"
+lc = "lightcone.__main__:main"
+
+[tool.setuptools]
+packages = ["lightcone"]
+
+[tool.setuptools.package-data]
+lightcone = ["web/*.html", "web/*.css", "web/*.js", "web/*.svg", "web/*.ttf", "web/*.txt", "web/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+testpaths = ["tests"]
+markers = ["archive: requires a full local Green archive"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["work", "build", "dist", "reviews", ".venv", ".taste-skill"]

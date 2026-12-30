@@ -1,0 +1,14 @@
+{
+  "port": {
+    "indices": [
+      991,
+      1023
+    ],
+    "binary64": [
+      "0x1.0000000000001p+1",
+      "0x1.6a09e667f3bcdp+0"
+    ]
+  },
+  "source": "Board().port compared with independently constructed verifier inputs after the run",
+  "prior_record": "antenna.json"
+}

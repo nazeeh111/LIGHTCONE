@@ -1,0 +1,9 @@
+{
+  "schema": "lightcone/1",
+  "law": "substrate_antenna",
+  "layout": "original",
+  "mirror": false,
+  "frequencies_ghz": [30.0],
+  "flips": [[2, 6]],
+  "tolerance": 1e-7
+}

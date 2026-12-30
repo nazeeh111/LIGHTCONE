@@ -1,0 +1,57 @@
+[
+  {
+    "ghz": 25.0,
+    "first": "04e269c10f64b4761ac83a0a3255b1aabad44a7f172cc15d47b47388e72a07d5",
+    "repeat": "04e269c10f64b4761ac83a0a3255b1aabad44a7f172cc15d47b47388e72a07d5",
+    "G": 0.0,
+    "L": 0.0,
+    "Y": 0.0,
+    "even": 0.0,
+    "odd": 0.0,
+    "objective_gap": 0.0
+  },
+  {
+    "ghz": 27.5,
+    "first": "53b6048e38f076838583d704d5423ac5eabefbd95ec35506d5420d0be806582b",
+    "repeat": "73f515f05e281632ea37e41a4b11d57dabcc230501dd74d4b03499f54369ab11",
+    "G": 3.596108667031922e-17,
+    "L": 4.032846022337187e-15,
+    "Y": 4.8418782242599015e-14,
+    "even": 3.741604872815235e-18,
+    "odd": 0.0,
+    "objective_gap": 8.526512829121202e-14
+  },
+  {
+    "ghz": 30.0,
+    "first": "79a62ab216f7c2f04805c4f109f863aa45a2a3e8402b2ccc62a3e7498522ffd2",
+    "repeat": "79a62ab216f7c2f04805c4f109f863aa45a2a3e8402b2ccc62a3e7498522ffd2",
+    "G": 0.0,
+    "L": 0.0,
+    "Y": 0.0,
+    "even": 0.0,
+    "odd": 0.0,
+    "objective_gap": 0.0
+  },
+  {
+    "ghz": 32.5,
+    "first": "ac9c029c4f0aff9745e52af47f814996d706042b5321aee0b349d337e6d1bf71",
+    "repeat": "de56e3ea71490474b33cc22c7fce19f808dd62d86a86a3172e2590bf9b49aad4",
+    "G": 4.3469762490543145e-15,
+    "L": 3.3724163462183446e-14,
+    "Y": 1.381337967195515e-13,
+    "even": 0.0,
+    "odd": 4.4116418998365595e-15,
+    "objective_gap": 2.8821389719269064e-13
+  },
+  {
+    "ghz": 35.0,
+    "first": "fbd1a14e081d67b333d49eba044e0fffdf85cf15b27c2ec2d658057774ee2bc8",
+    "repeat": "fbd1a14e081d67b333d49eba044e0fffdf85cf15b27c2ec2d658057774ee2bc8",
+    "G": 0.0,
+    "L": 0.0,
+    "Y": 0.0,
+    "even": 0.0,
+    "odd": 0.0,
+    "objective_gap": 0.0
+  }
+]

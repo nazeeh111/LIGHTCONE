@@ -1,0 +1,847 @@
+{
+  "initial": 98.67283696903793,
+  "load_and_baseline": {
+    "rss_peak_bytes": 341557248,
+    "footprint_peak_bytes": 109740656,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.40601604,
+    "wall_s": 19.97626179200597,
+    "cpu_s": 1.394546
+  },
+  "workers": 4,
+  "rounds": [
+    {
+      "preparation": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 109740656,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.068215759,
+        "wall_s": 4.324764749995666,
+        "cpu_s": 0.1359410000000003
+      },
+      "measure": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 3.408979681,
+        "wall_s": 88.25118229200598,
+        "cpu_s": 8.652417
+      },
+      "start": 98.67283696903793,
+      "singles": 119,
+      "pairs": 7021,
+      "improving_singles": 0,
+      "improving_pairs": 17,
+      "best_single": 98.73197720158282,
+      "best": [
+        {
+          "moves": [
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              9
+            ]
+          ],
+          "objective": 90.47213474014504
+        },
+        {
+          "moves": [
+            [
+              3,
+              6
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "objective": 91.83047100929356
+        },
+        {
+          "moves": [
+            [
+              3,
+              6
+            ],
+            [
+              1,
+              9
+            ]
+          ],
+          "objective": 92.33672480186326
+        },
+        {
+          "moves": [
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "objective": 93.07083288246837
+        },
+        {
+          "moves": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "objective": 93.91237919526894
+        },
+        {
+          "moves": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "objective": 94.20688276963311
+        },
+        {
+          "moves": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "objective": 96.00026460293698
+        },
+        {
+          "moves": [
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "objective": 96.06092749020608
+        }
+      ],
+      "checks": [
+        [
+          5896,
+          1.5702994460298214e-12
+        ],
+        [
+          76,
+          6.394884621840902e-13
+        ],
+        [
+          119,
+          3.552713678800501e-13
+        ],
+        [
+          7139,
+          1.3926637620897964e-12
+        ]
+      ],
+      "lower_quartile": 123.19631371852725,
+      "median": 319.8574294118957,
+      "worst": 1845.288878280609
+    },
+    {
+      "preparation": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.069951225,
+        "wall_s": 2.980951916993945,
+        "cpu_s": 0.15382800000000074
+      },
+      "measure": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 3.73091732,
+        "wall_s": 112.20845929099596,
+        "cpu_s": 8.452809000000002
+      },
+      "start": 90.47213474014819,
+      "singles": 119,
+      "pairs": 7021,
+      "improving_singles": 13,
+      "improving_pairs": 250,
+      "best_single": 86.8542742002798,
+      "best": [
+        {
+          "moves": [
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "objective": 83.79190630777518
+        },
+        {
+          "moves": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "objective": 85.0197621148474
+        },
+        {
+          "moves": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "objective": 85.06808157087514
+        },
+        {
+          "moves": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "objective": 85.5053493163258
+        },
+        {
+          "moves": [
+            [
+              3,
+              9
+            ],
+            [
+              2,
+              10
+            ]
+          ],
+          "objective": 86.29206602851043
+        },
+        {
+          "moves": [
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "objective": 86.37598287986685
+        },
+        {
+          "moves": [
+            [
+              3,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "objective": 86.46044449036783
+        },
+        {
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "objective": 86.73254714960999
+        }
+      ],
+      "checks": [
+        [
+          5935,
+          9.272582701669307e-13
+        ],
+        [
+          45,
+          2.0676793610618915e-12
+        ],
+        [
+          119,
+          1.6200374375330284e-12
+        ],
+        [
+          7139,
+          1.1226575225009583e-12
+        ]
+      ],
+      "lower_quartile": 105.98807106367386,
+      "median": 318.02424980794626,
+      "worst": 1837.9016589967314
+    },
+    {
+      "preparation": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.074455848,
+        "wall_s": 1.050281707997783,
+        "cpu_s": 0.1322630000000018
+      },
+      "measure": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 4.16906903,
+        "wall_s": 135.16181279200828,
+        "cpu_s": 8.996378000000004
+      },
+      "start": 83.79190630777354,
+      "singles": 119,
+      "pairs": 7021,
+      "improving_singles": 7,
+      "improving_pairs": 88,
+      "best_single": 82.9701923195845,
+      "best": [
+        {
+          "moves": [
+            [
+              2,
+              9
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "objective": 79.70235438639952
+        },
+        {
+          "moves": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "objective": 81.59104489327956
+        },
+        {
+          "moves": [
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "objective": 81.6985928487151
+        },
+        {
+          "moves": [
+            [
+              2,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "objective": 81.70519460757171
+        },
+        {
+          "moves": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "objective": 81.85658478877468
+        },
+        {
+          "moves": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "objective": 82.63078475156206
+        },
+        {
+          "moves": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "objective": 82.69287738629225
+        },
+        {
+          "moves": [
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "objective": 82.74010297888822
+        }
+      ],
+      "checks": [
+        [
+          6996,
+          8.446576771348191e-13
+        ],
+        [
+          45,
+          8.313350008393172e-13
+        ],
+        [
+          119,
+          1.2674306049120787e-12
+        ],
+        [
+          7139,
+          2.1600499167107046e-12
+        ]
+      ],
+      "lower_quartile": 97.92736615638366,
+      "median": 310.90961693626036,
+      "worst": 1834.5944446779572
+    }
+  ],
+  "family": {
+    "locations": [
+      [
+        2,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        10,
+        6
+      ]
+    ],
+    "base": [
+      "xx.................xx",
+      "....x.x..xxx..x.x....",
+      ".......x..x..x.......",
+      ".....x.x..x..x.x.....",
+      "..x....xx.x.xx....x..",
+      ".x.x....x.x.x....x.x.",
+      "..xx.x.xx.x.xx.x.xx..",
+      ".xx...x.x...x.x...xx.",
+      ".xx.x....x.x....x.xx.",
+      "..x.xx.x.x.x.x.xx.x..",
+      "x.x.xx.x.x.x.x.xx.x.x",
+      "..x.xx.x.x.x.x.xx.x..",
+      ".xx.x....x.x....x.xx.",
+      ".xx...x.x...x.x...xx.",
+      "..xx.x.xx.x.xx.x.xx..",
+      ".x.x....x.x.x....x.x.",
+      "..x....xx.x.xx....x..",
+      ".....x.x..x..x.x.....",
+      ".......x..x..x.......",
+      "....x.x..xxx..x.x....",
+      "xx.................xx"
+    ],
+    "initial_code": 2665,
+    "root_edges": 186,
+    "dimensions": 12,
+    "leaves": 4096,
+    "best_code": 1046,
+    "objective": 73.58003714587475,
+    "base_objective": 79.70235438639784,
+    "improvements": 364,
+    "costs": [
+      {
+        "ghz": 25.0,
+        "condition": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.076237085,
+          "wall_s": 3.261021874990547,
+          "cpu_s": 0.1310059999999993
+        },
+        "tree": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.077253919,
+          "wall_s": 1.0975810420059133,
+          "cpu_s": 0.12035099999999943
+        }
+      },
+      {
+        "ghz": 27.5,
+        "condition": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.052709252,
+          "wall_s": 4.259112375002587,
+          "cpu_s": 0.1613919999999993
+        },
+        "tree": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.060387474,
+          "wall_s": 1.0412745000066934,
+          "cpu_s": 0.12565899999999885
+        }
+      },
+      {
+        "ghz": 30.0,
+        "condition": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.053549596,
+          "wall_s": 3.7243748339969898,
+          "cpu_s": 0.13766899999999538
+        },
+        "tree": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.063655955,
+          "wall_s": 0.5096691660000943,
+          "cpu_s": 0.11912000000000234
+        }
+      },
+      {
+        "ghz": 32.5,
+        "condition": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.052402461,
+          "wall_s": 3.4125976670038654,
+          "cpu_s": 0.13846699999999856
+        },
+        "tree": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.065925879,
+          "wall_s": 1.2193345410050824,
+          "cpu_s": 0.11323799999999551
+        }
+      },
+      {
+        "ghz": 35.0,
+        "condition": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.059169833,
+          "wall_s": 3.820275624995702,
+          "cpu_s": 0.14711800000000608
+        },
+        "tree": {
+          "rss_peak_bytes": 351354880,
+          "footprint_peak_bytes": 270222176,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.060379261,
+          "wall_s": 0.8735104999941541,
+          "cpu_s": 0.11673499999999848
+        }
+      }
+    ],
+    "comparison": {
+      "ghz": 30.0,
+      "fresh_subproblems": {
+        "rss_peak_bytes": 351354880,
+        "footprint_peak_bytes": 270222176,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 3.247083859,
+        "wall_s": 19.154667665992747,
+        "cpu_s": 5.264848000000001
+      },
+      "max_abs_difference": 9.29389898374211e-12,
+      "identical_assignments": 4096
+    }
+  },
+  "tiles": [
+    "xx.................xx",
+    "....x.x..xxx..x.x....",
+    ".......x..x..x.......",
+    ".....x.x..x..x.x.....",
+    ".xx....xx.x.xx....xx.",
+    "...x....x.x.x....x...",
+    "..xx.x.xx...xx.x.xx..",
+    ".xx..xx.x...x.xx..xx.",
+    ".xx......x.x......xx.",
+    "....xx.x.x.x.x.xx....",
+    ".x.xxx.x.x.x.x.xxx.x.",
+    "....xx.x.x.x.x.xx....",
+    ".xx......x.x......xx.",
+    ".xx..xx.x...x.xx..xx.",
+    "..xx.x.xx...xx.x.xx..",
+    "...x....x.x.x....x...",
+    ".xx....xx.x.xx....xx.",
+    ".....x.x..x..x.x.....",
+    ".......x..x..x.......",
+    "....x.x..xxx..x.x....",
+    "xx.................xx"
+  ],
+  "full_checks": [
+    {
+      "relative_rhs": 3.6377172189338597e-12,
+      "relative_field": 3.999113326594801e-11,
+      "far_relative": 7.924985276910625e-13,
+      "cross_relative": 1.3374332780877885e-18,
+      "voltage_relative": 3.8300041631220717e-13,
+      "pec_max_over_port": 6.524567336275539e-14,
+      "measurements": {
+        "ghz": 25.0,
+        "impedance_ohm": [
+          45.37339467014343,
+          -19.17896726292944
+        ],
+        "s11": [
+          -0.0077581269270319145,
+          -0.2026535827117327
+        ],
+        "reflection_db": -13.858554069347742,
+        "directivity": 8.374327098308658,
+        "objective": 52.125274024070364
+      },
+      "active_edges": 3168
+    },
+    {
+      "relative_rhs": 1.4186924848502543e-11,
+      "relative_field": 1.346722579850605e-10,
+      "far_relative": 6.811088785687456e-13,
+      "cross_relative": 1.1426206550457682e-18,
+      "voltage_relative": 2.8399039846191694e-13,
+      "pec_max_over_port": 4.034361097356948e-14,
+      "measurements": {
+        "ghz": 27.5,
+        "impedance_ohm": [
+          64.42166636016177,
+          4.928756879197767
+        ],
+        "s11": [
+          0.12765826634059727,
+          0.03757645258592447
+        ],
+        "reflection_db": -17.518152137158467,
+        "directivity": 12.143961270544253,
+        "objective": 11.69868177495702
+      },
+      "active_edges": 3168
+    },
+    {
+      "relative_rhs": 9.180529946369491e-12,
+      "relative_field": 8.644564447796312e-11,
+      "far_relative": 5.00160995431998e-13,
+      "cross_relative": 2.549264006663842e-18,
+      "voltage_relative": 3.53348582321466e-13,
+      "pec_max_over_port": 5.135011355747796e-14,
+      "measurements": {
+        "ghz": 30.0,
+        "impedance_ohm": [
+          55.91888873247304,
+          -0.7272080013258647
+        ],
+        "s11": [
+          0.055925835077457464,
+          -0.006481736117065446
+        ],
+        "reflection_db": -24.9898020527112,
+        "directivity": 13.239942589607221,
+        "objective": 3.731744474318984
+      },
+      "active_edges": 3168
+    },
+    {
+      "relative_rhs": 9.658835443665947e-12,
+      "relative_field": 8.729866811500949e-11,
+      "far_relative": 3.932126328607034e-13,
+      "cross_relative": 6.37955455128371e-19,
+      "voltage_relative": 5.224706830860083e-13,
+      "pec_max_over_port": 5.896197920741598e-14,
+      "measurements": {
+        "ghz": 32.5,
+        "impedance_ohm": [
+          56.491534391831514,
+          13.812525273265257
+        ],
+        "s11": [
+          0.07649479733633972,
+          0.11978359617628168
+        ],
+        "reflection_db": -16.946580059877714,
+        "directivity": 14.857147644327757,
+        "objective": 4.060319582011149
+      },
+      "active_edges": 3168
+    },
+    {
+      "relative_rhs": 8.938129490474813e-12,
+      "relative_field": 6.512831804775017e-11,
+      "far_relative": 3.485595765350901e-13,
+      "cross_relative": 3.711027906612947e-18,
+      "voltage_relative": 5.43690737065421e-13,
+      "pec_max_over_port": 6.717418497712416e-14,
+      "measurements": {
+        "ghz": 35.0,
+        "impedance_ohm": [
+          55.49523980274246,
+          8.776708080415817
+        ],
+        "s11": [
+          0.058605752014450126,
+          0.0783195764908528
+        ],
+        "reflection_db": -20.19152043419346,
+        "directivity": 14.775725069747821,
+        "objective": 1.964017290516773
+      },
+      "active_edges": 3168
+    }
+  ],
+  "final": 73.58003714587429,
+  "total": {
+    "rss_peak_bytes": 677527552,
+    "footprint_peak_bytes": 470959424,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 27.798526375,
+    "wall_s": 1447.1695103329985,
+    "cpu_s": 66.475762
+  }
+}

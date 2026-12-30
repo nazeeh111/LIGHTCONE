@@ -1,0 +1,243 @@
+{
+  "cold_solve": {
+    "rss_peak_bytes": 74792960,
+    "footprint_peak_bytes": 84558376,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.056612831,
+    "wall_s": 6.6312095829925966,
+    "cpu_s": 0.17664599999999986
+  },
+  "independent": {
+    "rss_peak_bytes": 74792960,
+    "footprint_peak_bytes": 84558376,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.599954764,
+    "wall_s": 97.58592749998206,
+    "cpu_s": 2.2661610000000003
+  },
+  "center": 0.40081708076821887,
+  "radius": 1.734543161939745e-08,
+  "unknowns": "1000000000000000000",
+  "parts": {
+    "kernel_at_probe": 1.638772918681158e-21,
+    "remote_at_probe": 0.0,
+    "sink_defect": 2.5102151386289448e-17,
+    "kernel_at_sinks": 1.638772918681158e-21,
+    "remote_at_sinks": 0.0,
+    "boundary_and_zones": 1.7345431619395813e-08,
+    "without_cancellation": 2.5796252819917845e-05
+  },
+  "materialized": [
+    {
+      "shape": [
+        15,
+        17,
+        14
+      ],
+      "direct": -0.07852111004910269,
+      "residual": 5.273559366969494e-16,
+      "cost": {
+        "rss_peak_bytes": 74792960,
+        "footprint_peak_bytes": 94388800,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.030058376,
+        "wall_s": 2.3802145420049783,
+        "cpu_s": 0.08947800000000061
+      },
+      "value": -0.10788276602420376,
+      "error": 0.02936165597510107,
+      "radius": 1.2251039575118206,
+      "status": "unresolved"
+    },
+    {
+      "shape": [
+        16,
+        17,
+        14
+      ],
+      "direct": 0.19935281607321625,
+      "residual": 7.105427357601002e-15,
+      "cost": {
+        "rss_peak_bytes": 75907072,
+        "footprint_peak_bytes": 96780864,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.027183071,
+        "wall_s": 4.439831666997634,
+        "cpu_s": 0.11444999999999972
+      },
+      "value": 0.29773647720086915,
+      "error": 0.0983836611276529,
+      "radius": 2.240491585607971,
+      "status": "unresolved"
+    },
+    {
+      "shape": [
+        17,
+        17,
+        14
+      ],
+      "direct": -0.07852146847472538,
+      "residual": 1.7763568394002505e-15,
+      "cost": {
+        "rss_peak_bytes": 75907072,
+        "footprint_peak_bytes": 96813632,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.028146094,
+        "wall_s": 4.320934457995463,
+        "cpu_s": 0.1103499999999995
+      },
+      "value": -0.10788276602420376,
+      "error": 0.029361297549478374,
+      "radius": 1.2251039575118206,
+      "status": "unresolved"
+    },
+    {
+      "shape": [
+        18,
+        17,
+        14
+      ],
+      "direct": 0.19935058917209736,
+      "residual": 4.440892098500626e-15,
+      "cost": {
+        "rss_peak_bytes": 75907072,
+        "footprint_peak_bytes": 106611264,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.033814035,
+        "wall_s": 5.7068034170079045,
+        "cpu_s": 0.13611600000000035
+      },
+      "value": 0.29773647720086915,
+      "error": 0.0983858880287718,
+      "radius": 2.240491585607971,
+      "status": "unresolved"
+    },
+    {
+      "shape": [
+        19,
+        17,
+        14
+      ],
+      "direct": -0.0012840009354852815,
+      "residual": 1.1102230246251565e-15,
+      "cost": {
+        "rss_peak_bytes": 75907072,
+        "footprint_peak_bytes": 117834328,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.032079392,
+        "wall_s": 3.792594917002134,
+        "cpu_s": 0.11897199999999941
+      },
+      "value": -0.10788276602420376,
+      "error": 0.10659876508871848,
+      "radius": 3.415042616825798,
+      "status": "unresolved"
+    },
+    {
+      "shape": [
+        20,
+        17,
+        14
+      ],
+      "direct": 0.19837217165096532,
+      "residual": 1.8318679906315083e-15,
+      "cost": {
+        "rss_peak_bytes": 75907072,
+        "footprint_peak_bytes": 118833752,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.039566107,
+        "wall_s": 5.472109750000527,
+        "cpu_s": 0.13755900000000043
+      },
+      "value": 0.29452679790235864,
+      "error": 0.09615462625139332,
+      "radius": 2.2577207500379917,
+      "status": "unresolved"
+    }
+  ],
+  "zones": {
+    "far": {
+      "first_x": 850000,
+      "status": "certified",
+      "center": 0.40081708076821887,
+      "radius": 1.734543161939745e-08,
+      "faces": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "slightly_closer": {
+      "first_x": 700000,
+      "status": "unresolved",
+      "center": 0.40081708076821887,
+      "radius": 5.059127586429555e-08,
+      "faces": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "near": {
+      "first_x": 500012,
+      "status": "unresolved",
+      "center": 0.40081708076821887,
+      "radius": 0.7299657721230648,
+      "faces": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "over_probe": {
+      "first_x": 500000,
+      "status": "unresolved",
+      "center": 0.5059685179527497,
+      "radius": 6.207121382333146,
+      "faces": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "sweep": {
+    "count": 4096,
+    "certified": 4096,
+    "radius_max": 1.820178353509563e-08,
+    "minimum": 0.3890547904076012,
+    "sink_strength": [
+      64,
+      64
+    ],
+    "gap_lower": 6.201558948183076e-06,
+    "exact_comparison": "10771103641959783698580510829433370354516343/1736838064744266747004095605824779160732959768576",
+    "strictly_separated": true,
+    "resources": {
+      "rss_peak_bytes": 78577664,
+      "footprint_peak_bytes": 118833752,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 2.642432335,
+      "wall_s": 364.9456024579995,
+      "cpu_s": 7.87219
+    }
+  }
+}
