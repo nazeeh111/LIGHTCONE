@@ -8,6 +8,7 @@ import numpy as np
 
 from .antenna import FREQUENCIES, Board
 from .compile import Archive
+from .inverse import InverseSession
 from .meter import Meter
 from .ports import LinearWorld
 from .spectral import SpectralSession
@@ -16,6 +17,10 @@ from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "identify_reaction": (
+        "−div(K grad u) + (m(x) + t C(x)) u = f(x), observe u(x*)",
+        "uniform polynomial response with an infinite residual and a strict derivative bound",
+    ),
     "sine_diffusion": (
         "−div(K grad u) + m(x)u = f(x)",
         "adaptive Fourier support with an infinite residual bound",
@@ -197,12 +202,16 @@ class Laboratory:
         self.patch = None
         self.shared = None
         self.spectral = SpectralSession()
+        self.inverse = InverseSession()
 
     def run(self, doc):
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "sine_diffusion":
+        if law == "identify_reaction":
+            receipt = self.inverse.run(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "sine_diffusion":
             receipt = self.spectral.run(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "sparse_heat":

@@ -17,6 +17,13 @@ python3 tools/verify_spectral.py examples/crystal-tangent.json results/tangent-p
 
 The first witness covers a fixed integer lattice. The next two use an implicit cubic lattice and compare all positive integer splits of a 65-unit budget. The last two cover a continuous sine-series equation and an observation derivative. A successful checker verifies a stated conclusion under its mathematical assumptions. Each checker accepts a world supplied separately, so changing the question cannot silently reuse an answer.
 
+The [inverse study](../papers/05-inverse.md) adds a uniform check on main. The first command checks the bracket against an independently supplied experiment. The second checks the forward instrument simulation embedded in its own witness.
+
+```sh
+python3 tools/verify.py results/inverse-proof.json --world examples/identify.json
+python3 tools/verify.py results/meter-proof.json
+```
+
 ## Build and smoke-test the runtime
 
 Use Python 3.11+, NumPy 2, SciPy 1.14+, make and a C++20 compiler. Development tests also use pytest, Node and, for proofs, Lean 4.36.0. Swift and the Metal smoke test are optional on macOS. The numerical runtime has no service dependency.
@@ -34,7 +41,7 @@ make web-test
 sh proofs/check.sh
 ```
 
-Set `LEAN` to the absolute path of the Lean executable if it is outside PATH. The proof driver writes compiled objects only under `build/proofs`. Compare axiom listings with [the recorded output](../results/lean.txt). The examples import only the Lean standard library and the local proof files. For the Swift bridge, run `make swift-test`. For a visible Metal device run `make build/check-metal && ./build/check-metal`. Exit 2 from this last program means that a usable device or pipeline was unavailable. No GPU performance result is claimed.
+Set `LEAN` to the absolute path of the Lean executable if it is outside PATH. The proof driver writes compiled objects only under `build/proofs`. Compare axiom listings with [the original output](../results/lean.txt) and [the inverse lemmas](../results/lean-inverse.txt). The examples import only the Lean standard library and the local proof files. For the Swift bridge, run `make swift-test`. For a visible Metal device run `make build/check-metal && ./build/check-metal`. Exit 2 from this last program means that a usable device or pipeline was unavailable. No GPU performance result is claimed.
 
 Open `lightcone/web/index.html` from the checkout. Running `make lab` creates a self-contained `dist/LIGHTCONE.html` from the same data. To replay every JavaScript solve for all layouts at all five design frequencies, run `node tests/browser-solver.cjs --full`. The test compares computed responses with the saved numerical reference. The JavaScript tests do not test a browser's layout or GPU.
 
@@ -48,6 +55,20 @@ make sdist
 ```
 
 The no-index flag applies to building the package. Installation needs NumPy and SciPy. Supplying an offline wheelhouse or a prepared environment avoids any dependency download. The PEP 517 backend and direct wheel command build the same C ABI libraries. Wheels are platform-specific. Rebuild from source on other systems. Numerical libraries may use different pivot choices. Archive digests are stricter than numerical agreement.
+
+## Invert one probe and check many readings
+
+Use the main branch with Python dependencies installed. These commands regenerate records in a disposable checkout. The measurement script reconstructs the background from the crystal example and inserts the hidden coefficient only into the instrument simulation. It checks the rounding bound before writing the sensor record.
+
+```sh
+python -m tools.measurement
+./lc run examples/identify.json --evidence-only -o results/inverse-proof.json
+python -m tools.inverse_bench
+./lc readings examples/identify.json examples/readings.jsonl > build/answers.jsonl
+python3 tools/verify_readings.py examples/identify.json examples/readings.jsonl build/answers.jsonl
+```
+
+The small log has two compatible rows and one incompatible row. The runner generates 4,096 different exact rational readings from 0.290 to 0.296, computes a bracket for each and validates every bracket. It also tests larger uncertainties, a reading outside the range and six fresh forward solves. Each process peak is cumulative. The [reference record](../results/inverse.json) separates one-time compilation and checking, query time and verification time after imports.
 
 ## Choose a storage budget
 

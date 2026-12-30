@@ -1,0 +1,272 @@
+{
+  "schema": "lightcone.inverse-benchmark/1",
+  "source": "examples/identify.json",
+  "scope": "One run after imports. Individual process counters. Verification uses fractions. Peak memory is cumulative.",
+  "meter": {
+    "parameter": "173/1000",
+    "reading": "0.2918337",
+    "center": 0.2918337244349726,
+    "radius": 6.085080232285387e-13
+  },
+  "modes": 104,
+  "degree": 4,
+  "adaptations": 15,
+  "uniform_radius": 4.512335925540423e-11,
+  "slope_floor": 0.009330423726055309,
+  "interval": [
+    0.1729812256870188,
+    0.17302399896281054
+  ],
+  "width": 4.2773275791742815e-05,
+  "compilation": {
+    "rss_peak_bytes": 76627968,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.326804941,
+    "wall_s": 31.64269420801429,
+    "cpu_s": 0.7163490000000001
+  },
+  "certificate": {
+    "rss_peak_bytes": 76627968,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.150712908,
+    "wall_s": 10.268258208991028,
+    "cpu_s": 0.26405999999999974
+  },
+  "controls": [
+    {
+      "parameter": "-1/2",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.108674478,
+        "wall_s": 10.800233499991009,
+        "cpu_s": 0.2270430000000001
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.040664183,
+        "wall_s": 2.8236048749822658,
+        "cpu_s": 0.06301800000000046
+      },
+      "modes": 137,
+      "radius": 6.208706081414732e-13,
+      "difference": 1.0824570676562149e-11
+    },
+    {
+      "parameter": "-2/7",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.110002817,
+        "wall_s": 10.548246666992782,
+        "cpu_s": 0.2325810000000006
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.038458371,
+        "wall_s": 4.291825082997093,
+        "cpu_s": 0.06803600000000021
+      },
+      "modes": 137,
+      "radius": 5.167900591590351e-13,
+      "difference": 7.521187055187003e-13
+    },
+    {
+      "parameter": "0",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.056194119,
+        "wall_s": 4.9975330410234164,
+        "cpu_s": 0.10983400000000021
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.017876379,
+        "wall_s": 1.1014255410118494,
+        "cpu_s": 0.03019300000000058
+      },
+      "modes": 72,
+      "radius": 3.55346298414711e-13,
+      "difference": 5.263322609042584e-14
+    },
+    {
+      "parameter": "173/1000",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.103479463,
+        "wall_s": 9.827389082987793,
+        "cpu_s": 0.21376300000000015
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.03395976,
+        "wall_s": 2.621621459024027,
+        "cpu_s": 0.0615730000000001
+      },
+      "modes": 133,
+      "radius": 6.085080232285387e-13,
+      "difference": 2.977687969079207e-14
+    },
+    {
+      "parameter": "4/9",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.114730689,
+        "wall_s": 11.581859166995855,
+        "cpu_s": 0.22663800000000034
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.040072994,
+        "wall_s": 3.5317315419961233,
+        "cpu_s": 0.07338299999999975
+      },
+      "modes": 136,
+      "radius": 5.478320357696728e-13,
+      "difference": 5.9333722025446045e-12
+    },
+    {
+      "parameter": "1/2",
+      "fresh": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.113804347,
+        "wall_s": 12.40890833400772,
+        "cpu_s": 0.23488099999999967
+      },
+      "check": {
+        "rss_peak_bytes": 76627968,
+        "footprint_peak_bytes": 82035216,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.037285298,
+        "wall_s": 3.986292083020089,
+        "cpu_s": 0.0716910000000004
+      },
+      "modes": 136,
+      "radius": 5.828251067378039e-13,
+      "difference": 1.0680929798617406e-11
+    }
+  ],
+  "sensitivity": {
+    "ambient_uncertainty": {
+      "status": "unresolved",
+      "conclusion": "parameter interval exceeds requested width",
+      "interval": [
+        "3151794027987598503/18446744073709551616",
+        "1615438193863808589/9223372036854775808"
+      ],
+      "width": "79082359740018675/18446744073709551616"
+    },
+    "out_of_range": {
+      "status": "certified",
+      "conclusion": "incompatible reading",
+      "interval": null,
+      "width": null
+    },
+    "spans_edge": {
+      "status": "unresolved",
+      "conclusion": "the range does not enclose every admissible reading",
+      "interval": [
+        "-1/2",
+        "1/2"
+      ],
+      "width": "1"
+    }
+  },
+  "batch": {
+    "count": 4096,
+    "first": "29/100",
+    "last": "37/125",
+    "generation": {
+      "rss_peak_bytes": 76627968,
+      "footprint_peak_bytes": 82035216,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.002508451,
+      "wall_s": 0.448499999998603,
+      "cpu_s": 0.009624000000000077
+    },
+    "query": {
+      "rss_peak_bytes": 76627968,
+      "footprint_peak_bytes": 82035216,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.598192001,
+      "wall_s": 58.273215041990625,
+      "cpu_s": 1.1895229999999999
+    },
+    "validation": {
+      "rss_peak_bytes": 76627968,
+      "footprint_peak_bytes": 82035216,
+      "host_ram_bytes": 34359738368,
+      "cpus": 10,
+      "thermal": 0,
+      "process_energy_j": 0.305352102,
+      "wall_s": 32.3954463340051,
+      "cpu_s": 0.5959279999999998
+    },
+    "max_width": 4.2830684400043415e-05,
+    "min_width": 4.263685530076481e-05
+  },
+  "total": {
+    "rss_peak_bytes": 76627968,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 2.211839089,
+    "wall_s": 212.30527912499383,
+    "cpu_s": 4.4106380000000005
+  }
+}

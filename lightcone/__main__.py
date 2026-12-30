@@ -47,7 +47,7 @@ def parser():
             cmd.add_argument(
                 "--evidence-only",
                 action="store_true",
-                help="write just the independent heat or sine-series evidence",
+                help="write just the independent heat, sine-series or inverse evidence",
             )
         if key == "discover":
             cmd.add_argument("--backend", choices=["cpu", "metal"], default="cpu")
@@ -90,6 +90,11 @@ def parser():
     cmd = subs.add_parser("lab", help="run the loopback lab and numerical API")
     _options(cmd, False, True)
     cmd.add_argument("--port", type=int, default=8765)
+    cmd = subs.add_parser(
+        "readings", help="stream bounded material estimates from a JSONL sensor log"
+    )
+    cmd.add_argument("file")
+    cmd.add_argument("measurements", type=Path)
     cmd = subs.add_parser("agent", help="read and write one JSON object per line")
     cmd.add_argument(
         "--family", type=Path, help="load a single compact operator for repeated calls"
@@ -324,6 +329,18 @@ def execute(a):
 def main():
     a = parser().parse_args()
     try:
+        if a.command == "readings":
+            from .inverse import readings
+
+            unresolved = False
+            with a.measurements.open() as rows:
+                for i, record in enumerate(readings(_load(a.file), rows)):
+                    if i and record["claim"]["status"] == "unresolved":
+                        unresolved = True
+                    print(json.dumps(record, allow_nan=False, separators=(",", ":")), flush=True)
+            if not i:
+                raise ValueError("empty sensor log")
+            return 2 if unresolved else 0
         result = execute(a)
         if result is None:
             return 0

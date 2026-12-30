@@ -46,7 +46,7 @@ def source_files():
     suffixes = {
         "include": {".h", ".hpp", ".modulemap"},
         "src": {".cpp", ".mm"},
-        "examples": {".txt", ".json", ".cpp", ".py", ".swift"},
+        "examples": {".txt", ".json", ".jsonl", ".cpp", ".py", ".swift"},
         "tests": {".py", ".c", ".cpp", ".cjs"},
         "tools": {".py"},
         "docs": {".md", ".png"},

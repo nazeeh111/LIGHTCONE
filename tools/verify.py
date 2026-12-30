@@ -8,14 +8,16 @@ from fractions import Fraction
 from pathlib import Path
 
 if __package__:
-    from . import verify_budget, verify_heat, verify_lattice, verify_spectral
+    from . import verify_budget, verify_heat, verify_inverse, verify_lattice, verify_spectral
 else:
     import verify_budget
     import verify_heat
+    import verify_inverse
     import verify_lattice
     import verify_spectral
 
 HANDLERS = {
+    "lightcone.inverse-evidence/1": verify_inverse.verify,
     "lightcone.heat-evidence/1": verify_heat.verify,
     "lightcone.sparse-heat-evidence/1": verify_lattice.verify,
     "lightcone.spectral-evidence/1": verify_spectral.verify,
@@ -40,8 +42,17 @@ def replay(receipt, world=None):
     if "center" in claim and claim["radius"] is not None:
         mid = Fraction(claim["center"])
         radius = Fraction(claim["radius"])
-        lo = math.nextafter(float(mid - radius), -math.inf)
-        hi = math.nextafter(float(mid + radius), math.inf)
+        bounds = mid - radius, mid + radius
+    elif receipt["schema"] == "lightcone.inverse-evidence/1" and claim["interval"] is not None:
+        bounds = tuple(map(Fraction, claim["interval"]))
+    else:
+        bounds = None
+    if bounds:
+        try:
+            lo = math.nextafter(float(bounds[0]), -math.inf)
+            hi = math.nextafter(float(bounds[1]), math.inf)
+        except OverflowError:
+            return result  # Keep the exact interval when no finite display exists.
         if math.isfinite(lo) and math.isfinite(hi):
             result["display_interval"] = [lo, hi]
     return result

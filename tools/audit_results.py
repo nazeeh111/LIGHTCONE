@@ -28,6 +28,45 @@ def bundle(name):
     return json.loads(text.split("=", 1)[1][:-1])
 
 
+def inverse_check():
+    """Bind the interval to the meter rounding experiment and to its fixed medium."""
+    if __package__:
+        from . import verify_inverse, verify_spectral
+    else:
+        import verify_inverse
+        import verify_spectral
+
+    doc = json.loads((ROOT / "examples/identify.json").read_text())
+    receipt = read("inverse-proof")
+    result = verify_inverse.verify(doc, receipt)
+    require(result["status"] == "certified" and result["interval"] is not None, "inverse decision")
+    lo, hi = map(Q, result["interval"])
+    bench = read("inverse")
+    truth = Q(bench["meter"]["parameter"])
+    require(truth == Q(173, 1000) and lo <= truth <= hi, "recovery")
+    fixed = doc["world"]
+    fixed["reaction"]["cosines"].append(dict(mode=doc["harmonic"], amplitude=str(truth)))
+    fixed["tolerance"] = "1e-12"
+    reading = verify_spectral.verify(fixed, read("meter-proof"))
+    obs = doc["observation"]
+    require(
+        reading["status"] == "certified"
+        and abs(Q(reading["center"]) - Q(obs["reading"])) + Q(reading["radius"])
+        <= Q(obs["measurement"]),
+        "instrument rounding",
+    )
+    require(
+        bench["batch"]["count"] == 4096
+        and Q(bench["batch"]["max_width"]) <= Q(doc["tolerance"])
+        and len(bench["controls"]) == 6
+        and all(
+            c["difference"] + c["radius"] <= bench["uniform_radius"] for c in bench["controls"]
+        ),
+        "inverse controls",
+    )
+    return [float(lo), float(hi)]
+
+
 def audit():
     a = read("antenna")
     ref = (ROOT / "examples/stanford.txt").read_text().strip().splitlines()
@@ -174,6 +213,7 @@ def audit():
         mistakes=len(miss["missed"]),
         test_pairs=far["offgrid_test"]["cases"],
         cooling_first=cooling["winner"],
+        inverse=inverse_check(),
     )
 
 

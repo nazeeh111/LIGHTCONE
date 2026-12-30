@@ -11,6 +11,7 @@ A claim needs a specified equation, input, observable and tolerance. A correct c
 | A patch answers an integer heat question | [Independent integer checker](../tools/verify_heat.py), with numerical and localization terms | A physical claim requires caller-supplied model and mesh bounds |
 | A sensor and cooling allocation survive arbitrary loss in a distant slab | [Infinite-lattice enclosure and comparison](../papers/03-lattice.md) followed by [all 64 splits](../tools/verify_budget.py) | New heat sources, conductance changes, active feedback and general geometry |
 | A continuous point or derivative has bounded error | [All-mode residual calculation](../papers/04-spectral.md) and [independent verifier](../tools/verify_spectral.py) | General anisotropy, complicated domains and uncertainty beyond the specified norm bounds |
+| One material amplitude is bounded by a reading | [Uniform value and slope bounds](../papers/05-inverse.md), [rational endpoint check](../tools/verify_inverse.py) and [ordered log check](../tools/verify_readings.py) | Unknown spatial fields, multiple simultaneous parameters or evidence for the sensor allowances |
 | A temporal edit is irrelevant to certain impulse columns | [Locality proof](../proofs/Cone.lean) and [unpruned numerical comparison](../results/wave.json) | Nonlocal force laws or physics that propagate outside the assumed stencil |
 
 ## Recheck an export
@@ -22,6 +23,16 @@ python3 tools/verify.py lightcone-bulk.json
 ```
 
 The last form checks an exported laboratory receipt against the input embedded in it. For an independent question, pass a separate `--world` too. Exported thermal integers are serialized as exact decimal numerators. Reading and rewriting the file through a tool that rounds integers to binary64 can invalidate it. The verifier exits 0 for a certified claim, 2 for a valid but unresolved claim and 1 for inconsistent evidence. For exact quantities in a certified input, use integers or quoted decimal and fraction strings. This avoids accidentally moving a probe onto a symmetry plane when JSON decimals are rounded by a parser.
+
+## Check an inverse decision
+
+```sh
+python3 tools/verify.py results/inverse-proof.json --world examples/identify.json
+```
+
+The checker reconstructs all coefficients of the field residual through one degree beyond the trial. It separately checks the proposed observation polynomial, error contributions, derivative floor and bracket. A verified incompatibility claim has a null interval. A **certified** bracket contains the unique root for each ideal reading allowed by the uncertainty interval. The result can include extra parameters and does not assert that every parameter in the bracket is admissible.
+
+For an ordered series the [log verifier](../tools/verify_readings.py) checks this common witness once. Every input must agree exactly with the separately supplied row and each answer must satisfy fresh rational inequalities. The single check and the log check trust the analytic inverse bound and the stated measurement and model limits. Neither consumes the solver's timing or iteration history. The [rational Lean lemmas](../proofs/Inverse.lean) cover the endpoint implications and uniqueness under strict increase. Existence for the continuous problem follows analytically from continuity and bracketing.
 
 ## Why a small heat patch can suffice
 

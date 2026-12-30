@@ -18,12 +18,13 @@ The wave example runs 256 nonlinear experiments and verifies the selected histor
 
 ## Portable worlds
 
-Every description below uses `"schema": "lightcone/1"` and a named law. Arrays and coordinates use x, y, z order. Integer boxes include their lower corner and exclude the upper corner. For the three interval-certified laws, use JSON integers or quoted decimals and fractions for exact parameters, tolerances and uncertainty bounds. For instance, enter the rational midpoint as `"1/2"` or `"0.5"`. A bare JSON decimal could lose significant digits at parse time, so it is rejected. Grid indices, point strengths and integer fields remain integers. Files are data. They do not execute arbitrary expressions.
+Every description below uses `"schema": "lightcone/1"` and a named law. Arrays and coordinates use x, y, z order. Integer boxes include their lower corner and exclude the upper corner. For the interval-certified laws, use JSON integers or quoted decimals and fractions for exact parameters, tolerances and uncertainty bounds. For instance, enter the rational midpoint as `"1/2"` or `"0.5"`. A bare JSON decimal could lose significant digits at parse time, so it is rejected. Grid indices, point strengths and integer fields remain integers. Files are data. They do not execute arbitrary expressions.
 
 | Law | Editable data | Observation and acceptance |
 |---|---|---|
 | [steady_heat](../examples/heat.json) | Nonnegative integer reaction and signed integer source blocks | An adjoint patch, including the cells just outside it, gives an exact rational interval for a grid value |
 | [sparse_heat](../examples/bulk.json) | Point loads, sinks, box size and zones of arbitrary passive loss | Infinite cubic lattice response plus finite wall and unknown-region bounds for one site |
+| [identify_reaction](../examples/identify.json) | One unknown cosine amplitude, a parameter range and a meter contract | Bound every compatible parameter, establish incompatibility or report unresolved |
 | [sine_diffusion](../examples/crystal.json) | Positive lengths and conductivities, cosine reaction, sine source and optional derivative direction | A value or derivative at rational fractions of the side lengths, including all omitted modes |
 | [wave](../examples/room.json) | Speed squared, damping, displacement, velocity, drives and nonlinear attachments | Maximum received sum of squares in a sweep, with a fresh trajectory comparison |
 | [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
@@ -67,6 +68,41 @@ for change in ("original", "edit", "derivative"):
 ```
 
 At the middle x-plane the even-x drive is invisible in the original problem. Amplifying it by a factor of 100 reuses the same point witness. Differentiating with respect to the odd harmonic breaks that invariance. The new program retains the even drive. See [the analysis](../papers/04-spectral.md).
+
+## Estimate one material coefficient
+
+Use [the inverse example](../examples/identify.json) on main. Its nested `world` specifies a fixed continuous diffusion problem. Add `t` times the product of cosines with the spatial frequencies in `harmonic`. The unknown `t` runs from minus `half_range` to plus `half_range`. Its background value can already be present in the fixed world. The output measures the change from that value.
+
+The inner tolerance limits the absolute error of the predicted point response uniformly over this interval. The outer tolerance limits the **full width** of the recovered parameter interval. `max_degree` is an integer from 1 through 16. The sensor requires a reading and two nonnegative additive bounds, `measurement` and `model`, all in sensor units. Use a quoted decimal, quoted fraction or integer. Only continuum scope without a tangent or inner uncertainties is allowed. The mathematical inverse bound requires a positive [uniform gap](../papers/05-inverse.md).
+
+```python
+from fractions import Fraction
+from pathlib import Path
+import json
+from lightcone import InverseSession, compile_inverse
+
+doc = json.loads(Path("examples/identify.json").read_text())
+session = InverseSession()
+first = session.run(doc)
+left, right = map(Fraction, first["claim"]["interval"])
+assert left < Fraction(173, 1000) < right
+doc["observation"]["model"] = "0.00002"
+second = session.run(doc)
+print(second["steps"], second["claim"]["conclusion"])
+
+curve, witness, trace = compile_inverse(doc)
+print(tuple(map(float, curve.at("1/4"))))
+print(curve.locate(doc["observation"], "1/100"))
+```
+
+`solve_inverse(doc)` returns a standalone receipt. `InverseSession.run(doc)` and `Laboratory.run(doc)` retain the last curve across calls. The latter wraps the receipt in `evidence`. Only changes to the observation or outer tolerance reuse it. The curve's `at` method returns a pair of exact rational endpoints, even if the width criterion is unmet. `locate` checks both tolerances. A certified claim with `interval: null` means the full sensor band is incompatible with the model over this parameter range. Check the conclusion before accessing endpoints.
+
+For many readings at the same probe, use [one JSON object per line](../examples/readings.jsonl). The first output line holds the full witness for the experiment, followed by the observation, tolerance and claim for each supplied row in order. Only the requested log rows enter the aggregate status. An empty or partial log fails verification. The check below needs the independently supplied log.
+
+```sh
+./lc readings examples/identify.json examples/readings.jsonl > build/answers.jsonl
+python3 tools/verify_readings.py examples/identify.json examples/readings.jsonl build/answers.jsonl
+```
 
 ## Model and differentiate a local change
 

@@ -1,0 +1,4 @@
+'Lightcone.inverseSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.boundEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.located' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
