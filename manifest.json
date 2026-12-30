@@ -1,0 +1,17 @@
+{
+  "main": "42554d1a50e2c7d6aef0a5fc46f2b98a5ee9a6f1",
+  "assets": {
+    "lightcone_engine-0.1.0-py3-none-macosx_27_0_arm64.whl": {
+      "sha256": "e02de06e151e236a0db74413e7ec6f5eede7e04a0264b6942e23ddcdbc548b22",
+      "size": 7074289
+    },
+    "lightcone_engine-0.1.0.tar.gz": {
+      "sha256": "aa0f8ccc2b4500b0fc826219b96c54ecb005e0088dfed31f0153461f60ee6d62",
+      "size": 10172352
+    },
+    "LIGHTCONE.html": {
+      "sha256": "3ea38533e7e81d2c87a344ac681fbeaf9bbfa96bc675e62b36de121a33be237a",
+      "size": 14334424
+    }
+  }
+}
