@@ -1,0 +1,95 @@
+{
+  "schema": "lightcone.family-build/1",
+  "specification": "9b060c580a88ccf6849313a5abc57a0c6130b313f0207043e981e3be35a43230",
+  "plan": {
+    "layouts": 4096,
+    "stored_coordinates": 188,
+    "frequencies": 5,
+    "raw_matrix_bytes": 2827520,
+    "checkpoints": "temporary compact file updated after each verified frequency",
+    "writes_bulk_cache": false
+  },
+  "panels": [
+    {
+      "ghz": 25.0,
+      "reused_projection": true,
+      "max_error": 7.034373084024992e-13,
+      "sha256": "8aafee44e9fd548fa783d72fd9f9818a3773f355f148ee627a72818a68473f1a",
+      "resources": {
+        "rss_peak_bytes": 181092352,
+        "footprint_peak_bytes": 135578248,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.190802531,
+        "wall_s": 20.900784458004637,
+        "cpu_s": 0.621388
+      }
+    },
+    {
+      "ghz": 27.5,
+      "reused_projection": true,
+      "max_error": 1.6342482922482304e-12,
+      "sha256": "600f03f1f6c519f5055e83c454a0992d4f6a07cb4b780c65e1ff0a98d2972986",
+      "resources": {
+        "rss_peak_bytes": 181092352,
+        "footprint_peak_bytes": 136954504,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.167324442,
+        "wall_s": 19.139992250013165,
+        "cpu_s": 0.5705829999999996
+      }
+    },
+    {
+      "ghz": 30.0,
+      "reused_projection": true,
+      "max_error": 4.348521542851813e-12,
+      "sha256": "280350bd3aa58b4e429a92253d20cd92ff5db407154ddf869a380f580ac912b2",
+      "resources": {
+        "rss_peak_bytes": 181092352,
+        "footprint_peak_bytes": 136954504,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.163401195,
+        "wall_s": 22.92601337499218,
+        "cpu_s": 0.5923410000000002
+      }
+    },
+    {
+      "ghz": 32.5,
+      "reused_projection": true,
+      "max_error": 7.219114195322618e-12,
+      "sha256": "a101fbc80bb859b611fde20188476e6db0311784cdc79d2c67a36586b1b1ff7e",
+      "resources": {
+        "rss_peak_bytes": 181092352,
+        "footprint_peak_bytes": 139887240,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.199630268,
+        "wall_s": 22.72380858301767,
+        "cpu_s": 0.6459340000000005
+      }
+    },
+    {
+      "ghz": 35.0,
+      "reused_projection": true,
+      "max_error": 1.6839862837514374e-12,
+      "sha256": "6d67ecf74ef1404fe5db617352114b5de510c85b7f6d4863ab2cb1d5ca6390f5",
+      "resources": {
+        "rss_peak_bytes": 181092352,
+        "footprint_peak_bytes": 156222088,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.164249093,
+        "wall_s": 19.61969162497553,
+        "cpu_s": 0.5668619999999995
+      }
+    }
+  ],
+  "archive_sha256": "adec2273109acad6cf0b4c241f7ff5178ca13138407cd73dcc655300a9a87b57"
+}

@@ -49,7 +49,7 @@ def run(args):
     path=Path('lightcone/web/fields.js')
     records={}
     for g in [30.,25.,27.5,32.5,35.]:
-        r=archive.load(g,True)
+        r=archive.response(g,True)
         for name,tiles in layouts.items():
             m,E=full_check(r,tiles,b.box,return_field=True)
             _,j,_=b.solve(r,tiles)

@@ -113,7 +113,7 @@ def run(args):
     log.update(tiles=b.rows(best),full_checks=[])
     for r in band:
         g=r['ghz']
-        check=full_check(cache.load(g,True),best,b.box)
+        check=full_check(cache.response(g,True),best,b.box)
         log['full_checks'].append(check)
     log['final']=sum(item['measurements']['objective'] for item in log['full_checks'])
     if abs(log['final']-scores[code])>1e-7:

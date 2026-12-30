@@ -104,3 +104,24 @@ def test_upgrade_reuse_and_manifest_identity(tmp_path,monkeypatch):
     assert m2['files']['G']==m['files']['G']
     assert (a.folder(28.)/'G.npy').read_bytes()==old
     assert a.build(28.,retain=True)==(m2,True)
+
+
+def test_ephemeral_lifting_does_not_grow_archive(tmp_path):
+    b=Box((9,9,5),(12,12,16),pml=2)
+    store=Archive(tmp_path/'compact',b)
+    plan=store.plan(27.)
+    whole=store.plan(27.,True)
+    assert whole['additional_array_bytes']>plan['expected_array_bytes']
+    assert not store.path.exists()
+    fresh=store.response(27.)
+    assert not store.path.exists()
+    store.build(27.,False)
+    assert not store.plan(27.)['additional_array_bytes']
+    assert store.plan(27.,True)['missing']==['Y','even','odd']
+    preserved={p.name:p.read_bytes() for p in store.folder(27.).iterdir()}
+    lifted=store.response(27.)
+    assert preserved=={p.name:p.read_bytes() for p in store.folder(27.).iterdir()}
+    assert sum(len(preserved[t+'.npy']) for t in ('G','L'))==plan['expected_array_bytes']
+    np.testing.assert_allclose(lifted['G'],fresh['G'],atol=1e-13)
+    for a,b in zip(lifted['lift'],fresh['lift']):
+        np.testing.assert_allclose(a,b,atol=1e-12)

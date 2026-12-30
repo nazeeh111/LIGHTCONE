@@ -18,9 +18,11 @@ python3 tools/verify_budget.py examples/bulk.json results/cooling.json
 python3 tools/verify_spectral.py examples/crystal.json results/crystal-proof.json
 ```
 
-The [heat experiment](papers/03-lattice.md) uses a box a million sites wide in each direction. It bounds one probe without storing the box. Of 64 ways to split 65 units of cooling, **45 and 20** wins even if an entire distant slab has unknown nonnegative losses. The continuous diffusion example bounds every omitted sine mode.
+The [heat experiment](papers/03-lattice.md) uses a box a million sites wide in each direction. It bounds one probe without storing the box. Of 64 ways to split 65 units of cooling, **45 and 20** wins even if an entire distant slab has unknown nonnegative losses. The [continuous diffusion example](papers/04-spectral.md) bounds every omitted sine mode.
 
 ## Run locally
+
+For a small source checkout, use `git clone --depth 1 --single-branch https://github.com/nazeeh111/LIGHTCONE.git`. The [five full projection pairs](https://github.com/nazeeh111/LIGHTCONE/releases/tag/operators-v1) and [41-frequency family](https://github.com/nazeeh111/LIGHTCONE/raw/da04a853d78b0e193882bff1da1c8a32471eb3d5/LIGHTCONE-family.npz) are optional. See [disk use and recovery](docs/storage.md).
 
 Use Python 3.11 or later, NumPy 2, SciPy 1.14 or later and a C++20 toolchain. On macOS use the Xcode command line tools. Run these commands from this directory.
 
@@ -34,9 +36,9 @@ make
 python3 tools/verify_heat.py examples/heat.json build/heat.json
 ```
 
-A wheel can also be built with `python3 -m pip wheel --no-deps .`. An installed wheel contains the native runtime and laboratory. The separate evidence checkers, Lean proofs and research runners live in the source tree.
+Build a local wheel without network access using `python3 tools/binary_wheel.py`. An installed wheel contains the native runtime and laboratory. The separate evidence checkers, Lean proofs and research runners live in the source tree.
 
-Open `lightcone/web/index.html` from disk to inspect the measured fields, move the slice plane, rank 4,096 layouts or change a resistive sheet. The experiment editor accepts bounded commands. The JavaScript trace contains 186 switchable edges and works offline. For the full 2,016-edge mirror sector use `./lc compile`, then `./lc lab` on a machine where local loopback is enabled.
+Open `lightcone/web/index.html` from disk to inspect the measured fields, move the slice plane, rank 4,096 layouts or change a resistive sheet. The experiment editor accepts bounded commands. The Heat probe view lets you vary the cooling budget and the distance to the uncertain slab. The JavaScript trace contains 186 switchable edges and works offline. For the full 2,016-edge mirror sector use `./lc compile`, then `./lc lab` on a machine where local loopback is enabled.
 
 ## Evidence and limitations
 

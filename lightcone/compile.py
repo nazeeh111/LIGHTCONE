@@ -134,6 +134,55 @@ class Archive:
         return dict(G=arrays["G"],L=arrays.get("L"),ghz=ghz,meta=meta,
                     lift=tuple(arrays[k] for k in ("Y","even","odd")) if lifting else None)
 
+    def plan(self,ghz,lifting=False):
+        """Estimate new array bytes. Reading the plan creates no cache files."""
+        folder=self.folder(ghz)
+        top=list(faces(self.box))[1].span.stop
+        sizes=[list(faces(replace(self.box,ground=False,parity=(*self.box.parity[:2],p))))[-1].span.stop for p in (1,-1)]
+        entries={'G':top*top}
+        if self.box.parity==(-1,1,0):
+            entries['L']=top
+        if lifting:
+            entries.update(Y=top*top,even=sizes[0]*top,odd=sizes[1]*top)
+        sizes={tag:16*count+128 for tag,count in entries.items()}
+        exists=(folder/'manifest.json').exists()
+        info=self.load(ghz)['meta'] if exists else None
+        if info and lifting and 'Y' in info['files']:
+            self.load(ghz,True)
+        missing=[tag for tag in entries if not info or tag not in info['files']]
+        return dict(ghz=float(ghz),key=folder.name,parity=list(self.box.parity),fields=lifting,
+                    expected_array_bytes=sum(sizes.values()),additional_array_bytes=sum(sizes[k] for k in missing),
+                    missing=missing,action='reuse' if not missing else 'upgrade' if exists else 'compile')
+
+    @staticmethod
+    def _compare(saved,key,value):
+        norm=max(la.norm(saved[key]),1.e-30)
+        if not la.norm(saved[key]-value)<=1e-8*norm:
+            raise ArithmeticError("recomputed projection differs, preserve previous archive")
+
+    def response(self,ghz,lifting=True):
+        """Read or compute in memory. Corrupt committed objects fail closed.
+
+        A projection-only store can support full-field observations without
+        permanently growing the archive. The original G and L remain authoritative.
+        """
+        folder=self.folder(ghz)
+        saved=None
+        if (folder/'manifest.json').exists():
+            saved=self.load(ghz)
+            if not lifting:
+                return saved
+            if 'Y' in saved['meta']['files']:
+                return self.load(ghz,True)
+        r=SplitCompiler(self.box).compile(ghz,self.box.parity==(-1,1,0),lifting)
+        if saved is None:
+            return r
+        for key in ('G','L'):
+            if saved[key] is not None:
+                self._compare(saved,key,r[key])
+        saved['lift']=r['lift']
+        return saved
+
     def build(self,ghz,retain=True,log=None):
         folder = self.folder(ghz)
         folder.mkdir(parents=True,exist_ok=True)
@@ -165,9 +214,7 @@ class Archive:
             for key in ('G','L'):
                 if key not in arrays:
                     continue
-                norm=max(la.norm(saved[key]),1.e-30)
-                if not la.norm(saved[key]-arrays[key])<=1e-8*norm:
-                    raise ArithmeticError("recomputed projection differs, preserve previous archive")
+                self._compare(saved,key,arrays[key])
                 hashes[key]=saved['meta']['files'][key]
                 del arrays[key]
         for tag,arr in arrays.items():

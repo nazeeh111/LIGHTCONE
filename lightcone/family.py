@@ -195,7 +195,7 @@ class CompiledFamily:
         for a in (self.frequencies,self.matrices,self.controls):
             a.flags.writeable=False
 
-    def solve(self,code,sheet=0.):
+    def solve(self,code,sheet=0.,indices=None):
         """Sheet impedance changes are limited to the editable, nonpermanent edges."""
         if type(code)!=int or not 0<=code<1<<len(self.family.locations):
             raise ValueError("layout outside the family")
@@ -203,7 +203,10 @@ class CompiledFamily:
             raise ValueError("sheet resistance outside 0..100 ohms per square")
         result=[]
         ids=np.flatnonzero(self.controls&code)
-        for g,M in zip(self.frequencies,self.matrices):
+        for i in (range(len(self.frequencies)) if indices is None else indices):
+            if isinstance(i,(bool,np.bool_)) or not isinstance(i,(int,np.integer)) or not 0<=i<len(self.frequencies):
+                raise ValueError('expected valid frequency indices')
+            g,M=self.frequencies[i],self.matrices[i]
             v=M[-2:,-2].copy()
             err=0.
             if len(ids):

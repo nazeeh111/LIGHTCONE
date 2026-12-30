@@ -1,0 +1,34 @@
+{
+  "ghz": 30.0,
+  "unchanged": {
+    "G.npy": "79a62ab216f7c2f04805c4f109f863aa45a2a3e8402b2ccc62a3e7498522ffd2",
+    "L.npy": "a3f860ad0a5c010fc3fa257d497c4fff759e811099a44112a32988f6a1729524",
+    "manifest.json": "b326bea1318149f6aef6de5d50d899b1f3b674abb4eb3a427dd27960dcff41e4"
+  },
+  "counters": {
+    "rss_peak_bytes": 566345728,
+    "footprint_peak_bytes": 972227808,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 9.921205924,
+    "wall_s": 407.40255212501506,
+    "cpu_s": 35.458025
+  },
+  "measurements": {
+    "ghz": 30.0,
+    "impedance_ohm": [
+      59.702976091599666,
+      -2.327234194590204
+    ],
+    "s11": [
+      0.0888577447157368,
+      -0.019328932433547205
+    ],
+    "reflection_db": -20.82530914683521,
+    "directivity": 11.990311457199406,
+    "objective": 10.712086409662703
+  },
+  "max_check": 8.85877234742823e-11,
+  "absolute_cost_error": 1.5560885913146194e-12
+}

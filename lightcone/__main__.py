@@ -38,11 +38,13 @@ def parser():
         _options(cmd,archive=key=='run')
         if key=='run':
             cmd.add_argument('--workers',type=int,default=4)
-            cmd.add_argument('--evidence-only',action='store_true',help='write a standalone heat witness')
+            cmd.add_argument('--evidence-only',action='store_true',help='write just the independent heat or sine-series evidence')
         if key=='discover':
             cmd.add_argument('--backend',choices=['cpu','metal'],default='cpu')
             cmd.add_argument('--radius',type=int,default=8)
     cmd=subs.add_parser('compile',help='precompute or reopen the antenna Green operators')
+    cmd.add_argument('--with-fields',action='store_true',help='also retain reconstruction factors on disk')
+    cmd.add_argument('--dry-run',action='store_true',help='check existing objects and estimate disk use')
     cmd.add_argument('--asymmetric',action='store_true',help='prepare three tensors for off-axis edits')
     cmd.add_argument('--ghz',type=float,choices=FREQUENCIES,nargs='+',default=FREQUENCIES)
     _options(cmd,archive=True)
@@ -50,10 +52,16 @@ def parser():
     cmd.add_argument('--seed',type=int,default=SEED)
     cmd.add_argument('--limit',type=int,default=10000)
     _options(cmd,archive=True)
+    cmd=subs.add_parser('compile-family',help='stream a compact band with no new bulk cache')
+    cmd.add_argument('file')
+    cmd.add_argument('destination',type=Path)
+    cmd.add_argument('--dry-run',action='store_true')
+    _options(cmd,False,True)
     cmd=subs.add_parser('family',help='solve or optimize a portable multi-frequency operator')
     cmd.add_argument('path',type=Path)
     cmd.add_argument('--code',type=int)
     cmd.add_argument('--sheet',type=float,default=0.)
+    cmd.add_argument('--estimate-ghz',type=float,help='estimate reflection and frequency derivative between samples')
     cmd.add_argument('--ceiling-db',type=float)
     cmd.add_argument('--weight',type=float,default=200.)
     cmd.add_argument('--target',type=float,default=15.)
@@ -119,20 +127,31 @@ def execute(a):
         return plan(_load(a.file))
     if a.command=='run':
         result=Laboratory(a.archive,a.workers).run(_load(a.file))
+        if a.evidence_only and 'evidence' not in result:
+            raise ValueError("this law does not produce a standalone interval witness")
         return result['evidence'] if a.evidence_only else result
     if a.command=='discover':
         doc=_load(a.file)
         return discover(parse(doc),doc['probe'],doc['tolerance'],a.radius,a.backend)[0]
     if a.command=='compile':
+        from dataclasses import replace
+        from .asymmetric import SECTORS
+        if len(set(a.ghz))!=len(a.ghz):
+            raise ValueError("choose distinct frequencies")
+        sectors=SECTORS if a.asymmetric else SECTORS[:1]
+        if a.dry_run:
+            plans=[Archive(a.archive,replace(Box(),parity=p)).plan(g,a.with_fields)
+                   for g in a.ghz for p in sectors]
+            return dict(objects=plans,additional_array_bytes=sum(q['additional_array_bytes'] for q in plans))
         result=[]
         for g in a.ghz:
             def report(name,t):
                 print(f"{g:g} GHz {name} {t:.3f} s",file=sys.stderr,flush=True)
             if a.asymmetric:
                 from .asymmetric import prepare
-                objects=prepare(a.archive,g,report)
+                objects=prepare(a.archive,g,report,a.with_fields)
             else:
-                objects=[Archive(a.archive).build(g,retain=True,log=report)]
+                objects=[Archive(a.archive).build(g,retain=a.with_fields,log=report)]
             for obj,reused in objects:
                 result.append(dict(ghz=g,key=obj['key'],reused=reused))
         return dict(objects=result)
@@ -141,6 +160,13 @@ def execute(a):
             raise ValueError("choose a positive trial limit at most 100000")
         records=[Archive(a.archive).load(g) for g in FREQUENCIES]
         return search(records,Board(),a.seed,1280,a.limit,20)
+    if a.command=='compile-family':
+        from .stream import compile_family,family_plan
+        doc=_load(a.file)
+        if a.dry_run:
+            return family_plan(doc)
+        return compile_family(doc,a.destination,a.archive,lambda m:print(
+               f"{m['ghz']:g} GHz, gap {m['max_error']:.3g}",file=sys.stderr,flush=True))
     if a.command=='family':
         from .family import CompiledFamily
         meter=Meter()
@@ -148,12 +174,18 @@ def execute(a):
         if a.code is not None:
             if a.ceiling_db is not None or a.weight!=200. or a.target!=15.:
                 raise ValueError("score and ceiling options belong to optimization")
+            if a.estimate_ghz is not None:
+                from .frequency import antenna_model,predicted_reflection
+                model=antenna_model(family)
+                value=predicted_reflection(family,model,a.code,a.estimate_ghz,a.sheet)
+                return dict(**value,code=a.code,sheet_ohm=a.sheet,training=family.frequencies[::2].tolist(),
+                          support=model.nodes.tolist(),counters=meter.read())
             rows=family.solve(a.code,sheet=a.sheet)
             worst=max(rows,key=lambda m:m['reflection_db'])
             return dict(status='checked',code=a.code,sheet_ohm=a.sheet,observations=rows,
                         worst_db=worst['reflection_db'],frequency_ghz=worst['ghz'],counters=meter.read())
-        if a.sheet:
-            raise ValueError("use --code with --sheet")
+        if a.sheet or a.estimate_ghz is not None:
+            raise ValueError("use --code with --sheet or --estimate-ghz")
         return dict(**family.optimize(a.weight,a.target,a.ceiling_db,not a.fixed_order),counters=meter.read())
     if a.command=='agent':
         agent(a.archive)
@@ -170,7 +202,7 @@ def main():
         if result is None:
             return 0
         text=json.dumps(result,indent=2,allow_nan=False)+'\n'
-        if a.output:
+        if getattr(a,'output',None):
             a.output.write_text(text)
         else:
             sys.stdout.write(text)

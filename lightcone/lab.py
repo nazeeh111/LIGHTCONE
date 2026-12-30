@@ -28,7 +28,7 @@ def experiment(store,tiles,ghz):
     view=None
     check=None
     for g in FREQUENCIES:
-        r=store.load(g,g==ghz,verify=True)
+        r=store.response(g,g==ghz)
         if g==ghz:
             check,field=full_check(r,t,b.box,True)
             view=sample_volume(b.box,field)
@@ -67,7 +67,7 @@ def make_server(path,port):
                 return self.reply(403,dict(error='local lab only'))
             target=urlsplit(self.path).path
             if target=='/api/health':
-                ready=all((store.folder(g)/'odd.npy').is_file() and
+                ready=all((store.folder(g)/'G.npy').is_file() and
                           (store.folder(g)/'manifest.json').is_file() for g in FREQUENCIES)
                 return self.reply(200,dict(ready=ready))
             key='index.html' if target=='/' else target[1:]

@@ -226,8 +226,9 @@ class Laboratory:
         records=[]
         for g in gs:
             if mirrored:
-                data=self.archive.load(g,True)
+                data=self.archive.response(g,True)
                 records.append(full_check(data,a,self.archive.box))
+                del data
             else:
                 from .asymmetric import SharedBoard
                 if self.shared is None or self.shared.ghz!=g or not np.array_equal(self.shared.reference,base):

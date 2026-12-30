@@ -12,9 +12,9 @@ from .lift import lift
 SECTORS=((-1,1,0),(-1,-1,0),(1,1,0))
 
 
-def prepare(path,ghz,log=None):
+def prepare(path,ghz,log=None,retain=True):
     """Three tensors cover four lateral sectors via x/y permutation."""
-    return [Archive(path,replace(Box(),parity=p)).build(ghz,True,log) for p in SECTORS]
+    return [Archive(path,replace(Box(),parity=p)).build(ghz,retain,log) for p in SECTORS]
 
 
 def expansion(box):
@@ -75,7 +75,7 @@ class SharedBoard:
         self.sectors=[]
         for parity in SECTORS:
             box=replace(Box(),parity=parity)
-            r=Archive(archive,box).load(ghz,lifting=True)
+            r=Archive(archive,box).response(ghz,lifting=True)
             G=r['G']
             P=expansion(box)
             J=P[exchange(63)] if parity==SECTORS[0] else None
