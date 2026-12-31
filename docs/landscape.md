@@ -18,6 +18,12 @@ The following is a design comparison from primary documentation. The workflow ga
 
 The antenna result depends on a structured, finite dielectric and a narrow set of edits. An unstructured mesher, broadband adjoint workflow or industrial material library could be more useful for a new device. The deciding tests are a successful first compilation, the cost of the next edit, stability near a pole and whether the evidence can be checked outside the solver.
 
+### A fair test against an established engineering workflow
+
+HFSS already supports [adaptive broadband sweeps](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v251/en/Subsystems/HFSS3DLayout/Content/3DLayout/BroadbandFastFrequencySweeps.htm) and [mesh reuse for material sensitivity studies](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/hfss/Content/Optimetrics/SettingUpaSensitivityAnalysis.htm). A comparison should let both tools use such capabilities. For the [patterned substrate](../papers/06-material.md), record setup, any remeshing or training, the uncertainty of S₁₁, time to a proposed change, independent full solves, peak memory, and cost of sharing or revisiting the result. Match the finite feed, ground, pattern, domain truncation and requested outputs. Establish convergence of both discretizations before comparing accuracy. No commercial solver was run here.
+
+The immediate engineering question is whether an independent reader can inspect and evaluate a material sweep with only a small file and verify a continuous decision using integers. LIGHTCONE provides that check for its stored bilinear projection. The published validation deliberately separates correctness of that decision from error between the projection and Maxwell's equations.
+
 ## Kernels, large ensembles and learned substitutes
 
 | System | Design lesson | What is implemented here |

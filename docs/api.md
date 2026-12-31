@@ -28,11 +28,12 @@ Every description below uses `"schema": "lightcone/1"` and a named law. Arrays a
 | [sine_diffusion](../examples/crystal.json) | Positive lengths and conductivities, cosine reaction, sine source and optional derivative direction | A value or derivative at rational fractions of the side lengths, including all omitted modes |
 | [wave](../examples/room.json) | Speed squared, damping, displacement, velocity, drives and nonlinear attachments | Maximum received sum of squares in a sweep, with a fresh trajectory comparison |
 | [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
+| [patterned_substrate](../examples/patterned.json) | Frequency, mirrored mask and permittivities of vertical dielectric columns | Impedance, reflection, directivity, derivative of reflected power and full volume checks |
 | [substrate_antenna](../examples/antenna.json) | Saved or literal tile map, symmetric group toggles or [individual toggles](../examples/off-axis.json) | Reflection, impedance, directivity and field checks at selected frequencies |
 
 The antenna map has 21 rows of `x` and `.` printed from top to bottom. Tile coordinates start at the bottom left with (0,0). Mirrored toggles reflect in both axes. The center is the feed and its horizontal contacts must remain metal. For individual edits set `mirror` to false and start from a symmetric reference. A local edit recombines the appropriate parity sectors. A wide edit or a sensitive interface triggers a full conductor solve.
 
-The six JSON laws are a bounded interface. The SDK accepts custom sparse linear operators, nonlinear port controllers and arrays directly. A new law needs an implementation and a defined accuracy contract.
+The JSON laws are a bounded interface. The SDK accepts custom sparse linear operators, nonlinear port controllers and arrays directly. A new law needs an implementation and a defined accuracy contract.
 
 ### Result semantics
 
@@ -68,6 +69,41 @@ for change in ("original", "edit", "derivative"):
 ```
 
 At the middle x-plane the even-x drive is invisible in the original problem. Amplifying it by a factor of 100 reuses the same point witness. Differentiating with respect to the odd harmonic breaks that invariance. The new program retains the even drive. See [the analysis](../papers/04-spectral.md).
+
+## Tune a three-dimensional dielectric
+
+The [material study](../results/material.json) contains a compact model for one change at one frequency and one metal layout. Query it without a field archive. The first command screens 4,097 material mixtures. The second performs a new three-dimensional volume solve at one chosen mixture. A direct run of [the portable design](../examples/patterned.json) also bypasses the compact model.
+
+```sh
+./lc material results/material.json --count 4097
+./lc material results/material.json --strength 0.31787109375 --check
+./lc run examples/patterned.json
+python3 tools/verify_path.py results/material.json results/path-proof.json
+```
+
+`strength` interpolates the relative permittivity in selected columns from `start_eps` to `end_eps`. Each x in the pattern changes the complete column of 3 by 3 by 25 dielectric cells below a tile. The remaining columns keep the starting value. The metal layout is separate. Images are written from the top row down. A full run returns the derivative of reflected power with respect to each column, in the same row order. Sum derivatives of symmetry partners for a mirrored edit.
+
+`Laboratory.run` reuses the last air and metal factorization at a fixed geometry and frequency. It starts the next material solve from the preceding field and checks the new residual. Changing metal or frequency rebuilds the operator. The variable-volume solver requires mirror symmetry in x and y, diagonal positive real cell permittivities and a fixed rectangular grid. It compares the source, field and conductor residuals against the tolerance. It does not derive a forward error bound from them.
+
+Use the Python API for depth-dependent edits. Here a dielectric inlay is centered under the feed. Every position in the array uses cell coordinates in x, y, z order. The returned gradients are per cell and include the four-cell average around each edge.
+
+```python
+import numpy as np
+from lightcone import Board, Box, VolumeSolver, compile_material
+
+box = Box()
+metal = Board(box).read("examples/stanford.txt")
+operator = VolumeSolver(box, 30.0, metal)
+reference = operator.solve()
+end = np.full(box.cells, box.eps)
+end[27:36, 27:36, 5:20] = 2.8
+path, history = compile_material(operator, reference, end, rank=6)
+trial = path.predict([0, 0.5, 1])
+checked = operator.solve(end, initial=reference.state)
+print(trial["power"], checked.metrics["reflection_db"])
+```
+
+`MaterialPath.describe()` and `MaterialPath.read()` round-trip the reduced complex arrays. Standalone arrays carry no geometry guarantee. A study binds them to its input masks and permittivities by a checksum for accidental edits. It does not authenticate the author. The [projection proof](../papers/06-material.md) certifies a continuous optimum on a related bilinear projection of the stored basis. It does not certify the full spatial system or the minimum-residual heuristic itself.
 
 ## Estimate one material coefficient
 

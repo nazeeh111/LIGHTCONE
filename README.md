@@ -60,6 +60,18 @@ Build a local wheel without network access using `python3 tools/binary_wheel.py`
 
 For edits outside the supplied 12-group family use `./lc compile`, then `./lc lab` on a machine where local loopback is enabled. The five projections occupy 325 MB. Use `./lc compile --dry-run` to estimate disk use before writing any matrices. To run automated experiments use `./lc agent` and the [JSON protocol](docs/api.md).
 
+## Change the material beneath a fixed antenna
+
+On **main** after 0.1.0, one [experiment](papers/06-material.md) changes 21,600 dielectric cells together. It screens 4,097 choices from a small file. A fresh three-dimensional Maxwell solve at 25.85693 GHz confirmed a reduction in reflected power from **25.47% to 2.38%**. The geometry and operating frequency matter. The integer checker proves a continuous optimum on the stored projected equations only.
+
+```sh
+./lc material results/material.json --count 4097
+python3 tools/verify_path.py results/material.json results/path-proof.json
+./lc run examples/patterned.json
+```
+
+The final command runs the new volume solver from the physical inputs. It keeps the fields in memory and requires no large archive.
+
 ## Infer a material property from a sensor
 
 Available on **main** after the 0.1.0 release. A simulated instrument reads 0.2918337. How much can one spatial component of the reaction change while remaining consistent with the reading? The [inference](papers/05-inverse.md) encloses the hidden value 0.173 between 0.17298122 and 0.17302400 under explicit measurement and model allowances. Widen the uncertainty to see how a decision becomes unresolved.
@@ -87,6 +99,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 3. [A local certificate for an unscreened thermal lattice](papers/03-lattice.md)
 4. [When a converging mesh solves the wrong material](papers/04-spectral.md)
 5. [One response curve for a family of inverse problems](papers/05-inverse.md)
+6. [Changing a substrate without rebuilding the antenna](papers/06-material.md)
 
 ## Scope and contributions
 

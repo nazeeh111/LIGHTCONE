@@ -56,6 +56,27 @@ make sdist
 
 The no-index flag applies to building the package. Installation needs NumPy and SciPy. Supplying an offline wheelhouse or a prepared environment avoids any dependency download. The PEP 517 backend and direct wheel command build the same C ABI libraries. Wheels are platform-specific. Rebuild from source on other systems. Numerical libraries may use different pivot choices. Archive digests are stricter than numerical agreement.
 
+## Recheck a patterned antenna without a projection cache
+
+On main, the first two commands are small. The first uses Python's standard library. The second needs NumPy and SciPy. The last command reconstructs and tests the field independently at the proposed point. The output includes both the estimated and full impedances.
+
+```sh
+python3 tools/verify_path.py results/material.json results/path-proof.json
+./lc material results/material.json --count 4097
+./lc material results/material.json --strength 0.31787109375 --check
+```
+
+For the numerical studies, run in a disposable checkout. A new study requires an unused filename. The following commands regenerate the six comparisons, select the inlay, construct the response model, run fresh field checks and compare the two materials on the full frequency grid. They save JSON summaries only. The last run can resume a partial study at a frequency boundary if the experiment matches.
+
+```sh
+python -m tools.compare_volume
+python -m tools.material_study --output build/edited.json
+python3 tools/verify_path.py build/edited.json build/decision.json --write
+python -m tools.material_band --study build/edited.json --output build/edited-band.json
+```
+
+The [mathematics and measured costs](../papers/06-material.md) distinguish model construction, screening and full checks. Recompiled floating-point matrices can differ in their final bits. Derive the continuous decision on the local record in that case.
+
 ## Invert one probe and check many readings
 
 Use the main branch with Python dependencies installed. These commands regenerate records in a disposable checkout. The measurement script reconstructs the background from the crystal example and inserts the hidden coefficient only into the instrument simulation. It checks the rounding bound before writing the sensor record.

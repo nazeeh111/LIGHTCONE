@@ -6,6 +6,8 @@ A claim needs a specified equation, input, observable and tolerance. A correct c
 |---|---|---|
 | The seed leads to the published tile map | [All 1,051 decisions replayed](../results/replay.json) with independent principal factorizations, then 441 tile comparisons | Entrywise or forward-norm equality to the authors' factorization |
 | The reconstructed field solves the target grid to small residual | [Independent curls, boundary, port and far-field checks](../results/field-checks.json) plus smaller sparse oracles | Near a resonance, a small backward residual may coexist with large forward error |
+| Two formulations agree on a fixed antenna | [Six full-volume checks](../results/volume.json) using an axial tridiagonal solver and a separate dielectric iteration | Direct comparison to the authors' factorization or continuum accuracy |
+| The stored bilinear material model has a unique optimum | [Integer determinant and polynomial test](../tools/verify_path.py) over all real strengths from zero to one | Accuracy of the projection, broadband success or manufacturing feasibility |
 | A reported antenna objective is enclosed | [Integer inverse defect and rational propagation](certificates.md) on the archived binary64 arrays | The projection is a trusted input. Geometry, PML and continuum errors are separate |
 | One layout wins within the 12-group family | [Full conditional interval proof](ranking.md) and a [short-circuit proof](../results/winner-certificate.json) | Continuous-frequency, unselected-layout or manufacturing optimality |
 | A patch answers an integer heat question | [Independent integer checker](../tools/verify_heat.py), with numerical and localization terms | A physical claim requires caller-supplied model and mesh bounds |

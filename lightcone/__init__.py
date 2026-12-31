@@ -4,6 +4,7 @@ from .antenna import Board
 from .asymmetric import SharedBoard
 from .box import Box, Compiler
 from .compile import Archive, SplitCompiler
+from .dielectric import MaterialPath, compile_material, material_sequence, patterned_world, screen
 from .family import CompiledFamily, Family
 from .frequency import FrequencyModel, antenna_model, predicted_reflection
 from .heat import Heat
@@ -14,6 +15,7 @@ from .program import Laboratory, plan, run
 from .search import Experiment, Pivots, search
 from .spectral import SineLaw, SpectralSession, solve_spectral
 from .stream import compile_family, family_plan
+from .volume import VolumeResult, VolumeSolver
 from .wave import WaveWorld
 
 __version__ = "0.2.0.dev0"
@@ -32,22 +34,29 @@ __all__ = [
     "Laboratory",
     "Lattice",
     "LinearWorld",
+    "MaterialPath",
     "Pivots",
     "Response",
     "SharedBoard",
     "SineLaw",
     "SpectralSession",
     "SplitCompiler",
+    "VolumeResult",
+    "VolumeSolver",
     "WaveWorld",
     "antenna_model",
     "compile_family",
     "compile_inverse",
+    "compile_material",
     "contact",
     "family_plan",
     "green",
+    "material_sequence",
+    "patterned_world",
     "plan",
     "predicted_reflection",
     "run",
+    "screen",
     "search",
     "solve_inverse",
     "solve_lattice",

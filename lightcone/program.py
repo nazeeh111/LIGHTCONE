@@ -38,6 +38,10 @@ LAWS = {
         "(K + U diag(a) Vᵀ)x = b",
         "eliminate the fixed operator and differentiate the remaining system",
     ),
+    "patterned_substrate": (
+        "curl μ⁻¹ curl E − ω² ε(x) E = −iωJ",
+        "constrain the conductors in air and iterate on the nonuniform volume polarization",
+    ),
     "substrate_antenna": (
         "curl μ⁻¹ curl E − ω² ε E = −iωJ",
         "fold mirror sectors and close the ground after eliminating the air and substrate",
@@ -201,6 +205,7 @@ class Laboratory:
         self.wave = None
         self.patch = None
         self.shared = None
+        self.volume = None
         self.spectral = SpectralSession()
         self.inverse = InverseSession()
 
@@ -229,6 +234,8 @@ class Laboratory:
                 raise ValueError("negative tolerance")
             if law == "wave":
                 result = self._waves(doc, tol)
+            elif law == "patterned_substrate":
+                result = self._material(doc, tol)
             elif law == "substrate_antenna":
                 result = self._board(doc, tol)
             else:
@@ -306,6 +313,52 @@ class Laboratory:
             max_relative_residual=residual,
             outputs=y.tolist(),
             jacobians=J.tolist(),
+        )
+
+    def _material(self, doc, tol):
+        from .box import Box
+        from .dielectric import fabric
+        from .volume import VolumeSolver
+
+        if set(doc) != {
+            "schema",
+            "law",
+            "layout",
+            "ghz",
+            "pattern",
+            "start_eps",
+            "end_eps",
+            "strength",
+            "tolerance",
+        }:
+            raise ValueError("expected a patterned substrate experiment")
+        frequency = _number(doc["ghz"])
+        if not frequency > 0 or not tol > 0:
+            raise ValueError("positive frequency and comparison tolerance required")
+        tiles = layout(doc["layout"])
+        box = Box()
+        material = fabric(box, doc["pattern"], doc["start_eps"], doc["end_eps"], doc["strength"])
+        key = (frequency, tiles.tobytes())
+        reused = self.volume is not None and self.volume[0] == key
+        if reused:
+            _, solver, initial = self.volume
+        else:
+            self.volume = None
+            solver = VolumeSolver(box, frequency, tiles)
+            initial = None
+        result = solver.solve(material, initial=initial, tol=min(2e-11, max(tol * 0.01, 2e-14)))
+        self.volume = (key, solver, result.state)
+        gap = max(*result.checks.values(), result.residual)
+        sensitivity = result.power_gradient.sum(2).reshape(21, 3, 21, 3).sum((1, 3))
+        return dict(
+            status="checked" if gap <= tol else "unresolved",
+            measurements=result.metrics,
+            checks=result.checks,
+            largest_check=gap,
+            volume_residual=result.residual,
+            iterations=result.iterations,
+            reused_air_and_metal=reused,
+            power_gradient_by_column=sensitivity.T[::-1].tolist(),
         )
 
     def _board(self, doc, tol):

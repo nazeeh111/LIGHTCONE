@@ -73,6 +73,15 @@ def parser():
     cmd.add_argument("destination", type=Path)
     cmd.add_argument("--dry-run", action="store_true")
     _options(cmd, False, True)
+    cmd = subs.add_parser(
+        "material", help="screen a reusable material path, optionally checking the selected volume"
+    )
+    cmd.add_argument("study", type=Path)
+    options = cmd.add_mutually_exclusive_group()
+    options.add_argument("--count", type=int, default=4097)
+    options.add_argument("--strength", type=float)
+    cmd.add_argument("--check", action="store_true", help="solve Maxwell at the selected parameter")
+    _options(cmd)
     cmd = subs.add_parser("family", help="solve or optimize a portable multi-frequency operator")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--code", type=int)
@@ -278,6 +287,21 @@ def execute(a):
             lambda m: print(
                 f"{m['ghz']:g} GHz, gap {m['max_error']:.3g}", file=sys.stderr, flush=True
             ),
+        )
+    if a.command == "material":
+        from .dielectric import screen
+
+        timer = Meter()
+        result = screen(json.loads(a.study.read_text()), a.count, a.strength)
+        result["counters"] = timer.read()
+        if not a.check:
+            return result
+        full = Laboratory().run(result["full_experiment"])
+        diff = abs(
+            complex(*result["impedance_ohm"]) - complex(*full["measurements"]["impedance_ohm"])
+        )
+        return dict(
+            status=full["status"], proposal=result, full=full, impedance_difference_ohm=diff
         )
     if a.command == "family":
         from .family import CompiledFamily

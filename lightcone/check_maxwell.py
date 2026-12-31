@@ -95,7 +95,33 @@ def rhs_field(box, jobs):
     return rhs
 
 
-def check(box, ghz, E, jobs, probe=False):
+def _cell_correction(box, i, er, cell_eps):
+    """Scatter the four adjacent cell contributions to every physical edge."""
+    if cell_eps is None:
+        return er
+    if (
+        cell_eps.shape != box.cells
+        or cell_eps.dtype.kind not in "fiu"
+        or not np.isfinite(cell_eps).all()
+        or cell_eps.min() <= 0
+    ):
+        raise ValueError("expected one positive permittivity per cell")
+    correction = (cell_eps - box.eps) / 4
+    for a in range(2):
+        for b in range(2):
+            offset = [p - int(j != i) for j, p in enumerate(box.padding)]
+            offset[(i + 1) % 3] += a
+            offset[(i + 2) % 3] += b
+            sl = tuple(slice(p, p + n) for p, n in zip(offset, box.cells))
+            er[sl] += correction
+    if box.ground and i != 2:
+        u, v, w = box.padding
+        nx, ny, _ = box.cells
+        er[u - int(i != 0) : u + nx, v - int(i != 1) : v + ny, w - 1] = 1.0 - 1j * 1e12
+    return er
+
+
+def check(box, ghz, E, jobs, probe=False, *, cell_eps=None):
     coords, steps, stretch = grid(box)
     w = ghz * 2 * np.pi * 1e9
     J = rhs_field(box, jobs)
@@ -105,7 +131,7 @@ def check(box, ghz, E, jobs, probe=False):
     R = curl(H, steps, True)
     num = den = ref = 0.0
     for i in DIMS:
-        er = material(box, coords, stretch, i)
+        er = _cell_correction(box, i, material(box, coords, stretch, i), cell_eps)
         # Same row normalization as ACMEFDFD, including the 10^12 ground.
         residual = E[i] + (J[i] - R[i] / box.dx) / (1j * w * EPS * er)
         num += np.sum(abs(residual) ** 2)
@@ -143,7 +169,7 @@ def check(box, ghz, E, jobs, probe=False):
     return metrics
 
 
-def sparse_reference(box, ghz, jobs):
+def sparse_reference(box, ghz, jobs, *, cell_eps=None):
     """Assemble the original sparse curl equations for small independent oracles."""
     coords, steps, stretch = grid(box)
     if box.unknowns > 30000:
@@ -169,10 +195,13 @@ def sparse_reference(box, ghz, jobs):
         return sparse.bmat([[deriv(i, j) for j in DIMS] for i in DIMS], format="csr")
 
     w = 2 * np.pi * ghz * 1e9
-    er, mu = [
-        np.concatenate([material(box, coords, stretch, i, m).ravel() for i in DIMS])
-        for m in (False, True)
-    ]
+    er = np.concatenate(
+        [
+            _cell_correction(box, i, material(box, coords, stretch, i), cell_eps).ravel()
+            for i in DIMS
+        ]
+    )
+    mu = np.concatenate([material(box, coords, stretch, i, True).ravel() for i in DIMS])
     K = operator(True) @ sparse.diags(1 / mu) @ operator(False) - sparse.diags(
         er * EPS * MU * (w * box.dx) ** 2
     )
