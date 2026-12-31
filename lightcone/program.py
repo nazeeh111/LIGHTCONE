@@ -205,6 +205,10 @@ def plan(doc):
         method = "couple four mirror sectors through changed edges, expand globally for wide edits"
     if law == "steady_heat":
         method = "grow an adjoint patch until the exact residual bound is sufficient"
+    if law == "patterned_substrate":
+        from .refinement import grid_plan
+
+        return dict(law=law, equation=equation, method=method, grid=grid_plan(doc))
     return dict(law=law, equation=equation, method=method)
 
 
@@ -340,11 +344,11 @@ class Laboratory:
         )
 
     def _material(self, doc, tol):
-        from .box import Box
         from .dielectric import fabric
+        from .refinement import resolution
         from .volume import VolumeSolver
 
-        if set(doc) != {
+        if set(doc) - {"grid"} != {
             "schema",
             "law",
             "layout",
@@ -360,20 +364,27 @@ class Laboratory:
         if not frequency > 0 or not tol > 0:
             raise ValueError("positive frequency and comparison tolerance required")
         tiles = layout(doc["layout"])
-        box = Box()
-        material = fabric(box, doc["pattern"], doc["start_eps"], doc["end_eps"], doc["strength"])
-        key = (frequency, tiles.tobytes())
+        box, pitch = resolution(doc)
+        material = fabric(
+            box,
+            doc["pattern"],
+            doc["start_eps"],
+            doc["end_eps"],
+            doc["strength"],
+            cells_per_tile=pitch,
+        )
+        key = (box, pitch, frequency, tiles.tobytes())
         reused = self.volume is not None and self.volume[0] == key
         if reused:
             _, solver, initial = self.volume
         else:
             self.volume = None
-            solver = VolumeSolver(box, frequency, tiles)
+            solver = VolumeSolver(box, frequency, tiles, cells_per_tile=pitch)
             initial = None
         result = solver.solve(material, initial=initial, tol=min(2e-11, max(tol * 0.01, 2e-14)))
         self.volume = (key, solver, result.state)
         gap = max(*result.checks.values(), result.residual)
-        sensitivity = result.power_gradient.sum(2).reshape(21, 3, 21, 3).sum((1, 3))
+        sensitivity = result.power_gradient.sum(2).reshape(21, pitch[0], 21, pitch[1]).sum((1, 3))
         return dict(
             status="checked" if gap <= tol else "unresolved",
             measurements=result.metrics,

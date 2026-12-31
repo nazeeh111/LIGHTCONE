@@ -77,6 +77,8 @@ The final command runs the new volume solver from the physical inputs. It keeps 
 
 ![The fixed antenna and changed material columns, with before and after reflection curves from 25 to 35 GHz](docs/dielectric.png)
 
+A [follow-up on seven grids](papers/08-grid.md) found the edit still helped at the target frequency. The margin changed appreciably. Refining all three axes gave −12.19 dB for the edit and −5.63 dB for the original. The 41-frequency sweep above remains a result on the reference grid.
+
 ## Infer a material property from a sensor
 
 A simulated instrument reads 0.2918337. How much can one spatial component of the reaction change while remaining consistent with the reading? The [inference](papers/05-inverse.md) encloses the hidden value 0.173 between 0.17298122 and 0.17302400 under explicit measurement and model allowances. Widen the uncertainty to see how a decision becomes unresolved.
@@ -118,6 +120,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 5. [One response curve for a family of inverse problems](papers/05-inverse.md)
 6. [Changing a substrate without rebuilding the antenna](papers/06-material.md)
 7. [What must be fixed to predict when a quantum spin loses memory?](papers/07-spin.md)
+8. [How much of a dielectric improvement survives a finer grid?](papers/08-grid.md)
 
 ## Scope and contributions
 

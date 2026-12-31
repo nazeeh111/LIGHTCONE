@@ -139,7 +139,7 @@ def check(box, ghz, E, jobs, probe=False, *, cell_eps=None):
         ref += np.sum(abs(E[i]) ** 2)
     metrics = dict(relative_rhs=float(np.sqrt(num / den)), relative_field=float(np.sqrt(num / ref)))
     if probe:
-        r = (box.cells[0] + 9) // 2
+        r = int(round((box.cells[0] * box.step[0] + 9) / 2))
         x = np.arange(-r, r + 1) * box.dx
         ff = np.zeros(2, complex)
         for d in DIMS:

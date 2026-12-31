@@ -137,6 +137,16 @@ print(trial["power"], checked.metrics["reflection_db"])
 
 `MaterialPath.describe()` and `MaterialPath.read()` round-trip the reduced complex arrays. Standalone arrays carry no geometry guarantee. A study binds them to its input masks and permittivities by a checksum for accidental edits. It does not authenticate the author. The [projection proof](../papers/06-material.md) certifies a continuous optimum on a related bilinear projection of the stored basis. It does not certify the full spatial system or the minimum-residual heuristic itself.
 
+### Change the grid without changing the design
+
+On main after 0.2.0, a `patterned_substrate` input accepts an optional `grid` name. The supported presets are `nominal`, `outward`, `depth`, `along`, `across`, `plane` and `all`. They test exterior padding, substrate thickness resolution, one transverse pitch at a time or combinations of those refinements. The reported sensitivity always refers to one of the 21 by 21 physical columns. The code adjusts port weights and the physical voltage integral when the pitch changes.
+
+```sh
+./lc plan examples/refined.json
+```
+
+This prints the cell spacings and 9,200,340 electric components without performing the new field solve. Use `./lc run examples/refined.json` to solve the edited medium at that resolution. A grid change invalidates the material session. See [the paired observations](../papers/08-grid.md) before interpreting the decimal precision of a single solve.
+
 ## Estimate one material coefficient
 
 Use [the inverse example](../examples/identify.json) on main. Its nested `world` specifies a fixed continuous diffusion problem. Add `t` times the product of cosines with the spatial frequencies in `harmonic`. The unknown `t` runs from minus `half_range` to plus `half_range`. Its background value can already be present in the fixed world. The output measures the change from that value.

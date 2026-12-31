@@ -99,24 +99,31 @@ def _zapply(matrix, x):
     return (matrix @ x.reshape(len(x), -1)).reshape((len(matrix), *x.shape[1:]))
 
 
-def _source(mask, box):
-    # Each face adds its four tangential edges to the conductor.
-    n = box.cells[0]
-    tiles = n // 3
+def _source(mask, box, pitch):
+    """Keep a fixed physical port while changing either in-plane spacing."""
+    nx, ny, _ = box.cells
+    a, b = pitch
     if (
-        mask.shape != (tiles, tiles)
+        mask.shape != (ny // b, nx // a)
         or mask.dtype != bool
         or not np.array_equal(mask, mask[::-1])
         or not np.array_equal(mask, mask[:, ::-1])
     ):
         raise ValueError("expected a doubly mirrored tile mask")
-    occupied = [np.zeros((n, n + 1), bool), np.zeros((n + 1, n), bool)]
+    occupied = [np.zeros((nx, ny + 1), bool), np.zeros((nx + 1, ny), bool)]
     for j, i in np.argwhere(mask):
-        occupied[0][3 * i : 3 * i + 3, 3 * j : 3 * j + 4] = True
-        occupied[1][3 * i : 3 * i + 4, 3 * j : 3 * j + 3] = True
-    mid = n // 2
+        occupied[0][a * i : a * (i + 1), b * j : b * (j + 1) + 1] = True
+        occupied[1][a * i : a * (i + 1) + 1, b * j : b * (j + 1)] = True
+    # Original port has constant current on the two transverse dual cells
+    # [-1,0] and [0,1]. Integrate that same sheet profile on a finer grid.
+    y = (np.arange(ny + 1) - ny / 2) * box.step[1]
+    half = box.step[1] * 0.5
+    weights = np.maximum(0.0, np.minimum(1.0, y + half) - np.maximum(-1.0, y - half))
+    weights[weights < 1e-14] = 0
+    if not np.isclose(weights.sum(), 2.0, rtol=0.0, atol=1e-13):
+        raise ArithmeticError("feed width changed")
     port = [np.zeros_like(x, dtype=float) for x in occupied]
-    port[0][mid - 1 : mid + 2, mid : mid + 2] = 1.0
+    port[0][(nx - a) // 2 : (nx + a) // 2, :] = weights
     if (occupied[0] & port[0].astype(bool)).any():
         raise ValueError("metal overlaps feed")
     return occupied, port
@@ -157,17 +164,25 @@ class VolumeResult:
 class VolumeSolver:
     """Air resolvent with conductor constraints, reusable across dielectric edits."""
 
-    def __init__(self, box, ghz, mask):
+    def __init__(self, box, ghz, mask, *, cells_per_tile=(3, 3)):
         if (
             box.parity != (-1, 1, 0)
-            or box.cells[0] != box.cells[1]
-            or box.cells[0] % 3
-            or box.cells[0] < 3
-            or box.step[:2] != (1.0, 1.0)
+            or type(cells_per_tile) not in (list, tuple)
+            or len(cells_per_tile) != 2
+            or any(
+                type(q) is not int
+                or q < 3
+                or q % 2 == 0
+                or n % q
+                or not np.isclose(q * h, 3.0, atol=1e-13, rtol=0.0)
+                for q, n, h in zip(cells_per_tile, box.cells, box.step)
+            )
+            or box.cells[0] // cells_per_tile[0] != box.cells[1] // cells_per_tile[1]
             or not np.isfinite(ghz)
             or ghz <= 0
         ):
             raise ValueError("requires a square tile board with x-port symmetry")
+        self.pitch = tuple(cells_per_tile)
         self._owner = object()
         self.ghz = float(ghz)
         self.box = box
@@ -203,12 +218,13 @@ class VolumeSolver:
         pulse = np.zeros_like(self.lines[0].inv)
         pulse[0] = 1.0
         self.plane = self.lines[0].solve(pulse)
-        occupied, feed = _source(np.asarray(mask), box)
+        occupied, feed = _source(np.asarray(mask), box, self.pitch)
+        self.feed = feed[0]
         self.support = occupied
         self.port = self._flatten(
             [v[: len(w), : w.shape[1]] * w for v, w in zip(feed, self.weights)]
         )
-        if abs(self.port @ self.port - 6) > 1e-10:
+        if abs(self.port @ self.port - np.sum(self.feed**2)) > 1e-10:
             raise ArithmeticError("port normalization")
         face = self._flatten([v[: len(w), : w.shape[1]] for v, w in zip(occupied, self.weights)])
         self.top = np.flatnonzero(face)
@@ -357,7 +373,7 @@ class VolumeSolver:
         # At a fixed conductor the derivative of the material law is zero.
         d = np.zeros(self.box.cells, complex)
         dx = self.box.dx
-        current = 2 * dx**2 * self.box.step[2]
+        current = 2 * dx**2 * self.box.step[1] * self.box.step[2]
         for c in range(3):
             bounds = tuple(
                 slice(p - int(c != j), p + n)
@@ -373,7 +389,7 @@ class VolumeSolver:
                     x = np.moveaxis(v, axis, 0)
                     v = np.moveaxis(x[1:] + x[:-1], 0, axis)
             d += v
-        return d * (-dx / (2 * current) * self.k2 / (4 * self.scale))
+        return d * (-dx * self.box.step[0] / (2 * current) * self.k2 / (4 * self.scale))
 
     def _expand(self, full_b):
         modal = self._air(self._project(full_b), True)
@@ -422,17 +438,20 @@ class VolumeSolver:
         px, py, pz = self.box.padding
         nx, ny, nz = self.box.cells
         z = pz + nz - 1
-        x = px + nx // 2
-        y = py + ny // 2
-        port = fields[0][x - 1 : x + 2, y - 1 : y + 1, z].sum()
+        if self.pitch == (3, 3):
+            x = px + nx // 2
+            y = py + ny // 2
+            port = fields[0][x - 1 : x + 2, y - 1 : y + 1, z].sum()
+        else:
+            port = np.sum(fields[0][px : px + nx, py - 1 : py + ny, z] * self.feed)
         maxpec = 0.0
         for c, mask in enumerate(self.support):
             u = fields[c][px - int(c != 0) : px + nx, py - int(c != 1) : py + ny, z]
             maxpec = max(maxpec, np.max(np.abs(u[mask]), initial=0.0))
         info["pec_max_over_port"] = float(maxpec / abs(port))
         dx = self.box.dx
-        current = 2 * dx**2 * self.box.step[2]
-        V = -port * dx / 2
+        current = 2 * dx**2 * self.box.step[1] * self.box.step[2]
+        V = -port * dx * self.box.step[0] / 2
         Z = V / current
         reflection = (Z - 50) / (Z + 50)
         metrics = dict(

@@ -161,9 +161,9 @@ def material_sequence(solver, start, end, *, rank=6, tol=2e-11):
     BW = np.empty_like(W)
     v = b / la.norm(b)
     dx = solver.box.dx
-    current = 2 * dx**2 * solver.box.step[2]
+    current = 2 * dx**2 * solver.box.step[1] * solver.box.step[2]
     z = complex(*start.metrics["impedance_ohm"])
-    factor = -dx / (2 * current * solver.scale)
+    factor = -dx * solver.box.step[0] / (2 * current * solver.scale)
     for j in range(rank):
         W[:, j] = v
         src = np.zeros(solver.size, complex)
@@ -187,9 +187,12 @@ def material_sequence(solver, start, end, *, rank=6, tol=2e-11):
         v /= norm
 
 
-def fabric(box, rows, start, end, strength):
+def fabric(box, rows, start, end, strength, *, cells_per_tile=(3, 3)):
     """Extrude a printed tile mask into the substrate, altering only relative permittivity."""
-    n = box.cells[0] // 3
+    a, b = cells_per_tile
+    n = box.cells[0] // a
+    if n * a != box.cells[0] or n * b != box.cells[1]:
+        raise ValueError("mask and grid mismatch")
     if (
         type(rows) is not list
         or len(rows) != n
@@ -206,7 +209,7 @@ def fabric(box, rows, start, end, strength):
     ):
         raise ValueError("expected positive permittivities and strength in [0,1]")
     cells = np.full(box.cells, start, dtype=float)
-    cells[columns.repeat(3, 0).repeat(3, 1)] = start + strength * (end - start)
+    cells[columns.repeat(a, 0).repeat(b, 1)] = start + strength * (end - start)
     return cells
 
 
