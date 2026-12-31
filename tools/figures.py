@@ -37,6 +37,11 @@ plt.rcParams.update({"svg.fonttype": "none", "pdf.fonttype": 42, "axes.unicode_m
 for w in (400, 550, 720):
     f = TTFont(root / "lightcone/web/PublicSans.ttf")
     instantiateVariableFont(f, {"wght": w}, inplace=True)
+    # Preserve the original edition's OpenType head timestamps (seconds
+    # from 1904). Otherwise rebuilding the static faces changes the PDF
+    # content hashes even with identical glyphs and layout.
+    f.recalcTimestamp = False
+    f["head"].modified = {400: 3881465204, 550: 3881465216, 720: 3881465229}[w]
     f.save(WORK / f"text{w}.ttf")
     font_manager.fontManager.addfont(WORK / f"text{w}.ttf")
 

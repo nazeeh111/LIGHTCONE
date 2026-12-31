@@ -4,7 +4,7 @@
 
 LIGHTCONE compiles a three-dimensional experiment into a smaller numerical object that can answer many related questions. Change the design, ask for a different observation or tighten an accuracy requirement. The engine checks what it can reuse and reports when it cannot establish the answer.
 
-[Download 0.2.0](https://github.com/nazeeh111/LIGHTCONE/releases/tag/v0.2.0) · [Read the illustrated report](papers/LIGHTCONE.pdf) · [Run an experiment](docs/api.md) · [Check a result](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md)
+[Download 0.2.0](https://github.com/nazeeh111/LIGHTCONE/releases/tag/v0.2.0) · [Volume I · How it works](papers/LIGHTCONE.pdf) · [Volume II · What survives a change?](papers/LIGHTCONE-II.pdf) · [Run an experiment](docs/api.md) · [Check a result](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md)
 
 ![Simulated electric field above a 441-tile substrate antenna, with reflection at 41 frequencies](docs/field.png)
 

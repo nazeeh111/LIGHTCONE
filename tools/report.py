@@ -46,14 +46,25 @@ for w in [400, 550, 720]:
     face.face.name = f"PublicSansLC{w}".encode()
     pdfmetrics.registerFont(face)
 out = ROOT / "papers/LIGHTCONE.pdf"
-c = canvas.Canvas(str(out), pagesize=(W, H), invariant=1, pageCompression=1)
-c.setAuthor("LIGHTCONE project")
-c.setTitle("How much of the world must we compute?")
-c.setSubject("Verified observations and scientific experiments on a personal computer")
-c.setCreator("LIGHTCONE 0.1.0 | tools/report.py")
+c = None
+edition = "TECHNICAL REPORTS     /     0.1.0"
 page = 0
 bad = []
 positions = []
+
+
+def open_book(target, title, creator, series, pages, base):
+    """Start a standalone report using the project typefaces and overflow checks."""
+    global out, c, edition, PAGES, BASE, page
+    out = Path(target)
+    c = canvas.Canvas(str(out), pagesize=(W, H), invariant=1, pageCompression=1)
+    c.setAuthor("LIGHTCONE project")
+    c.setTitle(title)
+    c.setSubject("Verified observations and scientific experiments on a personal computer")
+    c.setCreator(creator)
+    edition, PAGES, BASE, page = series, pages, base, 0
+    bad.clear()
+    positions.clear()
 
 
 def read(key):
@@ -132,7 +143,7 @@ def header(no, subject, title, caption):
     c.addOutlineEntry(title, "p" + str(no), 0)
     text(L, 38, "LIGHTCONE", 10.5, BOLD, INK)
     text(L + 88, 38, subject.upper(), 8.7, MID, TEAL, limit=280)
-    text(R, 38, "TECHNICAL REPORTS     /     0.1.0", 8.6, MID, SOFT, "right")
+    text(R, 38, edition, 8.6, MID, SOFT, "right")
     line(L, 52, R, 52, INK, 0.8)
     text(L, 92, title, 24.5, BOLD, INK, limit=R - L)
     para(117, caption, sz=11.6, lead=15.4, col=SOFT, stop=147)
@@ -907,7 +918,15 @@ def end():
     )
 
 
-def main():
+def main(output=None):
+    open_book(
+        output or ROOT / "papers/LIGHTCONE.pdf",
+        "How much of the world must we compute?",
+        "LIGHTCONE 0.1.0 | tools/report.py",
+        "TECHNICAL REPORTS     /     0.1.0",
+        12,
+        GH + "/blob/" + SHA + "/",
+    )
     for draw in (
         cover,
         surface,
@@ -923,18 +942,24 @@ def main():
         end,
     ):
         draw()
+    finish_book(
+        [
+            "How much of the world",
+            "16.09 s",
+            "25.85693 GHz",
+            "45 at A",
+            "0.29345290304972",
+            "AGPL-3.0-or-later",
+        ]
+    )
+
+
+def finish_book(needles):
     c.save()
     doc = PdfReader(str(out))
     assert len(doc.pages) == PAGES
     recovered = "\n".join(p.extract_text() for p in doc.pages)
-    for needle in [
-        "How much of the world",
-        "16.09 s",
-        "25.85693 GHz",
-        "45 at A",
-        "0.29345290304972",
-        "AGPL-3.0-or-later",
-    ]:
+    for needle in needles:
         if needle not in recovered:
             bad.append(("missing text", needle))
     if "\ufffd" in recovered:
