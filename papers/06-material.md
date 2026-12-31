@@ -97,6 +97,16 @@ On the unit interval substitute $t=u/(1+u)$ and clear the positive denominator. 
 
 The root test can decline other response shapes. The projection proof cannot establish mesh convergence, accuracy of the stored matrices, physical realizability of a column pattern or success over a frequency interval. The continuous variable here is material strength at one fixed frequency. A full check at additional frequencies remains a separate experiment.
 
+## Testing the same edit at other frequencies
+
+![The two masks and 41 sampled reflection coefficients](../docs/dielectric.png)
+
+Freeze the fraction selected at the off-grid frequency before testing on the quarter-GHz grid. The [runner](../tools/material_band.py) compares each fresh edited-volume result against [the original layout measurements](../results/missed-peak.json). The original response was used in choosing the problem frequency. These frequency points are a check on the new design, not a blind benchmark of the overall discovery process.
+
+The [41-point sweep](../results/material-band.json) improved 32 points and worsened nine. The largest deterioration was 7.77 dB at 32.25 GHz. The worst sampled value changed from −6.01 dB at 25.75 GHz to −12.41 dB at 31 GHz. Seven original failures became zero at the sampled points. The largest of the recorded full-field residual ratios across all cases was below 1.84 × 10⁻¹⁰. A residual alone cannot exclude forward error in an ill-conditioned system.
+
+The sum of per-frequency times over the two runs was 7,218.86 s wall and 211.13 s CPU. The largest process footprint was 703 MB and measured process energy summed to 81.34 J. These costs are additional to the single-frequency design experiment. The study does not establish compliance between samples, radiation efficiency, a realizable dielectric fabrication process or robustness to dimensional tolerances.
+
 ## Related work and scope
 
 The [Stanford PNGF release](https://github.com/ACME-Lab-Stanford/PNGF/tree/a3864e2841919cad9fcea1dc5478779111ff9de1) defines the reference. Bradley and colleagues studied [source sweeps with a reduced volume integral model](https://doras.dcu.ie/16708/1/BradleyIEEE.pdf). [Reduced-basis inversion](https://www.mit.edu/~cuongng/publication/pub31/pub31.pdf) also separates expensive construction from small repeated queries. The experiment here combines a constrained air inverse, material selection by reciprocity, a portable residual-preserving projection and an exact continuous decision on the stored bilinear model. Priority for the individual algebraic identities is not claimed.

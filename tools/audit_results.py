@@ -67,6 +67,87 @@ def inverse_check():
     return [float(lo), float(hi)]
 
 
+def material_check():
+    if __package__:
+        from . import verify_path
+    else:
+        import verify_path
+
+    study = read("material")
+    proof = verify_path.verify(study, read("path-proof"))
+    band = read("material-band")
+    old = read("missed-peak")
+    comparison = read("volume")["rows"]
+    antenna = read("antenna")
+    require(
+        study["tiles"] == old["tiles"] and study["layout_code"] == band["layout"] == old["worst"],
+        "material target",
+    )
+    require(
+        len(comparison) == 6
+        and all(
+            v["tiles"] == antenna["search"]["tiles"] and v["surface"] == w["measurements"]
+            for v, w in zip(comparison[:5], antenna["validation"], strict=True)
+        )
+        and comparison[-1]["tiles"] == old["tiles"]
+        and comparison[-1]["volume"] == study["baseline"],
+        "volume comparison",
+    )
+    for v in comparison:
+        for field in ("s11", "impedance_ohm"):
+            gap = abs(complex(*v["volume"][field]) - complex(*v["surface"][field]))
+            require(isclose(v["difference"][field], gap, abs_tol=1e-15) and gap < 2e-9, field)
+    require(
+        band["complete"]
+        and band["strength"] == study["chosen"]
+        and band["boxes"] == study["boxes"]
+        and study["changed_cells"] == band["changed_cells"] == 21600,
+        "column binding",
+    )
+    target = json.loads((ROOT / "examples/patterned.json").read_text())
+    require(
+        target["pattern"] == band["boxes"]
+        and target["layout"] == old["tiles"]
+        and target["strength"] == study["chosen"]
+        and target["ghz"] == study["ghz"]
+        and target["start_eps"] == study["base_eps"]
+        and target["end_eps"] == study["end_eps"],
+        "portable input",
+    )
+    rows = sorted(band["rows"], key=lambda x: x["ghz"])
+    require(len(rows) == 41 and len(study["checks"]) == 6, "frequency coverage")
+    from math import log10
+
+    for i, (v, baseline) in enumerate(zip(rows, old["spectrum"], strict=True)):
+        m = v["new"]
+        require(
+            v["ghz"] == m["ghz"] == baseline[0] == 25 + i / 4
+            and v["original_db"] == baseline[1]
+            and v["original_directivity"] == baseline[2]
+            and v["new_db"] == m["reflection_db"],
+            "band correspondence",
+        )
+        z = complex(*m["impedance_ohm"])
+        require(
+            abs((z - 50) / (z + 50) - complex(*m["s11"])) < 1e-12
+            and isclose(20 * log10(abs((z - 50) / (z + 50))), v["new_db"], abs_tol=1e-10)
+            and all(0 <= x < 2e-10 for x in v["residuals"].values()),
+            "full-field measurement",
+        )
+    require(
+        sum(v["new_db"] < v["original_db"] for v in rows) == 32
+        and sum(v["original_db"] > -10 for v in rows) == 7
+        and max(v["new_db"] for v in rows) < -12.40,
+        "reflection accounting",
+    )
+    return dict(
+        changed_cells=study["changed_cells"],
+        full_wave_points=len(rows),
+        worst_db=max(v["new_db"] for v in rows),
+        power_floor=float(Q(proof["power"][0])),
+    )
+
+
 def audit():
     a = read("antenna")
     ref = (ROOT / "examples/stanford.txt").read_text().strip().splitlines()
@@ -214,6 +295,7 @@ def audit():
         test_pairs=far["offgrid_test"]["cases"],
         cooling_first=cooling["winner"],
         inverse=inverse_check(),
+        material=material_check(),
     )
 
 

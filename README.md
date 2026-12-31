@@ -70,7 +70,9 @@ python3 tools/verify_path.py results/material.json results/path-proof.json
 ./lc run examples/patterned.json
 ```
 
-The final command runs the new volume solver from the physical inputs. It keeps the fields in memory and requires no large archive.
+The final command runs the new volume solver from the physical inputs. It keeps the fields in memory and requires no large archive. In a [41-frequency check](results/material-band.json), the edited layout passed the −10 dB screen at all 41 samples, up from 34. Reflection worsened at nine points. Behavior between samples remains open.
+
+![The fixed antenna and changed material columns, with before and after reflection curves from 25 to 35 GHz](docs/dielectric.png)
 
 ## Infer a material property from a sensor
 
