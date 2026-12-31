@@ -35,12 +35,15 @@
     remote = false,
     busy = false,
     thermalMode = 'temperature';
+  const extended = ExperimentPanels(window.LC_EXPERIMENTS);
   const titles = {
     field: ['Electromagnetics / 01', 'Substrate antenna'],
     space: ['Inverse design / 02', 'Design space'],
     coupling: ['Multiphysics / 03', 'Electrothermal contact'],
     bulk: ['Sparse heat / 04', 'Cooling a lattice'],
-    proof: ['Reproduction / 05', 'Verification'],
+    material: ['Electromagnetics / 05', 'Dielectric design'],
+    quantum: ['Quantum dynamics / 06', 'A trillion-spin chain'],
+    proof: ['Reproduction / 07', 'Verification'],
   };
   function setPage(p) {
     page = p;
@@ -53,6 +56,7 @@
     $('presets').hidden = p !== 'field' && p !== 'proof';
     if (p === 'bulk') drawCooling();
     if (p === 'proof') audit();
+    if (p === 'material' || p === 'quantum') extended[p]();
     if (p === 'field') render();
     if (p === 'space') select(selection);
     if (p === 'coupling') feedback();
@@ -741,31 +745,35 @@
   function download() {
     const evidence = page === 'proof' && !current.key ? saved('challenger') : current;
     const doc =
-      page === 'space'
-        ? {
-            view: page,
-            layout: selection,
-            tiles: bitsToTiles(selection),
-            band: branch(selection).band,
-            samples: model.readings(selection),
-            sample_count: sampleCount,
-            weight: +$('weight').value,
-            target: +$('target').value,
-          }
-        : page === 'coupling'
-          ? { view: page, drive: D.feedback.points[+$('current').value] }
-          : {
+      page === 'material' || page === 'quantum'
+        ? extended.exportView(page)
+        : page === 'space'
+          ? {
               view: page,
-              ghz: freq,
-              layout: evidence.name,
-              tiles: evidence.tiles,
-              band: evidence.band,
-              samples: evidence.samples,
-              verification: evidence.cert,
-              checks: evidence.checks,
-              extra_solve:
-                evidence.code === S.hidden.worst && !evidence.program ? D.refined_peak : undefined,
-            };
+              layout: selection,
+              tiles: bitsToTiles(selection),
+              band: branch(selection).band,
+              samples: model.readings(selection),
+              sample_count: sampleCount,
+              weight: +$('weight').value,
+              target: +$('target').value,
+            }
+          : page === 'coupling'
+            ? { view: page, drive: D.feedback.points[+$('current').value] }
+            : {
+                view: page,
+                ghz: freq,
+                layout: evidence.name,
+                tiles: evidence.tiles,
+                band: evidence.band,
+                samples: evidence.samples,
+                verification: evidence.cert,
+                checks: evidence.checks,
+                extra_solve:
+                  evidence.code === S.hidden.worst && !evidence.program
+                    ? D.refined_peak
+                    : undefined,
+              };
     const link = document.createElement('a');
     link.href = URL.createObjectURL(
       new Blob(

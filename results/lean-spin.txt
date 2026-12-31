@@ -1,0 +1,4 @@
+'Lightcone.Spin.samePrefix' depends on axioms: [propext, Quot.sound]
+'Lightcone.Spin.sameMoments' depends on axioms: [propext, Quot.sound]
+'Lightcone.Spin.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Spin.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]

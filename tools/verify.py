@@ -1,4 +1,4 @@
-"""Replay any portable thermal or continuum evidence with the Python standard library."""
+"""Replay portable thermal, continuum or quantum evidence with the Python standard library."""
 
 import argparse
 import json
@@ -8,15 +8,26 @@ from fractions import Fraction
 from pathlib import Path
 
 if __package__:
-    from . import verify_budget, verify_heat, verify_inverse, verify_lattice, verify_spectral
+    from . import (
+        verify_budget,
+        verify_heat,
+        verify_inverse,
+        verify_lattice,
+        verify_spectral,
+        verify_spin,
+    )
 else:
     import verify_budget
     import verify_heat
     import verify_inverse
     import verify_lattice
     import verify_spectral
+    import verify_spin
 
 HANDLERS = {
+    "lightcone.spin-family/1": verify_spin.verify_family,
+    "lightcone.spin-crossing/1": verify_spin.verify_crossing,
+    "lightcone.spin-evidence/1": verify_spin.verify,
     "lightcone.inverse-evidence/1": verify_inverse.verify,
     "lightcone.heat-evidence/1": verify_heat.verify,
     "lightcone.sparse-heat-evidence/1": verify_lattice.verify,
@@ -39,11 +50,25 @@ def replay(receipt, world=None):
         status=claim.get("status", "certified"),
         checked=claim,
     )
+    if receipt["schema"].startswith("lightcone.spin"):
+        result["verification_scope"] = (
+            "Moment evidence and positive bounds only. Execution history is unaudited. "
+            "Unresolved means no positive statement was made."
+        )
     if "center" in claim and claim["radius"] is not None:
         mid = Fraction(claim["center"])
         radius = Fraction(claim["radius"])
         bounds = mid - radius, mid + radius
-    elif receipt["schema"] == "lightcone.inverse-evidence/1" and claim["interval"] is not None:
+    elif (
+        receipt["schema"]
+        in (
+            "lightcone.inverse-evidence/1",
+            "lightcone.spin-evidence/1",
+            "lightcone.spin-crossing/1",
+            "lightcone.spin-family/1",
+        )
+        and claim.get("interval") is not None
+    ):
         bounds = tuple(map(Fraction, claim["interval"]))
     else:
         bounds = None

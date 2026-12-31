@@ -47,7 +47,7 @@ def parser():
             cmd.add_argument(
                 "--evidence-only",
                 action="store_true",
-                help="write just the independent heat, sine-series or inverse evidence",
+                help="write just the independent heat, inverse, sine-series or spin evidence",
             )
         if key == "discover":
             cmd.add_argument("--backend", choices=["cpu", "metal"], default="cpu")

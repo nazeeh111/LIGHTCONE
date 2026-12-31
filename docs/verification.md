@@ -14,6 +14,8 @@ A claim needs a specified equation, input, observable and tolerance. A correct c
 | A sensor and cooling allocation survive arbitrary loss in a distant slab | [Infinite-lattice enclosure and comparison](../papers/03-lattice.md) followed by [all 64 splits](../tools/verify_budget.py) | New heat sources, conductance changes, active feedback and general geometry |
 | A continuous point or derivative has bounded error | [All-mode residual calculation](../papers/04-spectral.md) and [independent verifier](../tools/verify_spectral.py) | General anisotropy, complicated domains and uncertainty beyond the specified norm bounds |
 | One material amplitude is bounded by a reading | [Uniform value and slope bounds](../papers/05-inverse.md), [rational endpoint check](../tools/verify_inverse.py) and [ordered log check](../tools/verify_readings.py) | Unknown spatial fields, multiple simultaneous parameters or evidence for the sensor allowances |
+| A local quantum correlation is enclosed and a first downward crossing exists | [Pauli prefix, quadrature and derivative guard](../papers/07-spin.md) checked by [a standard-library verifier](../tools/verify_spin.py) | A full quantum state, other temperatures, time-dependent perturbations or events after the certified crossing |
+| The switch classes cover all assignments | Independent commutation tests for every free term, non-overlap and exact counts in the [family record](../results/switches-proof.json) | A new interaction touching the retained words must satisfy the commutation test again |
 | A temporal edit is irrelevant to certain impulse columns | [Locality proof](../proofs/Cone.lean) and [unpruned numerical comparison](../results/wave.json) | Nonlocal force laws or physics that propagate outside the assumed stencil |
 
 ## Recheck an export
@@ -25,6 +27,17 @@ python3 tools/verify.py lightcone-bulk.json
 ```
 
 The last form checks an exported laboratory receipt against the input embedded in it. For an independent question, pass a separate `--world` too. Exported thermal integers are serialized as exact decimal numerators. Reading and rewriting the file through a tool that rounds integers to binary64 can invalidate it. The verifier exits 0 for a certified claim, 2 for a valid but unresolved claim and 1 for inconsistent evidence. For exact quantities in a certified input, use integers or quoted decimal and fraction strings. This avoids accidentally moving a probe onto a symmetry plane when JSON decimals are rounded by a parser.
+
+## Verify quantum evidence
+
+```sh
+python3 tools/verify.py results/first-crossing.json --world examples/memory.json
+python3 tools/verify.py results/switches-proof.json --world examples/switches.json
+```
+
+The verifier recomputes integer Pauli moments and an exact rational moment factorization. It checks the uniform radius independently of the native C++ code. The [Lean proofs](../proofs/Spin.lean) cover prefix preservation, a quadrature implication for finite rational sums and a conditional slope argument. The mathematical derivation establishes why those conditions apply. The timing history and reasons for abstention are diagnostics. An unresolved result makes no positive claim.
+
+A different Hamiltonian may have different later moments and a different exact signal. For a time-independent perturbation supported entirely outside the protected set, both signals satisfy the same earlier interval guarantee. This is an error-bounded observation, not an assertion that interactions propagate at a sharp finite velocity.
 
 ## Check an inverse decision
 

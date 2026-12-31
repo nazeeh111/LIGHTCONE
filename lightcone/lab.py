@@ -20,6 +20,8 @@ CONTENT = {
     "lab.css": "text/css",
     "scene.js": "text/javascript",
     "lab.js": "text/javascript",
+    "experiments.js": "text/javascript",
+    "experiments-data.js": "text/javascript",
     "data.js": "text/javascript",
     "cooling.js": "text/javascript",
     "bulk.js": "text/javascript",

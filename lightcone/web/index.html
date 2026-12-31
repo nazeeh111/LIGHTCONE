@@ -16,6 +16,8 @@
     <script defer src="program.js"></script>
     <script defer src="solver.js"></script>
     <script defer src="scene.js"></script>
+    <script defer src="experiments-data.js"></script>
+    <script defer src="experiments.js"></script>
     <script defer src="lab.js"></script>
   </head>
   <body>
@@ -26,6 +28,8 @@
         <button data-page="space">Design space</button>
         <button data-page="coupling">Coupling</button>
         <button data-page="bulk">Heat probe</button>
+        <button data-page="material">Materials</button>
+        <button data-page="quantum">Quantum</button>
         <button data-page="proof">Verification</button>
       </nav>
       <span id="mode" class="muted">Local dataset</span>
@@ -289,12 +293,147 @@ sheet(0)</textarea>
           <button class="text-button" id="bulkReset">Restore benchmark <span>↺</span></button>
         </aside>
       </section>
+      <section id="material" class="workspace science" hidden>
+        <div class="panel chart-lab">
+          <div class="panel-title">
+            <h2>Layout 1802</h2>
+            <div class="switch" aria-label="Material analysis">
+              <button data-material-view="path" aria-pressed="true">Material path</button>
+              <button data-material-view="band" aria-pressed="false">Full sweep</button>
+            </div>
+          </div>
+          <div id="materialBoard" class="layer-diagram"></div>
+          <label class="rotation"
+            >Rotate
+            <input
+              type="range"
+              id="boardTurn"
+              min="-180"
+              max="180"
+              step="2"
+              value="28"
+              aria-label="Rotate the two layers"
+          /></label>
+          <div class="experiment-caption">
+            <span id="materialUnit">Reflection (dB) by edit strength</span>
+            <span id="materialBandLegend" hidden><i>Original</i> <b>Edited</b></span>
+          </div>
+          <div id="materialPlot" class="experiment-plot"></div>
+        </div>
+        <aside class="panel controls-lab">
+          <div class="panel-title"><h2 id="materialHeadline">Projected reflection</h2></div>
+          <div id="pathControls">
+            <p class="explain">
+              Keep the metal fixed. Vary the dielectric in 21,600 cells beneath it at 25.85693 GHz.
+            </p>
+            <div class="hero-measure">
+              <strong id="materialDB"></strong><span>at the missed peak</span>
+            </div>
+            <div class="stat"><span>Reflected power</span><strong id="materialPower"></strong></div>
+            <div class="stat">
+              <span>Relative permittivity</span><strong id="materialEps"></strong>
+            </div>
+            <label class="slider-heading" for="materialStrength"
+              >Edit strength <output id="strengthValue" for="materialStrength"></output
+            ></label>
+            <input type="range" min="0" max="4096" step="1" id="materialStrength" value="1302" />
+            <div class="axis-caps"><span>Original · 3.5</span><span>Air · 1.0</span></div>
+            <div class="experiment-actions">
+              <button id="materialReset" class="text-button">Reset</button
+              ><button id="materialPick" class="button">Use selected edit</button>
+            </div>
+            <p id="editNotice" class="explain inset" aria-live="polite"></p>
+            <p class="explain">
+              The line evaluates the rank-12 bilinear projection. Export the current material and
+              run <code>./lc run lightcone-material.json</code> to check it against the full
+              equations.
+            </p>
+          </div>
+          <div id="bandControls" hidden>
+            <p class="explain">
+              Full-field checks for the selected edit. The relative permittivity is 2.70532 in the
+              shaded columns.
+            </p>
+            <div class="hero-measure">
+              <strong>41 of 41</strong><span>samples below −10 dB</span>
+            </div>
+            <div class="stat"><span>Original passes</span><strong>34 of 41</strong></div>
+            <div class="stat"><span>Improved samples</span><strong>32</strong></div>
+            <div class="stat"><span>Worse samples</span><strong>9</strong></div>
+            <p class="explain inset">
+              The largest remaining reflection was −12.41 dB at 31 GHz. The largest loss of margin
+              was 7.77 dB at 32.25 GHz.
+            </p>
+            <p class="explain">
+              Connecting lines guide the eye. No guarantee applies between these points. Export
+              saves the selected design at 25.85693 GHz.
+            </p>
+          </div>
+        </aside>
+      </section>
+      <section id="quantum" class="workspace science" hidden>
+        <div class="panel chart-lab">
+          <div class="panel-title">
+            <h2>Local spin memory</h2>
+            <div class="switch" aria-label="Quantum display">
+              <button data-spin-view="signal" aria-pressed="true">Signal</button>
+              <button data-spin-view="classes" aria-pressed="false">49 classes</button>
+            </div>
+          </div>
+          <p class="explain">
+            Center of a 1,000,000,000,001-site chain. Cyan marks the sites to protect. Terms
+            entirely outside them can change freely for this bound.
+          </p>
+          <div id="spinChain" class="layer-diagram"></div>
+          <div class="experiment-caption">
+            <span id="spinChartTitle">Autocorrelation by time</span>
+            <span id="spinLegend"><i>Original</i> <b>Selected</b></span>
+          </div>
+          <div id="spinPlot" class="experiment-plot"></div>
+          <p class="explain">
+            Dimensionless time · infinite-temperature trace. Curves show estimated centers. Export
+            includes the exact interval evidence.
+          </p>
+        </div>
+        <aside class="panel controls-lab">
+          <div class="panel-title">
+            <h2>First crossing of ½</h2>
+            <button id="spinDefault" class="text-button">Reset</button>
+          </div>
+          <div class="hero-measure"><strong id="spinCross"></strong><span>model time</span></div>
+          <div class="bound-strip" id="spinLimits" aria-live="polite"></div>
+          <div class="stat"><span>Bracket width</span><strong id="spinPrecision"></strong></div>
+          <div class="stat"><span>Commutator order</span><strong id="spinSteps"></strong></div>
+          <div class="stat"><span>Last nonzero terms</span><strong id="spinWords"></strong></div>
+          <div class="stat">
+            <span>Settings in this class</span><strong id="spinCount"></strong>
+          </div>
+          <label class="slider-heading" for="spinCode"
+            >Setting · 0 to 4095 <input type="number" id="spinCode" min="0" max="4095" value="0"
+          /></label>
+          <h3>Bonds</h3>
+          <div id="bondFlags" class="spin-flags"></div>
+          <h3>Transverse fields</h3>
+          <div id="fieldFlags" class="spin-flags"></div>
+          <p class="explain">
+            Select a coupling to turn it on or off. Filled controls are on. Dashed outlines mark
+            switches that can vary within this class.
+          </p>
+          <div class="experiment-actions">
+            <button class="button" id="spinEarliest">Earliest</button
+            ><button class="button" id="spinLatest">Latest</button>
+          </div>
+          <p class="explain">
+            Check the export with <code>python3 tools/verify.py lightcone-quantum.json</code>.
+          </p>
+        </aside>
+      </section>
       <section id="proof" hidden>
         <div id="audit"></div>
       </section>
     </main>
     <footer class="source-link">
-      <span>LIGHTCONE 0.1.0 · Simulated observations</span>
+      <span>LIGHTCONE 0.2.0 · Simulated observations</span>
       <a href="https://github.com/nazeeh111/LIGHTCONE" target="_blank" rel="noopener noreferrer"
         >Source and verification tools ↗</a
       >

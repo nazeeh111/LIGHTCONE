@@ -1,0 +1,93 @@
+{
+  "schema": "lightcone/1",
+  "law": "spin_family",
+  "event": {
+    "schema": "lightcone/1",
+    "law": "spin_crossing",
+    "world": {
+      "schema": "lightcone/1",
+      "law": "spin_chain",
+      "sites": 1000000000001,
+      "scale": 4,
+      "couplings": {
+        "ZZ": 4,
+        "X": 4,
+        "Z": 2
+      },
+      "edits": [],
+      "probe": {
+        "site": 500000000000,
+        "axis": "X"
+      },
+      "horizon": "2",
+      "tolerance": "1e-9",
+      "max_order": 18,
+      "max_words": 350000
+    },
+    "threshold": "1/2",
+    "tolerance": "1e-8"
+  },
+  "switches": [
+    {
+      "site": 499999999998,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 499999999997,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 499999999996,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 499999999995,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 499999999999,
+      "term": "X",
+      "value": 0
+    },
+    {
+      "site": 499999999998,
+      "term": "X",
+      "value": 0
+    },
+    {
+      "site": 500000000001,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 500000000002,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 500000000003,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 500000000004,
+      "term": "ZZ",
+      "value": 0
+    },
+    {
+      "site": 500000000001,
+      "term": "X",
+      "value": 0
+    },
+    {
+      "site": 500000000002,
+      "term": "X",
+      "value": 0
+    }
+  ],
+  "max_solves": 128
+}

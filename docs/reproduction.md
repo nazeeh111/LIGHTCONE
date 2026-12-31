@@ -56,6 +56,30 @@ make sdist
 
 The no-index flag applies to building the package. Installation needs NumPy and SciPy. Supplying an offline wheelhouse or a prepared environment avoids any dependency download. The PEP 517 backend and direct wheel command build the same C ABI libraries. Wheels are platform-specific. Rebuild from source on other systems. Numerical libraries may use different pivot choices. Archive digests are stricter than numerical agreement.
 
+## Check quantum spin memory
+
+The first three checks need only Python 3.11 or newer. The signal check generates the largest word dictionary. The event check can finish at a lower order. The family check tests every free switch in each class against every nonzero word in the relevant prefix.
+
+```sh
+python3 tools/verify.py results/first-crossing.json --world examples/memory.json
+python3 tools/verify.py results/spin-proof.json --world examples/spin.json
+python3 tools/verify.py results/switches-proof.json --world examples/switches.json
+```
+
+In a disposable checkout with the native spin kernel built, run the following to regenerate all three receipts and compare against the two baselines. The second runner executes every setting separately. It can take much longer than the class calculation.
+
+```sh
+./lc run examples/spin.json --evidence-only -o results/spin-proof.json
+./lc run examples/memory.json --evidence-only -o results/first-crossing.json
+./lc run examples/switches.json --evidence-only -o results/switches-proof.json
+python -m tools.spin_bench
+python -m tools.spin_controls
+python -m tools.lab_experiments
+make web-test
+```
+
+The paper [explains the observed costs](../papers/07-spin.md). The reported binary settings are close to the probe. The 52-switch test in the suite deliberately places all changes far away to test one-class coverage. It is a boundary case, not a runtime benchmark.
+
 ## Recheck a patterned antenna without a projection cache
 
 On main, the first two commands are small. The first uses Python's standard library. The second needs NumPy and SciPy. The last command reconstructs and tests the field independently at the proposed point. The output includes both the estimated and full impedances.
@@ -74,6 +98,8 @@ python -m tools.material_study --output build/edited.json
 python3 tools/verify_path.py build/edited.json build/decision.json --write
 python -m tools.material_band --study build/edited.json --output build/edited-band.json
 ```
+
+The [recorded frequency sweep](../results/material-band.json) checks all 41 samples in two stages. It starts with the five original design points and seven around the newly identified feature. It then fills the remaining quarter-GHz grid. Recreate the figure from the stored arrays using `python -m tools.material_plot` with the optional plotting dependencies.
 
 The [mathematics and measured costs](../papers/06-material.md) distinguish model construction, screening and full checks. Recompiled floating-point matrices can differ in their final bits. Derive the continuous decision on the local record in that case.
 

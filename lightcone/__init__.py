@@ -14,11 +14,13 @@ from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
 from .search import Experiment, Pivots, search
 from .spectral import SineLaw, SpectralSession, solve_spectral
+from .spin import SpinResponse, SpinSession, first_crossing, solve_spin
+from .spin_family import solve_spin_family
 from .stream import compile_family, family_plan
 from .volume import VolumeResult, VolumeSolver
 from .wave import WaveWorld
 
-__version__ = "0.2.0.dev0"
+__version__ = "0.2.0"
 __all__ = [
     "Archive",
     "Board",
@@ -40,6 +42,8 @@ __all__ = [
     "SharedBoard",
     "SineLaw",
     "SpectralSession",
+    "SpinResponse",
+    "SpinSession",
     "SplitCompiler",
     "VolumeResult",
     "VolumeSolver",
@@ -50,6 +54,7 @@ __all__ = [
     "compile_material",
     "contact",
     "family_plan",
+    "first_crossing",
     "green",
     "material_sequence",
     "patterned_world",
@@ -61,4 +66,6 @@ __all__ = [
     "solve_inverse",
     "solve_lattice",
     "solve_spectral",
+    "solve_spin",
+    "solve_spin_family",
 ]

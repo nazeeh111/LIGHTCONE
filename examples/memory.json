@@ -1,0 +1,26 @@
+{
+  "schema": "lightcone/1",
+  "law": "spin_crossing",
+  "world": {
+    "schema": "lightcone/1",
+    "law": "spin_chain",
+    "sites": 1000000000001,
+    "scale": 4,
+    "couplings": {
+      "ZZ": 4,
+      "X": 4,
+      "Z": 2
+    },
+    "edits": [],
+    "probe": {
+      "site": 500000000000,
+      "axis": "X"
+    },
+    "horizon": "2",
+    "tolerance": "1e-9",
+    "max_order": 18,
+    "max_words": 350000
+  },
+  "threshold": "1/2",
+  "tolerance": "1e-8"
+}

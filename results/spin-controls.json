@@ -1,0 +1,42 @@
+{
+  "cases": 4096,
+  "matching_brackets": 4096,
+  "orders": {
+    "9": 1536,
+    "8": 1536,
+    "7": 1024
+  },
+  "representatives": 49,
+  "graph_representatives": 171,
+  "compact": {
+    "rss_peak_bytes": 73400320,
+    "footprint_peak_bytes": 81183272,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.283311282,
+    "wall_s": 40.1278684999852,
+    "cpu_s": 0.76105
+  },
+  "components_and_reflection": {
+    "rss_peak_bytes": 73400320,
+    "footprint_peak_bytes": 81183272,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.853550123,
+    "wall_s": 125.3945295420126,
+    "cpu_s": 2.2713650000000003
+  },
+  "fresh_with_comparison": {
+    "rss_peak_bytes": 73400320,
+    "footprint_peak_bytes": 81183272,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 20.327693187,
+    "wall_s": 3122.843113207986,
+    "cpu_s": 54.163744
+  },
+  "scope": "one run after imports. Each fresh solve includes the cover lookup and graph comparison. Timings exclude independent certificate replay."
+}

@@ -1,5 +1,6 @@
 """Emit one offline lab document. Verify embedded script bytes and asset references."""
 
+import argparse
 import base64
 import hashlib
 import re
@@ -47,7 +48,7 @@ class Validate(HTMLParser):
             self.active = False
 
 
-def build():
+def build(destination=None):
     html = (WEB / "index.html").read_text()
     css, count = re.subn(
         r"""url\(\s*["']?PublicSans\.ttf["']?\s*\)""",
@@ -64,7 +65,7 @@ def build():
     html = html.replace('href="mark.svg"', 'href="' + uri("image/svg+xml", "mark.svg") + '"')
     html = html.replace('src="mark.svg"', 'src="' + uri("image/svg+xml", "mark.svg") + '"')
     scripts = re.findall(r'<script defer src="([^"]+)"></script>', html)
-    if len(scripts) != 10 or len(set(scripts)) != len(scripts):
+    if len(scripts) != 12 or len(set(scripts)) != len(scripts):
         raise ValueError("incomplete or duplicate laboratory script list")
     signature = []
     for file in scripts:
@@ -97,7 +98,7 @@ def build():
     check.close()
     if check.sources or check.scripts != signature:
         raise ArithmeticError("incomplete standalone assets")
-    for name in ("scene.js", "lab.js"):
+    for name in ("scene.js", "lab.js", "experiments.js"):
         source = (WEB / name).read_text()
         lookups = set(re.findall(r"""(?:\$|el)\(["']([a-zA-Z0-9_-]+)["']\)""", source))
         dynamic = set(re.findall(r'id="([a-zA-Z0-9_-]+)"', source))
@@ -110,11 +111,13 @@ def build():
         or 'data-offline="true"' not in html
     ):
         raise ValueError("document has external dependencies")
-    destination = WEB.parents[1] / "dist" / "LIGHTCONE.html"
+    destination = destination or WEB.parents[1] / "dist" / "LIGHTCONE.html"
     destination.parent.mkdir(exist_ok=True)
     destination.write_text(html)
     print(destination, len(check.ids), len(check.scripts), destination.stat().st_size)
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    build(parser.parse_args().output)

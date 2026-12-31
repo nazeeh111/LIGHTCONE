@@ -5,7 +5,7 @@ backend-path = ["tools"]
 
 [project]
 name = "lightcone-engine"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Compile three-dimensional physical experiments into reusable, testable observations."
 requires-python = ">=3.11"
 dependencies = ["numpy>=2.0", "scipy>=1.14"]

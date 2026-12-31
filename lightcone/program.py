@@ -12,11 +12,25 @@ from .inverse import InverseSession
 from .meter import Meter
 from .ports import LinearWorld
 from .spectral import SpectralSession
+from .spin import SpinSession, first_crossing
+from .spin_family import solve_spin_family
 from .thermal import read_patch, solve_heat
 from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "spin_family": (
+        "first Pauli correlation threshold across binary Hamiltonian edits",
+        "split assignments only on terms meeting the noncommuting moment prefix",
+    ),
+    "spin_crossing": (
+        "first t > 0 with Tr(O(t) O) / 2^N = threshold",
+        "increase the commutator order until a strict derivative and two endpoint bounds hold",
+    ),
+    "spin_chain": (
+        "dO/dt = i[H,O], C(t) = Tr(O(t) O) / 2^N",
+        "sparse local Pauli moments, finite Jacobi chain and uniform spectral remainder",
+    ),
     "identify_reaction": (
         "−div(K grad u) + (m(x) + t C(x)) u = f(x), observe u(x*)",
         "uniform polynomial response with an infinite residual and a strict derivative bound",
@@ -207,13 +221,23 @@ class Laboratory:
         self.shared = None
         self.volume = None
         self.spectral = SpectralSession()
+        self.spin = SpinSession()
         self.inverse = InverseSession()
 
     def run(self, doc):
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "identify_reaction":
+        if law == "spin_family":
+            receipt = solve_spin_family(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "spin_crossing":
+            receipt = first_crossing(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "spin_chain":
+            receipt = self.spin.run(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "identify_reaction":
             receipt = self.inverse.run(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "sine_diffusion":

@@ -1017,3 +1017,237 @@ dd {
     margin-left: 0;
   }
 }
+
+/* The scientific views share the chart scales and the native receipt controls. */
+header {
+  gap: clamp(20px, 3.4vw, 60px);
+}
+nav {
+  min-width: 0;
+  gap: clamp(16px, 2vw, 33px);
+}
+nav button {
+  flex-shrink: 0;
+}
+#mode {
+  white-space: nowrap;
+}
+.science {
+  align-items: stretch;
+}
+.science .chart-lab {
+  display: flex;
+  flex-direction: column;
+}
+.science .chart-lab .panel-title {
+  justify-content: space-between;
+}
+.science svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.science .layer-diagram {
+  margin: 12px 0 0;
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #142434 0%, #11151c 58%, #111218 100%);
+  overflow: hidden;
+  border-radius: 4px;
+}
+.science .layer-diagram svg {
+  max-height: 385px;
+}
+#spinChain svg {
+  max-height: 290px;
+}
+.science .experiment-plot svg {
+  max-height: 285px;
+}
+.science .rotation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  justify-content: center;
+  padding: 6px 0;
+}
+.rotation input {
+  max-width: 148px;
+}
+.experiment-caption,
+.experiment-actions,
+.axis-caps,
+.slider-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.experiment-caption {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 0;
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-weight: 550;
+}
+.experiment-caption i,
+.experiment-caption b {
+  font-weight: 500;
+  font-style: normal;
+  font-size: 12px;
+}
+.experiment-caption i {
+  color: var(--copper);
+  margin-right: 9px;
+}
+.experiment-caption b {
+  color: var(--accent);
+}
+.science .explain {
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 16px 0 4px;
+}
+.science .explain code {
+  color: #c5d3dd;
+  overflow-wrap: anywhere;
+}
+.science .inset {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  margin-top: 23px;
+  color: #c8cfd7;
+}
+.science .hero-measure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 20px 0 12px;
+}
+.science .hero-measure strong {
+  font-weight: 520;
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1.15;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.science .hero-measure span,
+.axis-caps {
+  color: var(--muted);
+  font-size: 12px;
+}
+.bound-strip {
+  font: 13px/1.55 var(--mono);
+  color: var(--muted);
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+.slider-heading {
+  margin: 23px 0 10px;
+  font-size: 13px;
+}
+.slider-heading output {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+.science input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+.science .stat {
+  min-height: 38px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.science .stat strong {
+  font-size: 14px;
+}
+.science .experiment-actions {
+  margin: 17px 0;
+}
+.science h3 {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 12px 0 6px;
+}
+.spin-flags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.spin-flags button {
+  border: 1px solid #52515e;
+  border-radius: 4px;
+  font: 12px/1.2 var(--mono);
+  padding: 10px 0;
+  color: var(--muted);
+  min-height: 38px;
+}
+.spin-flags button[aria-pressed='true'] {
+  border-color: #906a4a;
+  color: #ffd3a9;
+  background: #39271e;
+}
+.spin-flags button.free-bit {
+  border-style: dashed;
+}
+.spin-flags button:hover {
+  border-color: var(--accent);
+  color: white;
+}
+@media (max-width: 1180px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px 24px;
+    padding-top: 14px;
+  }
+  header nav {
+    order: 3;
+    flex-basis: 100%;
+    height: 40px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: clamp(18px, 3vw, 40px);
+    scrollbar-width: thin;
+  }
+  header #mode {
+    display: block;
+  }
+}
+@media (max-width: 640px) {
+  .science .panel {
+    padding: 16px;
+  }
+  .science .experiment-caption {
+    font-size: 12px;
+  }
+  .science .chart-lab .panel-title {
+    gap: 5px;
+  }
+  .science .layer-diagram {
+    margin: 9px -7px 0;
+  }
+  .science .experiment-plot {
+    margin: 5px -6px;
+  }
+  .science .experiment-plot text {
+    font-size: 18px;
+  }
+  .science .layer-diagram text {
+    font-size: 17px;
+  }
+  .science .layer-diagram text[text-anchor='start'] {
+    font-size: 15px;
+  }
+}

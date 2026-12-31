@@ -1,0 +1,136 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { ExperimentModels, ExperimentPanels } = require('../lightcone/web/experiments.js');
+const source = fs.readFileSync('lightcone/web/experiments-data.js', 'utf8').trim();
+const data = JSON.parse(source.slice(source.indexOf('=') + 1, -1));
+const model = ExperimentModels(data);
+const material = JSON.parse(fs.readFileSync('results/material.json'));
+const proof = JSON.parse(fs.readFileSync('results/switches-proof.json'));
+assert.deepEqual(data.switches, proof);
+assert.deepEqual(data.material.projection, JSON.parse(fs.readFileSync('results/path-proof.json')));
+const exposure = Array.from({ length: 4097 }, (_, i) => model.power(i / 4096));
+assert.equal(exposure.indexOf(Math.min(...exposure)), 1302);
+for (const c of material.checks) {
+  const err = Math.abs(model.power(c.strength) - 10 ** (c.metrics.reflection_db / 10));
+  assert(err < 1e-8, 'out-of-sample power error ' + err);
+}
+assert.deepEqual(
+  model.experiment(1302 / 4096),
+  JSON.parse(fs.readFileSync('examples/patterned.json')),
+);
+for (const t of [NaN, -0.1, Infinity, 1.1, '1', null]) assert.throws(() => model.power(t));
+assert.throws(() => model.response(-1));
+const first = model.response(0);
+assert.equal(first.protected.length, 9);
+assert.equal(first.order, 9);
+assert.equal(first.words, 471);
+const counts = new Int32Array(49);
+const examples = new Map();
+let maxdelta = 0;
+for (let k = 0; k < 4096; k++) {
+  const r = model.response(k),
+    doc = model.crossing(k);
+  counts[r.index]++;
+  examples.set(r.index, doc);
+  assert(Math.abs(r.at(0) - 1) < 1e-12);
+  const delta = Math.max(...r.times.map((t) => Math.abs(r.at(t) - 0.5)));
+  assert(delta < 1e-8);
+  maxdelta = Math.max(maxdelta, delta);
+  assert.deepEqual(
+    doc.world.world.edits,
+    proof.world.switches.filter((_, i) => (k >> i) & 1),
+  );
+  assert.deepEqual(doc.claim, proof.records[r.index].crossing);
+  assert.deepEqual(doc.evidence.witness, proof.records[r.index].witness);
+  assert.throws(() => r.at(r.horizon + 0.1));
+}
+for (const [i, r] of proof.records.entries()) {
+  const mask = Number(r.fixed);
+  assert.equal(counts[i], 2 ** (12 - mask.toString(2).replace(/0/g, '').length));
+}
+if (process.argv.includes('--export')) {
+  for (const receipt of examples.values()) console.log(JSON.stringify(receipt));
+  return;
+}
+if (process.argv.includes('--values')) {
+  console.log(JSON.stringify(exposure));
+  return;
+}
+// Exercise panel state transitions using the real identifiers and input data.
+const markup = fs.readFileSync('lightcone/web/index.html', 'utf8');
+const elements = new Map();
+const buttons = [];
+function control() {
+  const tags = {};
+  const item = {
+    dataset: {},
+    children: [],
+    textContent: '',
+    innerHTML: '',
+    setAttribute: (k, v) => (tags[k] = v),
+    getAttribute: (k) => tags[k],
+    classList: { toggle() {} },
+    appendChild(c) {
+      this.children.push(c);
+      buttons.push(c);
+    },
+  };
+  return item;
+}
+for (const m of markup.matchAll(/id="([^"]+)"/g)) elements.set(m[1], control());
+for (const m of markup.matchAll(/data-(spin|material)-view="(\w+)"/g)) {
+  const b = control();
+  b.dataset[m[1] + 'View'] = m[2];
+  buttons.push(b);
+}
+global.document = {
+  getElementById(name) {
+    assert(elements.has(name), 'unknown id ' + name);
+    return elements.get(name);
+  },
+  querySelectorAll(key) {
+    const field = {
+      '[data-switch-bit]': 'switchBit',
+      '[data-material-view]': 'materialView',
+      '[data-spin-view]': 'spinView',
+    }[key];
+    assert(field, key);
+    return buttons.filter((b) => b.dataset[field] !== undefined);
+  },
+  createElement() {
+    return control();
+  },
+};
+const panels = ExperimentPanels(data);
+panels.material();
+assert.equal(elements.get('materialDB').textContent, '−16.23 dB');
+elements.get('materialReset').onclick();
+assert.equal(elements.get('materialDB').textContent, '−5.94 dB');
+elements.get('materialStrength').oninput({ target: { valueAsNumber: 2048 } });
+assert.equal(panels.exportView('material').strength, 0.5);
+buttons.find((b) => b.dataset.materialView === 'band').onclick();
+assert.equal(panels.exportView('material').strength, 1302 / 4096);
+assert.equal(elements.get('materialPlot').innerHTML.match(/<circle/g).length, 82);
+assert.equal(elements.get('materialBoard').innerHTML.match(/<polygon/g).length, 882);
+panels.quantum();
+assert.equal(elements.get('spinWords').textContent, '471');
+elements.get('spinCode').onchange({ target: { valueAsNumber: 2315 } });
+assert.deepEqual(panels.exportView('quantum'), model.crossing(2315));
+for (const b of document.querySelectorAll('[data-switch-bit]')) b.onclick();
+assert.equal(elements.get('spinCode').value, 2315 ^ 4095);
+elements.get('spinEarliest').onclick();
+const min = Number(elements.get('spinCross').textContent);
+elements.get('spinLatest').onclick();
+const max = Number(elements.get('spinCross').textContent);
+assert(min < 0.775 && max > 0.7937);
+buttons.find((b) => b.dataset.spinView === 'classes').onclick();
+assert.equal(elements.get('spinPlot').innerHTML.match(/<circle/g).length, 51);
+for (const [id, item] of elements) assert(!/NaN|Infinity|undefined/.test(item.innerHTML), id);
+console.log({
+  powers: exposure.length,
+  settings: model.lookup.length,
+  classes: examples.size,
+  maxdelta,
+  min,
+  max,
+});

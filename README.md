@@ -4,7 +4,7 @@
 
 LIGHTCONE compiles a three-dimensional experiment into a smaller numerical object that can answer many related questions. Change the design, ask for a different observation or tighten an accuracy requirement. The engine checks what it can reuse and reports when it cannot establish the answer.
 
-[Download 0.1.0](https://github.com/nazeeh111/LIGHTCONE/releases/tag/v0.1.0) · [Read the illustrated report](papers/LIGHTCONE.pdf) · [Run an experiment](docs/api.md) · [Check a result](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md)
+[Download 0.2.0](https://github.com/nazeeh111/LIGHTCONE/releases/tag/v0.2.0) · [Read the illustrated report](papers/LIGHTCONE.pdf) · [Run an experiment](docs/api.md) · [Check a result](docs/verification.md) · [Reproduce the benchmarks](docs/reproduction.md)
 
 ![Simulated electric field above a 441-tile substrate antenna, with reflection at 41 frequencies](docs/field.png)
 
@@ -12,9 +12,11 @@ LIGHTCONE compiles a three-dimensional experiment into a smaller numerical objec
 
 This is a local research release. The laboratory, Python SDK, C++20 kernels, measurements and checkers run without a service. A browser can explore the supplied simulations without Python.
 
-1. Save [the standalone laboratory](https://github.com/nazeeh111/LIGHTCONE/raw/7c94dc8993447cab75c6ff1d359469a6fbfbc247/LIGHTCONE.html) and open it locally. You can also [download the source](https://github.com/nazeeh111/LIGHTCONE/archive/refs/heads/main.zip) and open **lightcone/web/index.html**.
+1. Save [the standalone laboratory](https://github.com/nazeeh111/LIGHTCONE/raw/refs/tags/files-v0.2.0/LIGHTCONE.html) and open it locally. You can also [download the source](https://github.com/nazeeh111/LIGHTCONE/archive/refs/heads/main.zip) and open **lightcone/web/index.html**.
 2. In **Design space**, choose **See a peak missed by five frequencies**. Layout 1802 passed every original sample. The denser sweep exposed a mismatch near 25.75 GHz.
 3. In **Heat probe**, move the cooling split, then move the unknown-loss region closer to the sensor. The reading can look stable after its error bound has become too wide.
+4. In **Materials**, move the dielectric slider and choose **Full sweep** to check the selected design across the 41 frequencies.
+5. In **Quantum**, remove a bond or field, then open **49 classes**. Export a first-crossing witness and check it with `python3 tools/verify.py lightcone-quantum.json`.
 
 The editor can solve the selected antenna family on your device. Run this program to change a material on the editable edges.
 
@@ -36,6 +38,7 @@ python3 tools/verify_lattice.py examples/bulk.json results/bulk-proof.json
 python3 tools/verify_budget.py examples/bulk.json results/cooling.json
 python3 tools/verify_spectral.py examples/crystal.json results/crystal-proof.json
 python3 tools/verify.py results/inverse-proof.json --world examples/identify.json
+python3 tools/verify.py results/first-crossing.json --world examples/memory.json
 ```
 
 The [heat experiment](papers/03-lattice.md) uses a box a million sites wide in each direction. It bounds one probe without storing the box. Of 64 ways to split 65 units of cooling, **45 and 20** wins even if an entire distant slab has unknown nonnegative losses. The [continuous diffusion example](papers/04-spectral.md) bounds every omitted sine mode.
@@ -62,7 +65,7 @@ For edits outside the supplied 12-group family use `./lc compile`, then `./lc la
 
 ## Change the material beneath a fixed antenna
 
-On **main** after 0.1.0, one [experiment](papers/06-material.md) changes 21,600 dielectric cells together. It screens 4,097 choices from a small file. A fresh three-dimensional Maxwell solve at 25.85693 GHz confirmed a reduction in reflected power from **25.47% to 2.38%**. The geometry and operating frequency matter. The integer checker proves a continuous optimum on the stored projected equations only.
+One [experiment](papers/06-material.md) changes 21,600 dielectric cells together. It screens 4,097 choices from a small file. A fresh three-dimensional Maxwell solve at 25.85693 GHz confirmed a reduction in reflected power from **25.47% to 2.38%**. The geometry and operating frequency matter. The integer checker proves a continuous optimum on the stored projected equations only.
 
 ```sh
 ./lc material results/material.json --count 4097
@@ -76,7 +79,7 @@ The final command runs the new volume solver from the physical inputs. It keeps 
 
 ## Infer a material property from a sensor
 
-Available on **main** after the 0.1.0 release. A simulated instrument reads 0.2918337. How much can one spatial component of the reaction change while remaining consistent with the reading? The [inference](papers/05-inverse.md) encloses the hidden value 0.173 between 0.17298122 and 0.17302400 under explicit measurement and model allowances. Widen the uncertainty to see how a decision becomes unresolved.
+A simulated instrument reads 0.2918337. How much can one spatial component of the reaction change while remaining consistent with the reading? The [inference](papers/05-inverse.md) encloses the hidden value 0.173 between 0.17298122 and 0.17302400 under explicit measurement and model allowances. Widen the uncertainty to see how a decision becomes unresolved.
 
 ```sh
 ./lc run examples/identify.json --evidence-only -o build/fit.json
@@ -85,6 +88,18 @@ python3 tools/verify.py build/fit.json --world examples/identify.json
 ```
 
 The second experiment checks three independent inputs against one shared response. Two are compatible and one falls outside the attainable range. One [test run](results/inverse.json) used the same approach for 4,096 separate readings.
+
+## Which spins have to stay fixed?
+
+For a [trillion-site quantum chain](papers/07-spin.md), the central spin's infinite-temperature autocorrelation first falls to one half between **0.793371474 and 0.793371482** in model time. The first nine commutators identify nine sites to protect. Arbitrary time-independent Hermitian changes acting wholly outside them preserve this bracket. This is one local observation. The full state is never materialized.
+
+```sh
+./lc run examples/memory.json --evidence-only -o build/crossing.json
+python3 tools/verify.py build/crossing.json --world examples/memory.json
+python3 tools/verify.py results/switches-proof.json --world examples/switches.json
+```
+
+The last experiment covers 4,096 switch settings with 49 independently checked classes. [Every fresh solve](results/spin-controls.json) produced the same bracket as its class. A connected-component and reflection baseline required 171 solves and took 125.39 seconds, compared with 40.13 seconds for the classes. Independent replay is a separate cost.
 
 ## Evidence and limitations
 
@@ -102,6 +117,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 4. [When a converging mesh solves the wrong material](papers/04-spectral.md)
 5. [One response curve for a family of inverse problems](papers/05-inverse.md)
 6. [Changing a substrate without rebuilding the antenna](papers/06-material.md)
+7. [What must be fixed to predict when a quantum spin loses memory?](papers/07-spin.md)
 
 ## Scope and contributions
 

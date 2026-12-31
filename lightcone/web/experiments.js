@@ -1,0 +1,507 @@
+'use strict';
+// These are display computations. The JSON export retains the original
+// rational witness or a runnable physical input for a fresh field solve.
+function ExperimentModels(data) {
+  const { material, switches } = data;
+  const { numerator, denominator } = material.projection.display;
+  if (
+    material.band.length !== 41 ||
+    switches.claim.configurations !== 4096 ||
+    numerator.length !== denominator.length ||
+    denominator.some((x) => !(x > 0))
+  ) {
+    throw Error('Invalid experimental records');
+  }
+  function power(t) {
+    if (!Number.isFinite(t) || t < 0 || t > 1) throw RangeError('Enter a strength from 0 to 1');
+    // Evaluate in the smaller of the two projective coordinates.
+    const flip = t > 0.5,
+      u = flip ? (1 - t) / t : t / (1 - t);
+    let a = 0,
+      b = 0;
+    for (let i = 0; i < numerator.length; i++) {
+      const j = flip ? i : numerator.length - 1 - i;
+      a = a * u + numerator[j];
+      b = b * u + denominator[j];
+    }
+    if (!(b > 0 && a > 0)) throw Error('Unresolved material estimate');
+    return a / b;
+  }
+  function experiment(t) {
+    power(t);
+    const doc = material.physical;
+    return { ...doc, layout: doc.layout.slice(), pattern: doc.pattern.slice(), strength: t };
+  }
+  function real(fraction) {
+    const [x, y = '1'] = fraction.split('/');
+    // Display only. Decimal strings remain intact in exported certificates.
+    return Number(x) / Number(y);
+  }
+  const reps = switches.records;
+  const lookup = new Int32Array(4096);
+  lookup.fill(-1);
+  for (const [index, r] of reps.entries()) {
+    const bits = Number(r.code),
+      fixed = Number(r.fixed);
+    for (let c = 0; c < 4096; c++)
+      if (!((c ^ bits) & fixed)) {
+        if (lookup[c] !== -1) throw Error('Overlapping switch classes');
+        lookup[c] = index;
+      }
+  }
+  if (lookup.includes(-1)) throw Error('Incomplete switch partition');
+  const row = (code) => {
+    if (!Number.isInteger(code) || code < 0 || code >= 4096)
+      throw RangeError('Enter a 12-bit code');
+    return reps[lookup[code]];
+  };
+  function crossing(code) {
+    const r = row(code);
+    const base = switches.world.event,
+      source = base.world;
+    const chosen = switches.world.switches.filter((_, j) => ((code >> j) & 1) !== 0);
+    const world = { ...source, edits: [...source.edits, ...chosen] };
+    const input = { ...base, world };
+    const proof = {
+      schema: 'lightcone.spin-evidence/1',
+      world: { ...world, max_order: r.order, horizon: r.horizon },
+      witness: r.witness,
+      claim: r.observation,
+    };
+    return {
+      schema: 'lightcone.spin-crossing/1',
+      world: input,
+      evidence: proof,
+      claim: r.crossing,
+    };
+  }
+  function response(code) {
+    const r = row(code);
+    const times = r.crossing.interval.map(real);
+    const tmax = real(r.horizon);
+    const c = r.witness.coefficients.map((v) => Number(v) / 2 ** r.witness.precision);
+    const center = switches.world.event.world.probe.site;
+    return {
+      code,
+      order: r.order,
+      index: lookup[code],
+      horizon: tmax,
+      times,
+      protected: r.crossing.protected_sites.map((x) => x - center),
+      fixed: Number(r.fixed),
+      words: r.witness.words.at(-1),
+      at(t) {
+        if (!Number.isFinite(t) || t < 0 || t > tmax) throw RangeError('Time outside the witness');
+        const u = (t / tmax) ** 2;
+        let y = 0;
+        for (let i = c.length - 1; i >= 0; i--) y = u * y + c[i];
+        return y;
+      },
+    };
+  }
+  return { power, experiment, crossing, response, real, lookup };
+}
+
+function ExperimentPanels(data) {
+  const model = ExperimentModels(data),
+    m = data.material;
+  const el = (id) => document.getElementById(id);
+  const cyan = '#72d9ee',
+    copper = '#efb37a',
+    white = '#f4f5f7',
+    gray = '#a1a4ac';
+  let strength = m.physical.strength,
+    code = 0,
+    materialView = 'path',
+    spinView = 'signal';
+  let angle = 28;
+  const number = (x, d = 2) => x.toFixed(d).replace(/^-/, '−');
+  const title = (x, y, text, fill = gray, size = 13, anchor = 'start') =>
+    '<text x="' +
+    x +
+    '" y="' +
+    y +
+    '" fill="' +
+    fill +
+    '" font-size="' +
+    size +
+    '" text-anchor="' +
+    anchor +
+    '">' +
+    text +
+    '</text>';
+  const line = (x1, y1, x2, y2, color, width = 1, dash = '') =>
+    '<line x1="' +
+    x1 +
+    '" x2="' +
+    x2 +
+    '" y1="' +
+    y1 +
+    '" y2="' +
+    y2 +
+    '" stroke="' +
+    color +
+    '" stroke-width="' +
+    width +
+    '" stroke-dasharray="' +
+    dash +
+    '"/>';
+  const dot = (x, y, c, r = 3) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
+  const svg = (w, h, label, content) =>
+    '<svg viewBox="0 0 ' +
+    w +
+    ' ' +
+    h +
+    '" role="img" aria-label="' +
+    label +
+    '">' +
+    content +
+    '</svg>';
+  const path = (points, color, stroke = 2) =>
+    '<polyline fill="none" stroke="' +
+    color +
+    '" stroke-width="' +
+    stroke +
+    '" stroke-linejoin="round" points="' +
+    points.map(([x, y]) => x.toFixed(3) + ',' + y.toFixed(3)).join(' ') +
+    '"/>';
+  function compare({ label, xs, ys, series, points, reference, mark }) {
+    const w = 740,
+      h = 225;
+    const x = (t) => 43 + (676 * (t - xs[0])) / (xs.at(-1) - xs[0]);
+    const y = (v) => 188 - (165 * (v - ys[0])) / (ys.at(-1) - ys[0]);
+    let out = '';
+    for (const k of ys)
+      out +=
+        line(43, y(k), 719, y(k), '#30333c') +
+        title(34, y(k) + 5, String(k).replace('-', '−'), gray, 13, 'end');
+    for (const k of xs) out += title(x(k), 212, String(k), gray, 13, 'middle');
+    if (reference !== undefined)
+      out += line(43, y(reference), 719, y(reference), '#9099aa', 1.2, '5 5');
+    for (const [rows, c] of series) {
+      const coords = rows.map(([u, v]) => [x(u), y(v)]);
+      out += path(coords, c);
+      if (points) for (const [a, b] of coords) out += dot(a, b, c, 2.9);
+    }
+    if (mark)
+      out +=
+        line(x(mark[0]), 20, x(mark[0]), 188, gray, 1, '3 4') +
+        dot(x(mark[0]), y(mark[1]), '#12151d', 7) +
+        dot(x(mark[0]), y(mark[1]), white, 4.4);
+    return svg(w, h, label, out);
+  }
+  const list = (a, b, n, f) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const x = a + (b - a) * (i / n);
+      return [x, f(x)];
+    });
+  const db = (t) => 10 * Math.log10(model.power(t));
+  const curve = list(0, 1, 260, db);
+  const selected = m.physical;
+  function drawBoard() {
+    // Parallel projection of two numerical masks in x, y, depth coordinates.
+    const r = (angle * Math.PI) / 180,
+      A = Math.cos(r),
+      B = Math.sin(r);
+    const project = (i, j, z) => [354 + 13 * (A * i + B * j), 107 + 6.05 * (B * i - A * j) - z];
+    const tile = (p, c, b) =>
+      '<polygon points="' +
+      p.map((v) => v.map((t) => t.toFixed(2)).join(',')).join(' ') +
+      '" fill="' +
+      c +
+      '" stroke="' +
+      b +
+      '" stroke-width=".48"/>';
+    const color = materialView === 'band' ? 1 : strength;
+    let drawing = '';
+    for (const x of [-10.5, 10.5])
+      for (const y of [-10.5, 10.5]) {
+        drawing += line(...project(x, y, 0), ...project(x, y, -116), '#425464', 0.8, '3 5');
+      }
+    const masks = [
+      [selected.pattern, -116],
+      [selected.layout, 0],
+    ];
+    for (const [grid, z] of masks) {
+      for (let i = 0; i < 21; i++)
+        for (let j = 0; j < 21; j++) {
+          const tilex = i - 10.5,
+            tiley = 9.5 - j;
+          const corners = [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ].map(([u, v]) => project(tilex + u, tiley + v, z));
+          const on = grid[j][i] === 'x';
+          const fill =
+            z === 0
+              ? on
+                ? copper
+                : i === 10 && j === 10
+                  ? '#fff'
+                  : '#121a23b0'
+              : on
+                ? 'rgb(' +
+                  [32 + 60 * color, 92 + 116 * color, 118 + 102 * color].map(Math.round).join(',') +
+                  ')'
+                : '#172736';
+          drawing += tile(corners, fill, on ? '#0d161e' : '#344659');
+        }
+    }
+    drawing += title(22, 50, 'Metal · 1802', copper, 16) + title(22, 72, 'Fixed layout', gray, 13);
+    drawing +=
+      title(565, 239, 'Substrate', cyan, 16) + title(565, 260, '96 edited columns', gray, 13);
+    el('materialBoard').innerHTML = svg(
+      740,
+      331,
+      'Fixed metal above selected dielectric columns',
+      drawing,
+    );
+  }
+  function material() {
+    const band = materialView === 'band';
+    el('pathControls').hidden = band;
+    el('bandControls').hidden = !band;
+    el('materialHeadline').textContent = band ? 'Checked sweep' : 'Projected reflection';
+    el('materialUnit').textContent = band
+      ? 'Reflection (dB) by frequency (GHz)'
+      : 'Reflection (dB) by edit strength';
+    el('materialBandLegend').hidden = !band;
+    for (const b of document.querySelectorAll('[data-material-view]'))
+      b.setAttribute('aria-pressed', String(b.dataset.materialView === materialView));
+    if (!band) {
+      el('materialPlot').innerHTML = compare({
+        label: 'Predicted reflection at 25.85693 GHz',
+        xs: [0, 0.2, 0.4, 0.6, 0.8, 1],
+        ys: [-20, -15, -10, -5, 0],
+        series: [[curve, cyan]],
+        mark: [strength, db(strength)],
+        reference: -10,
+      });
+      el('materialStrength').value = Math.round(strength * 4096);
+      el('strengthValue').textContent = number(strength, 6);
+      el('materialEps').textContent = number(
+        selected.start_eps + strength * (selected.end_eps - selected.start_eps),
+        5,
+      );
+      el('materialDB').textContent = number(db(strength)) + ' dB';
+      el('materialPower').textContent = number(100 * model.power(strength)) + '%';
+      el('editNotice').textContent =
+        strength === selected.strength
+          ? 'The full-field solve at this grid point returned ' +
+            number(m.edited.reflection_db, 4) +
+            ' dB.'
+          : strength === 0
+            ? 'The original full-field result was ' + number(m.baseline.reflection_db, 4) + ' dB.'
+            : 'This value comes from the reduced equations. Export the experiment for a full-field check.';
+    } else {
+      el('materialPlot').innerHTML = compare({
+        label: 'All 41 sampled frequencies before and after the selected edit',
+        xs: [25, 27, 29, 31, 33, 35],
+        ys: [-30, -25, -20, -15, -10, -5, 0],
+        series: [
+          [m.band.map((d) => [d[0], d[1]]), copper],
+          [m.band.map((d) => [d[0], d[2]]), cyan],
+        ],
+        points: true,
+        reference: -10,
+      });
+    }
+    drawBoard();
+  }
+  function chain(s) {
+    let out = '';
+    const x = (j) => 370 + j * 49;
+    const dim = '#47505c';
+    const switches = data.switches.world.switches;
+    const center = data.switches.world.event.world.probe.site;
+    for (let j = -7; j < 7; j++) out += line(x(j), 95, x(j + 1), 95, dim, 2);
+    for (const j of s.protected) out += dot(x(j), 95, '#20424c', 21);
+    for (let j = -7; j <= 7; j++) {
+      const on = s.protected.includes(j);
+      out += dot(x(j), 95, j === 0 ? white : on ? cyan : '#667381', j === 0 ? 10 : 7);
+      if (j % 2 === 0)
+        out += title(
+          x(j),
+          142,
+          j === 0 ? 'Probe' : (j > 0 ? '+' : '') + j,
+          on ? white : gray,
+          14,
+          'middle',
+        );
+    }
+    switches.forEach((sw, k) => {
+      const at = sw.site - center;
+      const on = !(code & (1 << k));
+      if (sw.term === 'ZZ') {
+        out += line(x(at) + 11, 95, x(at + 1) - 11, 95, on ? copper : '#11151c', 3);
+        if (!on) out += title(x(at) + 24.5, 101, '×', gray, 18, 'middle');
+      } else {
+        out += line(x(at), 61, x(at), 79, on ? copper : dim, 2.3);
+        out += title(x(at), 55, on ? 'X' : '×', on ? copper : gray, 14, 'middle');
+      }
+    });
+    out += title(
+      370,
+      190,
+      s.protected.length + ' protected sites  ·  first crossing only',
+      cyan,
+      15,
+      'middle',
+    );
+    el('spinChain').innerHTML = svg(
+      740,
+      214,
+      'Spin chain showing protected sites, active transverse fields and bonds',
+      out,
+    );
+  }
+  const signal = model.response(0);
+  const reps = data.switches.records;
+  const middle = (r) => (r.times[0] + r.times[1]) / 2;
+  const classes = reps
+    .map((r) => model.response(Number(r.code)))
+    .sort((a, b) => middle(a) - middle(b));
+  function quantum() {
+    const s = model.response(code);
+    const span = s.times[1] - s.times[0];
+    const groups = Array.from(model.lookup).filter((k) => k === s.index).length;
+    el('spinCode').value = code;
+    el('spinCross').textContent = number(middle(s), 8);
+    el('spinLimits').textContent =
+      '[' +
+      number(Math.floor(s.times[0] * 1e9) / 1e9, 9) +
+      ', ' +
+      number(Math.ceil(s.times[1] * 1e9) / 1e9, 9) +
+      ']';
+    el('spinCount').textContent = groups.toLocaleString('en-US');
+    el('spinWords').textContent = s.words.toLocaleString('en-US');
+    el('spinPrecision').textContent = (span * 1e9).toFixed(2) + ' × 10⁻⁹';
+    el('spinSteps').textContent = String(s.order);
+    for (const b of document.querySelectorAll('[data-spin-view]'))
+      b.setAttribute('aria-pressed', String(b.dataset.spinView === spinView));
+    for (const b of document.querySelectorAll('[data-switch-bit]')) {
+      const mask = 1 << Number(b.dataset.switchBit);
+      const enabled = !(code & mask);
+      b.setAttribute('aria-pressed', String(enabled));
+      b.classList.toggle('free-bit', !(s.fixed & mask));
+      b.title =
+        b.getAttribute('aria-label') +
+        (enabled ? ' · active' : ' · removed') +
+        (s.fixed & mask ? '' : ' · free in this class');
+    }
+    chain(s);
+    if (spinView === 'signal') {
+      const horizon = Math.min(signal.horizon, s.horizon);
+      const end = Math.floor(10 * horizon) / 10;
+      el('spinChartTitle').textContent = 'Autocorrelation by time';
+      el('spinLegend').hidden = false;
+      el('spinPlot').innerHTML = compare({
+        label: 'Signal at the probe, local threshold one half',
+        xs: [0, 0.2, 0.4, 0.6, 0.8, end],
+        ys: [0, 0.25, 0.5, 0.75, 1],
+        series: [
+          [list(0, end, 140, signal.at), copper],
+          [list(0, end, 140, s.at), cyan],
+        ],
+        reference: 0.5,
+        mark: [middle(s), 0.5],
+      });
+    } else {
+      el('spinLegend').hidden = true;
+      el('spinChartTitle').textContent = 'First crossing by class, ordered by time';
+      const row = classes.map((r, i) => [i + 1, middle(r)]);
+      const mark = row[classes.findIndex((r) => r.index === s.index)];
+      el('spinPlot').innerHTML = compare({
+        label: 'Crossing times for 49 disjoint classes',
+        xs: [1, 9, 17, 25, 33, 41, 49],
+        ys: [0.77, 0.78, 0.79, 0.8],
+        series: [[row, cyan]],
+        points: true,
+        mark,
+      });
+    }
+  }
+  function setup() {
+    const switchNames = [
+      '−2 / −1',
+      '−3 / −2',
+      '−4 / −3',
+      '−5 / −4',
+      '−1',
+      '−2',
+      '+1 / +2',
+      '+2 / +3',
+      '+3 / +4',
+      '+4 / +5',
+      '+1',
+      '+2',
+    ];
+    for (const [i, term] of data.switches.world.switches.entries()) {
+      const b = document.createElement('button');
+      b.dataset.switchBit = i;
+      b.textContent = switchNames[i];
+      b.setAttribute('aria-label', (term.term === 'ZZ' ? 'Bond ' : 'X field at ') + b.textContent);
+      b.onclick = () => {
+        code ^= 1 << i;
+        quantum();
+      };
+      el(term.term === 'ZZ' ? 'bondFlags' : 'fieldFlags').appendChild(b);
+    }
+    el('spinCode').onchange = (e) => {
+      const k = e.target.valueAsNumber;
+      if (Number.isInteger(k) && k >= 0 && k < 4096) code = k;
+      quantum();
+    };
+    el('spinEarliest').onclick = () => {
+      code = classes[0].code;
+      quantum();
+    };
+    el('spinLatest').onclick = () => {
+      code = classes.at(-1).code;
+      quantum();
+    };
+    el('spinDefault').onclick = () => {
+      code = 0;
+      quantum();
+    };
+    el('materialStrength').oninput = (e) => {
+      strength = e.target.valueAsNumber / 4096;
+      material();
+    };
+    el('materialPick').onclick = () => {
+      strength = selected.strength;
+      material();
+    };
+    el('materialReset').onclick = () => {
+      strength = 0;
+      material();
+    };
+    el('boardTurn').oninput = (e) => {
+      angle = e.target.valueAsNumber;
+      drawBoard();
+    };
+    for (const b of document.querySelectorAll('[data-material-view]'))
+      b.onclick = () => {
+        materialView = b.dataset.materialView;
+        material();
+      };
+    for (const b of document.querySelectorAll('[data-spin-view]'))
+      b.onclick = () => {
+        spinView = b.dataset.spinView;
+        quantum();
+      };
+  }
+  setup();
+  return {
+    material,
+    quantum,
+    exportView: (page) =>
+      page === 'material'
+        ? model.experiment(materialView === 'band' ? selected.strength : strength)
+        : model.crossing(code),
+  };
+}
+if (typeof module !== 'undefined') module.exports = { ExperimentModels, ExperimentPanels };

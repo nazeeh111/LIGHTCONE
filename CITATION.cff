@@ -4,7 +4,7 @@ title: "LIGHTCONE"
 type: software
 authors:
   - name: "LIGHTCONE project"
-version: "0.1.0"
+version: "0.2.0"
 repository-code: "https://github.com/nazeeh111/LIGHTCONE"
 license: AGPL-3.0-or-later
 keywords:

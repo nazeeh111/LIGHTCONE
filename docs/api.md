@@ -28,6 +28,9 @@ Every description below uses `"schema": "lightcone/1"` and a named law. Arrays a
 | [sine_diffusion](../examples/crystal.json) | Positive lengths and conductivities, cosine reaction, sine source and optional derivative direction | A value or derivative at rational fractions of the side lengths, including all omitted modes |
 | [wave](../examples/room.json) | Speed squared, damping, displacement, velocity, drives and nonlinear attachments | Maximum received sum of squares in a sweep, with a fresh trajectory comparison |
 | [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
+| [spin_chain](../examples/spin.json) | Translated Pauli terms and local coefficient replacements | Infinite-temperature correlation of one local Pauli probe over a finite time interval |
+| [spin_crossing](../examples/memory.json) | A spin chain, threshold and desired time width | First downward passage within a verified interval of strict decrease |
+| [spin_family](../examples/switches.json) | Binary changes to a spin-crossing experiment | All first crossings covered by a disjoint partition of switching patterns |
 | [patterned_substrate](../examples/patterned.json) | Frequency, mirrored mask and permittivities of vertical dielectric columns | Impedance, reflection, directivity, derivative of reflected power and full volume checks |
 | [substrate_antenna](../examples/antenna.json) | Saved or literal tile map, symmetric group toggles or [individual toggles](../examples/off-axis.json) | Reflection, impedance, directivity and field checks at selected frequencies |
 
@@ -69,6 +72,35 @@ for change in ("original", "edit", "derivative"):
 ```
 
 At the middle x-plane the even-x drive is invisible in the original problem. Amplifying it by a factor of 100 reuses the same point witness. Differentiating with respect to the odd harmonic breaks that invariance. The new program retains the even drive. See [the analysis](../papers/04-spectral.md).
+
+## Ask how long a spin remembers its initial direction
+
+The probe is a single Pauli X, Y or Z operator in an open chain. Site numbers run from zero to `sites - 1`. A key such as `YX` means Y on the left site and X on its right neighbor. Each integer coefficient is divided by twice the positive integer `scale`. A one-site term is repeated at all sites and a two-site term at every valid bond. An entry in `edits` replaces one coefficient at its left site. Each edit has `site`, `term` and `value`. Missing background terms are zero. Duplicate replacements are invalid.
+
+```python
+from fractions import Fraction
+from pathlib import Path
+import json
+from lightcone import SpinSession, first_crossing
+
+world = json.loads(Path("examples/spin.json").read_text())
+s = SpinSession()
+receipt = s.run(world)
+assert receipt["claim"]["status"] == "certified"
+print(s.response.at("3/2"))
+print(s.response.sample([0, 0.5, 1, 1.5, 2]))
+remote = dict(site=0, term="X", value=-51)
+print(s.run(dict(world, edits=[remote]))["steps"])
+question = json.loads(Path("examples/memory.json").read_text())
+answer = first_crossing(question)["claim"]
+print([float(Fraction(t)) for t in answer["interval"]])
+```
+
+`at` returns exact rational lower and upper bounds. `sample` returns approximate polynomial values for plotting. The compiled curve is defined on the interval from minus `horizon` to plus `horizon`. The scalar correlation is normalized by the Hilbert space dimension. `max_order` limits successive commutators to 30. `max_words` caps the intermediate dictionary at up to two million distinct keys. A failed expansion discards its unfinished layer. A reused prefix requires an unchanged action at every computed layer. See [the proof and limitations](../papers/07-spin.md).
+
+For `spin_crossing`, the inner tolerance controls correlation error up to the shorter certified horizon. The outer tolerance sets the allowed full width of the first time bracket. The returned `protected_sites` list means that changes acting **entirely outside** those sites preserve the reported bracket. Any interaction touching a protected site requires a new argument. In the lab, choose **Quantum** and select the bonds and fields. Turn an interaction off to set its bit in the displayed integer code. Export gives a self-contained witness for that selected member.
+
+For `spin_family`, switch zero is the least significant bit and applying a switch replaces the matching background coefficient. A record covers a code `c` exactly when `((c ^ representative) & fixed) == 0`. Each class has a checked first-crossing interval. The top-level interval encloses the union, so its width can exceed the tolerance for individual events. Exhausting `max_solves` returns unresolved.
 
 ## Tune a three-dimensional dielectric
 

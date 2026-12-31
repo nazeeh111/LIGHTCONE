@@ -7,3 +7,4 @@ lightcone/web/operator.js linguist-generated=true
 lightcone/web/spectra.js linguist-generated=true
 lightcone/web/bulk.js linguist-generated=true
 results/*.json linguist-generated=true
+lightcone/web/experiments-data.js linguist-generated=true

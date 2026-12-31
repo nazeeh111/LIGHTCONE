@@ -6,7 +6,7 @@ CPPFLAGS += -Iinclude
 CXXFLAGS ?= -O3
 NATIVE_FLAGS = $(CPPFLAGS) $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic -fPIC -pthread
 CHECK_FLAGS = $(NATIVE_FLAGS) -fno-fast-math -ffp-contract=off
-ENGINE = build/liblightcone.so build/relax.so build/wave.so
+ENGINE = build/liblightcone.so build/relax.so build/wave.so build/spin.so
 VERIFIERS = build/defect.so build/product.so
 ifeq ($(shell uname -s),Darwin)
 LIBS += -framework Accelerate
@@ -31,6 +31,9 @@ build/relax.so: src/relax.cpp include/lightcone/relax.hpp | build
 
 build/wave.so: src/wave.cpp include/lightcone/wave.hpp | build
 	$(CXX) $(NATIVE_FLAGS) -shared $< -o $@
+
+build/spin.so: src/spin.cpp include/lightcone/spin.hpp | build
+	$(CXX) $(CHECK_FLAGS) -shared $< -o $@
 
 build/defect.so: src/defect.cpp | build
 	$(CXX) $(CHECK_FLAGS) -shared $< -o $@
@@ -67,6 +70,8 @@ swift-test: build/swift-demo
 
 web-test:
 	node tests/lab-program.cjs
+	node tests/experiments.cjs
+	node tests/experiments.cjs --export | PYTHONPATH=. $(PYTHON) -B tests/check_experiments.py
 	node tests/browser-solver.cjs
 	node tests/cooling.cjs
 	node tests/cooling.cjs --export | PYTHONPATH=. $(PYTHON) -B tests/check_exports.py
