@@ -151,6 +151,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 10. [A frequency sweep that remembers where the material can change](papers/10-pencil.md)
 11. [Ten billion evaluations, or one continuous decision?](papers/11-surface.md)
 12. [How narrow a spectral line can a local calculation resolve?](papers/12-spectroscopy.md)
+13. [Before the field solve, how fragile is the winner?](papers/13-protocol.md)
 
 ## Scope and contributions
 

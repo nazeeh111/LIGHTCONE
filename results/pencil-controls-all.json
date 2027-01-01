@@ -1,0 +1,167 @@
+{
+  "schema": "lightcone.pencil-controls/1",
+  "binding": "92294736642394e85f77b998074492a94848efd2fdda163501523e1da240c831",
+  "grid": "all",
+  "withheld_frequencies": 0,
+  "withheld_at_target": 7,
+  "max_field_check": 1.7130254940948575e-09,
+  "trace_bytes": 1250592,
+  "full_field_bytes": 147205440,
+  "model_bytes": 69604,
+  "convergence": [
+    {
+      "rank": 2,
+      "condition_mass": 3.7198775792856575,
+      "target_ohm": 56.55398711303774,
+      "target_power": 0.24541167478808149
+    },
+    {
+      "rank": 3,
+      "condition_mass": 6.92727297035517,
+      "target_ohm": 58.87666887345821,
+      "target_power": 0.24858723655946385
+    },
+    {
+      "rank": 4,
+      "condition_mass": 22.52014706739058,
+      "target_ohm": 28.784796265554707,
+      "target_power": 0.09544389506914347
+    },
+    {
+      "rank": 5,
+      "condition_mass": 350.0249951108062,
+      "target_ohm": 14.619353546299292,
+      "target_power": 0.007576470311511929
+    },
+    {
+      "rank": 6,
+      "condition_mass": 882.768962305798,
+      "target_ohm": 3.435395622512937,
+      "target_power": 0.01721493552681591
+    },
+    {
+      "rank": 7,
+      "condition_mass": 2960.3388539515045,
+      "target_ohm": 1.2506455261115386,
+      "target_power": 0.006070220214486444
+    },
+    {
+      "rank": 8,
+      "condition_mass": 8767.040940823208,
+      "target_ohm": 1.0915610275182879,
+      "target_power": 0.005445914299465671
+    },
+    {
+      "rank": 9,
+      "condition_mass": 26941.415929632592,
+      "target_ohm": 0.06382476930171983,
+      "target_power": 3.179585271395613e-05
+    },
+    {
+      "rank": 10,
+      "condition_mass": 334594.4796677141,
+      "target_ohm": 0.07973180728048976,
+      "target_power": 8.215761164664936e-05
+    },
+    {
+      "rank": 11,
+      "condition_mass": 793656.7484086799,
+      "target_ohm": 0.15946116781857556,
+      "target_power": 0.000531301146782126
+    },
+    {
+      "rank": 12,
+      "condition_mass": 1827845.3091389905,
+      "target_ohm": 0.18729076512580767,
+      "target_power": 0.0009085946167780024
+    },
+    {
+      "rank": 13,
+      "condition_mass": 1547895.6964939076,
+      "target_ohm": 0.02941370669550977,
+      "target_power": 4.8022634735411796e-05
+    },
+    {
+      "rank": 14,
+      "condition_mass": 4854424.765873273,
+      "target_ohm": 0.027766930280704583,
+      "target_power": 0.00011515504257236797
+    },
+    {
+      "rank": 15,
+      "condition_mass": 88932605.83923385,
+      "target_ohm": 0.020999921105056756,
+      "target_power": 0.0001084521017075124
+    },
+    {
+      "rank": 16,
+      "condition_mass": 33561475.42418273,
+      "target_ohm": 0.00307093069093404,
+      "target_power": 1.536258151324521e-05
+    },
+    {
+      "rank": 17,
+      "condition_mass": 168530143.27066928,
+      "target_ohm": 0.0015864677733827511,
+      "target_power": 4.0015665599413275e-06
+    },
+    {
+      "rank": 18,
+      "condition_mass": 1063996991.4693942,
+      "target_ohm": 0.00018073685641962077,
+      "target_power": 2.3858477782301435e-07
+    },
+    {
+      "rank": 19,
+      "condition_mass": 2391058981.3545976,
+      "target_ohm": 0.00019418005209017797,
+      "target_power": 1.4729774988619937e-07
+    },
+    {
+      "rank": 20,
+      "condition_mass": 9400179393.666777,
+      "target_ohm": 0.00019717509098907623,
+      "target_power": 1.2226182027896826e-07
+    },
+    {
+      "rank": 21,
+      "condition_mass": 7915951869.935803,
+      "target_ohm": 0.0001909396672925968,
+      "target_power": 1.1162326957192548e-07
+    },
+    {
+      "rank": 22,
+      "condition_mass": 39199228865.90103,
+      "target_ohm": 5.242987102474739e-05,
+      "target_power": 1.3540828264213545e-07
+    },
+    {
+      "rank": 23,
+      "condition_mass": 28621208348.45228,
+      "target_ohm": 4.6466029117729236e-05,
+      "target_power": 1.4108916279731432e-07
+    },
+    {
+      "rank": 24,
+      "condition_mass": 71257251664.52136,
+      "target_ohm": 5.2542522610061115e-05,
+      "target_power": 1.6351815351756116e-07
+    }
+  ],
+  "training": {
+    "wall_s": 37935.42668483511,
+    "cpu_s": 1437.1001879999994,
+    "process_energy_j": 495.32683483,
+    "peak_bytes": 3460369432
+  },
+  "validation": {
+    "rss_peak_bytes": 100220928,
+    "footprint_peak_bytes": 78103080,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.009139581,
+    "wall_s": 0.0148656250021304,
+    "cpu_s": 0.012556000000000012
+  }
+}

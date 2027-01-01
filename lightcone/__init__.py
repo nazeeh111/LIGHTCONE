@@ -4,7 +4,9 @@ from .antenna import Board
 from .asymmetric import SharedBoard
 from .band import band_design
 from .box import Box, Compiler
+from .columns import ColumnModel, search_columns
 from .compile import Archive, SplitCompiler
+from .decision import compare_reflection
 from .dielectric import MaterialPath, compile_material, material_sequence, patterned_world, screen
 from .family import CompiledFamily, Family
 from .frequency import FrequencyModel, antenna_model, predicted_reflection
@@ -31,6 +33,7 @@ __all__ = [
     "Archive",
     "Board",
     "Box",
+    "ColumnModel",
     "CompiledFamily",
     "Compiler",
     "CosineSurface",
@@ -63,6 +66,7 @@ __all__ = [
     "antenna_model",
     "band_design",
     "bilinear_power",
+    "compare_reflection",
     "compile_family",
     "compile_inverse",
     "compile_material",
@@ -80,6 +84,7 @@ __all__ = [
     "run",
     "screen",
     "search",
+    "search_columns",
     "solve_inverse",
     "solve_lattice",
     "solve_spectral",
