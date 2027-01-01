@@ -1,0 +1,33 @@
+{
+  "interpolation": {
+    "rss_peak_bytes": 83689472,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 6.862495,
+    "wall_s": 784.7102872910327,
+    "cpu_s": 15.539845000000001
+  },
+  "transformation": {
+    "rss_peak_bytes": 83689472,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.842588953,
+    "wall_s": 100.50378425000235,
+    "cpu_s": 2.3035469999999982
+  },
+  "compression": {
+    "rss_peak_bytes": 83689472,
+    "footprint_peak_bytes": 82035216,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 1.072780935,
+    "wall_s": 139.48481987498235,
+    "cpu_s": 2.815742
+  },
+  "checked_proposals": 2113
+}

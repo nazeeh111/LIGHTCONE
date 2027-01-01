@@ -2,6 +2,7 @@
 
 from .antenna import Board
 from .asymmetric import SharedBoard
+from .band import band_design
 from .box import Box, Compiler
 from .compile import Archive, SplitCompiler
 from .dielectric import MaterialPath, compile_material, material_sequence, patterned_world, screen
@@ -10,6 +11,7 @@ from .frequency import FrequencyModel, antenna_model, predicted_reflection
 from .heat import Heat
 from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
+from .pencil import PortBuilder, PortPencil
 from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
 from .robust import bilinear_power, robust_design, robust_edit
@@ -18,6 +20,7 @@ from .spectral import SineLaw, SpectralSession, solve_spectral
 from .spin import SpinResponse, SpinSession, first_crossing, solve_spin
 from .spin_family import solve_spin_family
 from .stream import compile_family, family_plan
+from .surface import CosineSurface, PowerSurface
 from .volume import VolumeResult, VolumeSolver
 from .wave import WaveWorld
 
@@ -28,6 +31,7 @@ __all__ = [
     "Box",
     "CompiledFamily",
     "Compiler",
+    "CosineSurface",
     "Curve",
     "Experiment",
     "Family",
@@ -39,6 +43,9 @@ __all__ = [
     "LinearWorld",
     "MaterialPath",
     "Pivots",
+    "PortBuilder",
+    "PortPencil",
+    "PowerSurface",
     "Response",
     "SharedBoard",
     "SineLaw",
@@ -50,6 +57,7 @@ __all__ = [
     "VolumeSolver",
     "WaveWorld",
     "antenna_model",
+    "band_design",
     "bilinear_power",
     "compile_family",
     "compile_inverse",

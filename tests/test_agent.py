@@ -85,3 +85,24 @@ def test_robust_query_is_bound_to_an_installed_pair():
     assert abs(rows[0]["result"]["nominal_eps"] - 2.83930249) < 1e-7
     assert rows[4]["result"]["tolerance_eps"] == 0.05
     assert run([req])[0]["ok"] is False
+
+
+def test_agents_can_retarget_spectra_without_changing_a_study():
+    requests = [
+        dict(op="sweep", ghz=30, strength=0.25),
+        dict(op="sweep", frequencies=501, edits=251),
+        dict(op="sweep", edits=1),
+        dict(op="sweep", ghz=31),
+        dict(op="sweep", ghz=True, strength=0.2),
+        dict(op="sweep", grid="all"),
+        dict(op="sweep", frequencies=65537),
+        dict(op="band-design", allowance="1/25", samples=121),
+    ]
+    replies = run(requests, "--surfaces", "results/surface.json")
+    assert [r["ok"] for r in replies] == [True, True, False, False, False, False, False, True]
+    first = replies[0]["result"]
+    assert first["status"] == "estimate" and 0 < first["power"] < 0.2
+    assert replies[1]["result"]["pairs"] == 501 * 251
+    last = replies[-1]["result"]
+    assert last["status"] == "estimate" and last["bindings"] == {"nominal": first["binding"]}
+    assert 0.318 < last["nominal_strength"] < 0.320

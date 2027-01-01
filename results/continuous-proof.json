@@ -1,0 +1,42 @@
+{
+  "schema": "lightcone.band-proof/1",
+  "scope": "stored reciprocal projections only",
+  "bindings": {
+    "nominal": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988"
+  },
+  "request": {
+    "band_ghz": [
+      "25",
+      "35"
+    ],
+    "center": "251919711/781250000",
+    "allowance": "0",
+    "lower": "5688981/100000000",
+    "upper": "2844493/50000000",
+    "witnesses": [
+      {
+        "grid": "nominal",
+        "ghz": "25",
+        "sign": 1,
+        "offset_magnitude": "0"
+      },
+      {
+        "grid": "nominal",
+        "ghz": "3102247217/100000000",
+        "sign": 1,
+        "offset_magnitude": "0"
+      },
+      {
+        "grid": "nominal",
+        "ghz": "52407787/2000000",
+        "sign": 1,
+        "offset_magnitude": "0"
+      }
+    ]
+  },
+  "rectangles": {
+    "nominal": 1
+  },
+  "lower_coverage_leaves": 22,
+  "optimality_gap_below": "1/20000000"
+}

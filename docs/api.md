@@ -173,6 +173,55 @@ print([plan(world)["grid"]["electric_components"] for world in choice["experimen
 
 For a persistent agent, run `./lc agent --material-pair results/material.json results/refined.json`. Send `{"op":"robust","allowance":"1/25"}` and try a different allowance on the next line. The file pair stays fixed for that process. Proposals never start an expensive field solve. Use `run` with a returned world to check its center. Additional endpoint or interior checks are separate experiments.
 
+## Query a continuous frequency band
+
+The source after 0.2.0 includes two compressed surfaces for the same port. Use [the smaller cosine form](../results/cosine.json) to estimate power, change the frequency grid, or keep one peak per row via the C++ kernel. Its strength coordinate changes relative permittivity linearly from 3.5 to 1 in the marked columns of [this substrate](../examples/patterned.json). The band is 25–35 GHz.
+
+```sh
+./lc sweep results/cosine.json --ghz 27.125 --strength 0.3
+./lc sweep results/cosine.json --frequencies 1025 --edits 1025
+./lc sweep results/cosine.json --stream --frequencies 4097 --edits 4097
+./lc band-design results/cosine.json --allowance 1/25 -o build/choice.json
+python3 tools/verify_band.py build/choice.json --models results/pencil.json --save build/decision.json
+```
+
+Ordinary sweeps return a sampled minimax summary. The native `--stream` option keeps only a peak and a frequency index per edit, with up to 1,048,576 values per axis. Time still grows with the number of pairs. The last two commands propose a continuous decision and independently check it against the original matrix model. Use a fresh destination for a proof. An allowance of 0 asks for the nominal solution. At 1/25, the material is uncertain by ±0.1 in relative permittivity. A different allowance can expose other adverse frequencies. A failed proof leaves the proposal unresolved.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from lightcone import PowerSurface, PortPencil, band_design
+
+def load(name):
+    return json.loads(Path(f"results/{name}.json").read_text())
+
+s = PowerSurface.read(load("cosine"))
+p = PortPencil.read(load("pencil")["model"])
+f = np.linspace(25, 35, 501)
+t = np.linspace(0, 1, 257)
+table = s.sweep(f, t)                 # 257 settings by 501 frequencies
+worst, positions = s.peaks(f, t)      # C++ reduction with no full table
+assert np.allclose(worst, table.max(axis=1))
+power, df, dt = s.power(27.125, 0.3, slopes=True)
+z, dz_df, dz_dt = p.impedance(27.125, 0.3, slopes=True)
+candidate = band_design([s], "1/25")
+```
+
+The frequency derivatives are per GHz and material derivatives per unit strength. A derivative has no uniform error guarantee here. `PowerSurface.read` accepts either the integer cosine ratio or the rank-20 representation. Both implement `power`, `sweep` and `observation`. The cosine representation additionally implements `peaks`. [The C++ interface](../include/lightcone/spectrum.hpp) and [C ABI](../include/lightcone/c_api.h) expect each axis normalized to the unit interval. [The Swift example](../examples/native.swift) demonstrates the same interface. Direct C callers should discard the output buffers on a nonzero return.
+
+`./lc agent --surfaces results/cosine.json` accepts line-delimited requests such as these.
+
+```jsonl
+{"op":"sweep","ghz":27.125,"strength":0.3}
+{"op":"sweep","frequencies":4097,"edits":4097,"stream":true}
+{"op":"band-design","allowance":"1/25"}
+```
+
+Estimates carry the binding of the training study. This identifies which study to replay. It does not establish that the factor arrays are accurate. The verifier checks the arrays themselves. When comparing several mesh projections, supply one surface per distinct grid on a common band for the **same experiment**. Use the bound studies and common question with the independent checker to enforce that last condition. Mixing arbitrary input files at the proposal stage has no physical interpretation.
+
+To compile a new model, create `PortBuilder(box, metal_mask, end_cells)`, then call `add(ghz, strength)` at distinct, separated frequencies. Each call returns the fresh field. Release it before starting the next sample. Retrieve the projection with `finish()`. This builder uses a fixed rectangular grid with two lateral mirrors, positive real nondispersive media, a fixed conductor mask, the existing driven port and a single edit direction. The [study runner](../tools/pencil_study.py) shows how to retain only the affected edge samples for recovery. Changing the geometry, mesh, material endpoints, port or physics requires recompiling the affected model.
+
 ## Estimate one material coefficient
 
 Use [the inverse example](../examples/identify.json) on main. Its nested `world` specifies a fixed continuous diffusion problem. Add `t` times the product of cosines with the spatial frequencies in `harmonic`. The unknown `t` runs from minus `half_range` to plus `half_range`. Its background value can already be present in the fixed world. The output measures the change from that value.

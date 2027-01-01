@@ -116,7 +116,31 @@ def parser():
     )
     cmd.add_argument("file")
     cmd.add_argument("measurements", type=Path)
+    cmd = subs.add_parser(
+        "sweep", help="evaluate a continuous compressed frequency and material model"
+    )
+    cmd.add_argument("surface", type=Path)
+    cmd.add_argument("--ghz", type=float, help="single evaluation frequency in GHz")
+    cmd.add_argument("--strength", type=float, help="single material setting")
+    cmd.add_argument("--frequencies", type=int)
+    cmd.add_argument("--edits", type=int)
+    cmd.add_argument(
+        "--stream",
+        action="store_true",
+        help="retain only worst cases using the native cosine kernel",
+    )
+    _options(cmd)
+    cmd = subs.add_parser(
+        "band-design", help="propose a common material for a frequency band with bounded error"
+    )
+    cmd.add_argument("surfaces", nargs="+", type=Path)
+    cmd.add_argument("--allowance", required=True)
+    cmd.add_argument("--samples", type=int, default=1001)
+    _options(cmd)
     cmd = subs.add_parser("agent", help="read and write one JSON object per line")
+    cmd.add_argument(
+        "--surfaces", type=Path, nargs="+", help="preload frequency and material surfaces"
+    )
     cmd.add_argument(
         "--material-pair",
         type=Path,
@@ -164,11 +188,16 @@ def doctor():
     )
 
 
-def agent(archive, family_path=None, material_pair=None):
+def agent(archive, family_path=None, material_pair=None, surfaces=None):
     from .family import CompiledFamily
     from .frequency import antenna_model, predicted_reflection
 
     session = Laboratory(archive)
+    from .surface import PowerSurface
+
+    spectra = [PowerSurface.read(_load(p)) for p in surfaces or []]
+    if len({v.grid for v in spectra}) != len(spectra):
+        raise ValueError("select one surface per grid")
     pair = [_load(p) for p in material_pair] if material_pair else None
     family = CompiledFamily(family_path) if family_path else None
     model = None
@@ -188,6 +217,8 @@ def agent(archive, family_path=None, material_pair=None):
                 "optimize": {"weight", "target", "ceiling_db", "adaptive"},
                 "discover": {"world", "radius"},
                 "robust": {"allowance", "points"},
+                "sweep": {"grid", "ghz", "strength", "frequencies", "edits", "stream"},
+                "band-design": {"allowance", "samples"},
             }
             if op not in expected or set(request) - {"op"} - expected[op]:
                 raise ValueError("unknown operation or argument")
@@ -209,6 +240,23 @@ def agent(archive, family_path=None, material_pair=None):
                 )
             elif op == "optimize":
                 result = family.optimize(**{k: v for k, v in request.items() if k != "op"})
+            elif op in ("sweep", "band-design"):
+                from .band import band_design
+
+                if not spectra:
+                    raise ValueError("start lc agent with --surfaces PATH")
+                if op == "band-design":
+                    result = band_design(
+                        spectra, request["allowance"], samples=request.get("samples", 1001)
+                    )
+                else:
+                    name = request.get("grid", spectra[0].grid)
+                    item = next((q for q in spectra if q.grid == name), None)
+                    if item is None:
+                        raise ValueError("unavailable grid")
+                    result = item.observation(
+                        **{k: v for k, v in request.items() if k not in ("op", "grid")}
+                    )
             elif op == "robust":
                 from .robust import robust_design
 
@@ -317,6 +365,21 @@ def execute(a):
                 f"{m['ghz']:g} GHz, gap {m['max_error']:.3g}", file=sys.stderr, flush=True
             ),
         )
+    if a.command in ("sweep", "band-design"):
+        from .band import band_design
+        from .surface import PowerSurface
+
+        if a.command == "sweep":
+            return PowerSurface.read(_load(a.surface)).observation(
+                ghz=a.ghz,
+                strength=a.strength,
+                frequencies=a.frequencies,
+                edits=a.edits,
+                stream=a.stream,
+            )
+        return band_design(
+            [PowerSurface.read(_load(p)) for p in a.surfaces], a.allowance, samples=a.samples
+        )
     if a.command == "robust":
         from .robust import robust_design
 
@@ -375,7 +438,7 @@ def execute(a):
             counters=meter.read(),
         )
     if a.command == "agent":
-        agent(a.archive, a.family, a.material_pair)
+        agent(a.archive, a.family, a.material_pair, a.surfaces)
     if a.command == "lab":
         from .lab import serve
 

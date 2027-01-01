@@ -4,6 +4,22 @@ const { ExperimentModels, ExperimentPanels } = require('../lightcone/web/experim
 const source = fs.readFileSync('lightcone/web/experiments-data.js', 'utf8').trim();
 const data = JSON.parse(source.slice(source.indexOf('=') + 1, -1));
 const model = ExperimentModels(data);
+const surface = model.spectrum();
+assert.deepEqual(data.material.spectra.nominal, JSON.parse(fs.readFileSync('results/cosine.json')));
+const controls = JSON.parse(fs.readFileSync('results/band-fields.json'));
+for (const row of controls.rows) {
+  const [a, b = 1] = row.strength.split('/').map(Number);
+  const q = surface.project(row.ghz)(a / b);
+  assert(Math.abs(q - row.pencil_power) < 1e-9);
+  assert(Math.abs(q - row.power) < 1e-7);
+}
+if (data.material.spectra.all)
+  assert.deepEqual(
+    data.material.spectra.all,
+    JSON.parse(fs.readFileSync('results/cosine-all.json')),
+  );
+for (const g of [24, Infinity, NaN, '27']) assert.throws(() => surface.project(g));
+for (const t of [-0.1, 1.01, NaN, '0.2']) assert.throws(() => surface.project(28)(t));
 const material = JSON.parse(fs.readFileSync('results/material.json'));
 const proof = JSON.parse(fs.readFileSync('results/switches-proof.json'));
 assert.deepEqual(data.switches, proof);
@@ -64,6 +80,7 @@ function control() {
   const tags = {};
   const item = {
     dataset: {},
+    style: {},
     children: [],
     textContent: '',
     innerHTML: '',
@@ -101,6 +118,27 @@ global.document = {
     return control();
   },
 };
+const pixels = elements.get('surfacePixels'),
+  wrap = elements.get('surfaceWrap');
+pixels.width = 641;
+pixels.height = 251;
+let image;
+pixels.getContext = (kind) => {
+  assert.equal(kind, '2d');
+  return {
+    createImageData(w, h) {
+      return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
+    },
+    putImageData(v) {
+      image = v;
+    },
+  };
+};
+wrap.getBoundingClientRect = () => ({ top: 10, left: 20, width: 700, height: 280 });
+wrap.setPointerCapture = (id) => {
+  wrap.pointer = id;
+};
+wrap.hasPointerCapture = (id) => wrap.pointer === id;
 const panels = ExperimentPanels(data);
 panels.material();
 assert.equal(elements.get('materialDB').textContent, '−16.23 dB');
@@ -112,6 +150,42 @@ buttons.find((b) => b.dataset.materialView === 'band').onclick();
 assert.equal(panels.exportView('material').strength, 1302 / 4096);
 assert.equal(elements.get('materialPlot').innerHTML.match(/<circle/g).length, 82);
 assert.equal(elements.get('materialBoard').innerHTML.match(/<polygon/g).length, 882);
+buttons.find((b) => b.dataset.materialView === 'map').onclick();
+assert.equal(elements.get('mapView').hidden, false);
+assert.equal(elements.get('materialBoard').hidden, true);
+assert.equal(image.data.length, 641 * 251 * 4);
+assert(image.data.every((v, i) => i % 4 !== 3 || v === 255));
+assert(new Set(image.data).size > 170);
+assert.equal(panels.exportView('material').grid, 'nominal');
+wrap.onpointerdown({ clientX: 370, clientY: 150, pointerId: 2 });
+let point = panels.exportView('material');
+assert.equal(point.ghz, 30);
+assert.equal(point.strength, 0.5);
+assert.equal(elements.get('surfaceMarker').style.left, '50%');
+assert.equal(elements.get('surfaceMarker').style.top, '50%');
+wrap.onpointermove({ clientX: 750, clientY: -50, pointerId: 2 });
+assert.equal(panels.exportView('material').ghz, 35);
+assert.equal(panels.exportView('material').strength, 0);
+elements.get('mapGHz').oninput({ target: { valueAsNumber: 27.4 } });
+elements.get('mapEps').oninput({ target: { valueAsNumber: 2.75 } });
+point = panels.exportView('material');
+assert.equal(point.ghz, 27.4);
+assert.equal(point.strength, 0.3);
+elements.get('mapOptimum').onclick();
+assert.equal(panels.exportView('material').strength, 0.3190514534);
+assert.match(elements.get('mapFinding').textContent, /proof/);
+elements.get('mapReset').onclick();
+assert.equal(elements.get('mapReflection').textContent, '−5.94 dB');
+elements.get('mapWorst').onclick();
+assert(Math.abs(panels.exportView('material').ghz - 25.85693) < 0.01);
+if (data.material.spectra.all) {
+  elements.get('fineMesh').onclick();
+  assert.equal(panels.exportView('material').grid, 'all');
+  elements.get('referenceMesh').onclick();
+}
+buttons.find((b) => b.dataset.materialView === 'path').onclick();
+assert.equal(elements.get('mapView').hidden, true);
+assert.equal(panels.exportView('material').strength, 0.5);
 panels.quantum();
 assert.equal(elements.get('spinWords').textContent, '471');
 elements.get('spinCode').onchange({ target: { valueAsNumber: 2315 } });

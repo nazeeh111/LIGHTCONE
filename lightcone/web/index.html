@@ -300,10 +300,40 @@ sheet(0)</textarea>
             <div class="switch" aria-label="Material analysis">
               <button data-material-view="path" aria-pressed="true">Material path</button>
               <button data-material-view="band" aria-pressed="false">Full sweep</button>
+              <button data-material-view="map" aria-pressed="false">Band map</button>
             </div>
           </div>
           <div id="materialBoard" class="layer-diagram"></div>
-          <label class="rotation"
+          <div id="mapView" hidden>
+            <div class="map-header">
+              <span>Relative permittivity</span>
+              <span class="map-scale">−30 <i aria-hidden="true"></i> −5 dB</span>
+            </div>
+            <div class="map-body">
+              <div class="map-y" aria-hidden="true">
+                <span>3.5</span><span>3.0</span><span>2.5</span><span>2.0</span><span>1.5</span
+                ><span>1.0</span>
+              </div>
+              <div class="surface-wrap" id="surfaceWrap">
+                <canvas
+                  id="surfacePixels"
+                  width="641"
+                  height="251"
+                  role="img"
+                  aria-label="Projected reflection over frequency and relative permittivity. Use the sliders to read a point."
+                ></canvas>
+                <span id="surfaceMarker" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="map-x" aria-hidden="true">
+              <span>25</span><span>27</span><span>29</span><span>31</span><span>33</span
+              ><span>35</span>
+            </div>
+            <div class="map-caption">
+              <span>Frequency (GHz)</span><span>Warm colors reflect more power</span>
+            </div>
+          </div>
+          <label class="rotation" id="boardRotation"
             >Rotate
             <input
               type="range"
@@ -347,6 +377,42 @@ sheet(0)</textarea>
               The line evaluates the rank-12 bilinear projection. Export the current material and
               run <code>./lc run lightcone-material.json</code> to check it against the full
               equations.
+            </p>
+          </div>
+          <div id="mapControls" hidden>
+            <p class="explain">
+              Choose a point in the map or use the sliders. The curve follows the selected material
+              across the band.
+            </p>
+            <div id="spectrumMeshes" class="experiment-actions" hidden>
+              <button id="referenceMesh" class="text-button" aria-pressed="true">Reference</button>
+              <button id="fineMesh" class="text-button" aria-pressed="false">
+                All axes refined
+              </button>
+            </div>
+            <div class="hero-measure">
+              <strong id="mapReflection"></strong><span>projected</span>
+            </div>
+            <div class="stat"><span>Reflected power</span><strong id="mapPower"></strong></div>
+            <label class="slider-heading" for="mapGHz"
+              >Frequency <output id="mapFLabel" for="mapGHz"></output
+            ></label>
+            <input id="mapGHz" type="range" min="25" max="35" step="any" />
+            <div class="axis-caps"><span>25 GHz</span><span>35 GHz</span></div>
+            <label class="slider-heading" for="mapEps"
+              >Relative permittivity <output id="mapELabel" for="mapEps"></output
+            ></label>
+            <input id="mapEps" type="range" min="1" max="3.5" step="any" />
+            <div class="axis-caps"><span>Air · 1</span><span>Original · 3.5</span></div>
+            <div class="experiment-actions">
+              <button id="mapReset" class="text-button">Original</button>
+              <button id="mapOptimum" class="text-button">Band design</button>
+              <button id="mapWorst" class="button">Find peak</button>
+            </div>
+            <p class="explain inset" id="mapFinding" aria-live="polite"></p>
+            <p class="explain">
+              This map estimates the reduced model. Export a point to check it with a new field
+              solve.
             </p>
           </div>
           <div id="bandControls" hidden>

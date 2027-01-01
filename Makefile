@@ -16,14 +16,14 @@ else
 RPATH = -Wl,-rpath,'$$ORIGIN'
 endif
 
-.PHONY: all engine test native-test swift-test web-test proofs check wheel lab sdist
+.PHONY: all engine test native-test swift-test web-test proofs check wheel lab sdist check-spectra
 all: engine $(VERIFIERS)
 engine: $(ENGINE)
 
 build:
 	mkdir -p build
 
-build/liblightcone.so: src/pivots.cpp include/lightcone/pivots.hpp include/lightcone/family.hpp include/lightcone/c_api.h | build
+build/liblightcone.so: src/pivots.cpp include/lightcone/pivots.hpp include/lightcone/family.hpp include/lightcone/spectrum.hpp include/lightcone/c_api.h | build
 	$(CXX) $(NATIVE_FLAGS) -shared $< -o $@ $(LIBS)
 
 build/relax.so: src/relax.cpp include/lightcone/relax.hpp | build
@@ -58,7 +58,7 @@ build/native: examples/native.cpp include/lightcone/pivots.hpp include/lightcone
 build/abi: tests/abi.c build/liblightcone.so
 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra $< build/liblightcone.so $(RPATH) -lm -o $@
 
-build/swift-demo: examples/native.swift include/lightcone/module.modulemap build/liblightcone.so
+build/swift-demo: examples/native.swift include/lightcone/c_api.h include/lightcone/module.modulemap build/liblightcone.so
 	$(SWIFTC) -module-cache-path build/SwiftModules -Iinclude/lightcone $< build/liblightcone.so -o $@
 
 native-test: build/native build/abi
@@ -82,6 +82,9 @@ test: all
 
 proofs:
 	sh proofs/check.sh
+
+check-spectra:
+	$(PYTHON) -B tools/audit_spectra.py
 
 check: native-test test web-test proofs
 

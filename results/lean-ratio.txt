@@ -1,0 +1,3 @@
+'Lightcone.Ratio.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Ratio.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Ratio.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]

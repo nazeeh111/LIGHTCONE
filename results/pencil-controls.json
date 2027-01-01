@@ -1,0 +1,282 @@
+{
+  "schema": "lightcone.pencil-controls/1",
+  "binding": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988",
+  "grid": "nominal",
+  "withheld_frequencies": 41,
+  "withheld_at_target": 7,
+  "max_field_check": 1.8533691948533898e-10,
+  "trace_bytes": 284480,
+  "full_field_bytes": 58625600,
+  "model_bytes": 69746,
+  "convergence": [
+    {
+      "rank": 2,
+      "condition_mass": 3.699149347832621,
+      "target_ohm": 58.89217267152893,
+      "target_power": 0.2449903477053403,
+      "edited_max_db": 33.30348529841611,
+      "edited_worst_ghz": 27.25,
+      "edited_rms_db": 8.870951234543801,
+      "edited_ohm": 37.423183472599874,
+      "original_max_db": 17.172078828241283
+    },
+    {
+      "rank": 3,
+      "condition_mass": 5.75653772134587,
+      "target_ohm": 61.932093418835215,
+      "target_power": 0.24508018877966256,
+      "edited_max_db": 25.027135694824324,
+      "edited_worst_ghz": 27.25,
+      "edited_rms_db": 8.359453598422398,
+      "edited_ohm": 49.894498697720714,
+      "original_max_db": 17.13631301002863
+    },
+    {
+      "rank": 4,
+      "condition_mass": 11.808502542556775,
+      "target_ohm": 23.466709902593504,
+      "target_power": 0.1345139941576795,
+      "edited_max_db": 15.817473809224268,
+      "edited_worst_ghz": 33.0,
+      "edited_rms_db": 5.073648218448764,
+      "edited_ohm": 34.7531518462019,
+      "original_max_db": 17.807223947654958
+    },
+    {
+      "rank": 5,
+      "condition_mass": 212.60098715392738,
+      "target_ohm": 15.440427658145282,
+      "target_power": 0.05476682419895357,
+      "edited_max_db": 0.4201392806085611,
+      "edited_worst_ghz": 27.75,
+      "edited_rms_db": 0.16131455373633735,
+      "edited_ohm": 1.3509829171520764,
+      "original_max_db": 2.786928623194777
+    },
+    {
+      "rank": 6,
+      "condition_mass": 696.3577030456106,
+      "target_ohm": 2.7039664241281387,
+      "target_power": 0.017711848760323112,
+      "edited_max_db": 0.5448681359678709,
+      "edited_worst_ghz": 33.0,
+      "edited_rms_db": 0.1458817827076278,
+      "edited_ohm": 1.138972719890005,
+      "original_max_db": 1.1160001811790643
+    },
+    {
+      "rank": 7,
+      "condition_mass": 11263.694255276698,
+      "target_ohm": 1.2014172001432322,
+      "target_power": 0.006792548835937218,
+      "edited_max_db": 0.40834516445840663,
+      "edited_worst_ghz": 33.0,
+      "edited_rms_db": 0.10582212796359827,
+      "edited_ohm": 0.5054988877824308,
+      "original_max_db": 1.0591291220491197
+    },
+    {
+      "rank": 8,
+      "condition_mass": 4620.614727023951,
+      "target_ohm": 1.1176511016751811,
+      "target_power": 0.00584276504813841,
+      "edited_max_db": 0.17028451887482277,
+      "edited_worst_ghz": 28.75,
+      "edited_rms_db": 0.0506787002542634,
+      "edited_ohm": 0.6623195323635755,
+      "original_max_db": 2.0386380427039246
+    },
+    {
+      "rank": 9,
+      "condition_mass": 46192.626333963264,
+      "target_ohm": 0.12098404212535968,
+      "target_power": 0.0005008615456362775,
+      "edited_max_db": 0.17395261791507366,
+      "edited_worst_ghz": 28.75,
+      "edited_rms_db": 0.04825385183737254,
+      "edited_ohm": 0.1607468458349631,
+      "original_max_db": 1.1103715517898323
+    },
+    {
+      "rank": 10,
+      "condition_mass": 213334.35919090704,
+      "target_ohm": 0.1291968983418249,
+      "target_power": 0.0005670492194972954,
+      "edited_max_db": 0.038605992759833896,
+      "edited_worst_ghz": 29.25,
+      "edited_rms_db": 0.011516972010344918,
+      "edited_ohm": 0.05094279480905349,
+      "original_max_db": 0.6123220335365076
+    },
+    {
+      "rank": 11,
+      "condition_mass": 1103377.8704799889,
+      "target_ohm": 0.28935912276976783,
+      "target_power": 0.0015334745470016453,
+      "edited_max_db": 0.030726123105488057,
+      "edited_worst_ghz": 28.25,
+      "edited_rms_db": 0.011533341487286781,
+      "edited_ohm": 0.05559251454439097,
+      "original_max_db": 0.4755693810191737
+    },
+    {
+      "rank": 12,
+      "condition_mass": 1288598.5629155785,
+      "target_ohm": 0.34629395923819467,
+      "target_power": 0.0023292570168151894,
+      "edited_max_db": 0.02947623098045682,
+      "edited_worst_ghz": 28.25,
+      "edited_rms_db": 0.010839695648759244,
+      "edited_ohm": 0.0545918007619289,
+      "original_max_db": 0.07188576013943404
+    },
+    {
+      "rank": 13,
+      "condition_mass": 1422638.9043470428,
+      "target_ohm": 0.01937062736709706,
+      "target_power": 9.408189953991064e-05,
+      "edited_max_db": 0.0025913958923808877,
+      "edited_worst_ghz": 32.75,
+      "edited_rms_db": 0.0007917021843330125,
+      "edited_ohm": 0.004356445762464573,
+      "original_max_db": 0.026793036022191075
+    },
+    {
+      "rank": 14,
+      "condition_mass": 3855668.642315192,
+      "target_ohm": 0.025349014354918317,
+      "target_power": 0.00017096008891109848,
+      "edited_max_db": 0.00032367919924425337,
+      "edited_worst_ghz": 34.75,
+      "edited_rms_db": 9.984789627491104e-05,
+      "edited_ohm": 0.0007769568585854552,
+      "original_max_db": 0.02822481533033283
+    },
+    {
+      "rank": 15,
+      "condition_mass": 44642889.42152617,
+      "target_ohm": 0.02418754126177794,
+      "target_power": 0.00014365664483123597,
+      "edited_max_db": 0.00023252294284148434,
+      "edited_worst_ghz": 34.5,
+      "edited_rms_db": 6.752225767299601e-05,
+      "edited_ohm": 0.0005160222584499013,
+      "original_max_db": 0.025394849963767285
+    },
+    {
+      "rank": 16,
+      "condition_mass": 30650926.690599974,
+      "target_ohm": 0.002113501417603396,
+      "target_power": 1.2550404760724998e-05,
+      "edited_max_db": 0.00023653399101419836,
+      "edited_worst_ghz": 33.75,
+      "edited_rms_db": 7.734415479274261e-05,
+      "edited_ohm": 0.0003278637080937292,
+      "original_max_db": 0.012484473568353138
+    },
+    {
+      "rank": 17,
+      "condition_mass": 188202029.97582707,
+      "target_ohm": 0.0026469108623561337,
+      "target_power": 1.1086709502339254e-05,
+      "edited_max_db": 0.0003494614728865031,
+      "edited_worst_ghz": 34.25,
+      "edited_rms_db": 0.00010449728239865651,
+      "edited_ohm": 0.0006546846062342573,
+      "original_max_db": 0.010099315159799005
+    },
+    {
+      "rank": 18,
+      "condition_mass": 297464851.590426,
+      "target_ohm": 9.651215946583814e-05,
+      "target_power": 2.2615817091287127e-07,
+      "edited_max_db": 0.00019709794785072177,
+      "edited_worst_ghz": 34.0,
+      "edited_rms_db": 5.718072515949332e-05,
+      "edited_ohm": 0.0004767677415799569,
+      "original_max_db": 0.016521469254168863
+    },
+    {
+      "rank": 19,
+      "condition_mass": 2719280782.556427,
+      "target_ohm": 0.0001272760516805273,
+      "target_power": 4.4546994421024166e-07,
+      "edited_max_db": 0.0001742032312215258,
+      "edited_worst_ghz": 33.75,
+      "edited_rms_db": 4.8960604591460526e-05,
+      "edited_ohm": 0.0004189965102005731,
+      "original_max_db": 0.016754383147628005
+    },
+    {
+      "rank": 20,
+      "condition_mass": 1563283166.2416644,
+      "target_ohm": 0.00011583834352310971,
+      "target_power": 3.6930054420070135e-07,
+      "edited_max_db": 8.259940280552769e-05,
+      "edited_worst_ghz": 33.5,
+      "edited_rms_db": 2.873538124663786e-05,
+      "edited_ohm": 0.000367494010755859,
+      "original_max_db": 0.016190996207885888
+    },
+    {
+      "rank": 21,
+      "condition_mass": 13244012377.89162,
+      "target_ohm": 0.00012983748107887262,
+      "target_power": 4.25135941228838e-07,
+      "edited_max_db": 8.250416537691763e-05,
+      "edited_worst_ghz": 33.5,
+      "edited_rms_db": 2.8399914424071477e-05,
+      "edited_ohm": 0.00036863109993837297,
+      "original_max_db": 0.016228979372918673
+    },
+    {
+      "rank": 22,
+      "condition_mass": 25551650776.782864,
+      "target_ohm": 3.423544377585391e-05,
+      "target_power": 5.689407683862058e-08,
+      "edited_max_db": 7.459238245388633e-05,
+      "edited_worst_ghz": 33.75,
+      "edited_rms_db": 2.2056821372839166e-05,
+      "edited_ohm": 0.00035305583742340814,
+      "original_max_db": 0.016113748821705798
+    },
+    {
+      "rank": 23,
+      "condition_mass": 26484620503.11953,
+      "target_ohm": 3.5038900948317075e-05,
+      "target_power": 6.136020597180547e-08,
+      "edited_max_db": 3.203951381536285e-05,
+      "edited_worst_ghz": 34.0,
+      "edited_rms_db": 9.129422819076946e-06,
+      "edited_ohm": 0.00014905127636725794,
+      "original_max_db": 0.013439981246758492
+    },
+    {
+      "rank": 24,
+      "condition_mass": 83985347801.13467,
+      "target_ohm": 3.564803326753797e-05,
+      "target_power": 9.422970836947542e-08,
+      "edited_max_db": 1.3357429367033546e-06,
+      "edited_worst_ghz": 34.75,
+      "edited_rms_db": 2.834173821500315e-07,
+      "edited_ohm": 2.9615585863816845e-06,
+      "original_max_db": 0.0011431612507806221
+    }
+  ],
+  "training": {
+    "wall_s": 3818.2154652087484,
+    "cpu_s": 138.27689899999996,
+    "process_energy_j": 44.144411281,
+    "peak_bytes": 654033952
+  },
+  "validation": {
+    "rss_peak_bytes": 79904768,
+    "footprint_peak_bytes": 81379880,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.022100642,
+    "wall_s": 2.5972310000215657,
+    "cpu_s": 0.05353500000000011
+  }
+}

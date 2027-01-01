@@ -1,5 +1,6 @@
 #include "lightcone/pivots.hpp"
 #include "lightcone/c_api.h"
+#include "lightcone/spectrum.hpp"
 #include <string>
 using namespace lightcone;
 namespace {
@@ -57,4 +58,19 @@ extern "C" int lc_plan(int n,const void *matrix,const unsigned *controls,int bit
 
 extern "C" int lc_family(int n,const void *matrix,const unsigned *controls,int bits,void *out) {
     return lc_plan(n,matrix,controls,bits,nullptr,out);
+}
+
+extern "C" int lc_spectral_peaks(int ny,int nx,const double *p,const double *d,
+                                 int ng,const double *x,int nt,const double *y,
+                                 double *values,int *indices) {
+    try {
+        if (!p || !d || !x || !y || !values || !indices || ny<1 || ny>65 ||
+            nx<1 || nx>129 || ng<1 || ng>1048576 || nt<1 || nt>1048576)
+            throw std::invalid_argument("invalid spectral arguments");
+        const auto entries=std::size_t(nx)*ny;
+        const CosineResponse curve(ny,nx,{p,entries},{d,entries});
+        const auto g=std::size_t(ng), t=std::size_t(nt);
+        curve.peaks({x,g},{y,t},{values,t},{indices,t});
+        return 0;
+    } catch (const std::exception& e) { error=e.what(); return 1; }
 }

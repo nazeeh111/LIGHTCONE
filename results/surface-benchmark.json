@@ -1,0 +1,257 @@
+{
+  "schema": "lightcone.surface-benchmark/1",
+  "binding": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988",
+  "surface_sha256": "4681b2675b209e426ae5b5c2bc93702b96ef976b02cb287f9baaf8d8e4d6eec0",
+  "platform": "arm64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "frequencies": 1025,
+  "strengths": 1025,
+  "pairs": 1050625,
+  "repetitions": 5,
+  "degree": 40,
+  "acceptance_power": 1e-08,
+  "reference_count": 2050,
+  "direct_cost": {
+    "rss_peak_bytes": 107397120,
+    "footprint_peak_bytes": 117719616,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.025155375,
+    "wall_s": 2.7464691249770112,
+    "cpu_s": 0.04854700000000012
+  },
+  "exact_count": 31,
+  "max_interval_width": 1.653851e-09,
+  "exact_query_cost": {
+    "rss_peak_bytes": 107397120,
+    "footprint_peak_bytes": 117719616,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.0230891,
+    "wall_s": 2.8134685839759186,
+    "cpu_s": 0.051900999999999975
+  },
+  "methods": {
+    "surface": {
+      "times": [
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.005635334,
+          "wall_s": 0.1561225830228068,
+          "cpu_s": 0.014253999999999767
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.004982211,
+          "wall_s": 0.642063916020561,
+          "cpu_s": 0.013834000000000124
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.003709848,
+          "wall_s": 0.04884270898764953,
+          "cpu_s": 0.006407000000000274
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.005575856,
+          "wall_s": 0.01659091596957296,
+          "cpu_s": 0.009256999999999849
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.004575396,
+          "wall_s": 0.6399709589895792,
+          "cpu_s": 0.012025000000000396
+        }
+      ],
+      "max_against_pencil": 1.2429274276470892e-10,
+      "max_against_surface": 0.0,
+      "maximum_power": 0.25474053645056294,
+      "location": [
+        25.859375,
+        0.0
+      ],
+      "matched": true,
+      "median": {
+        "wall_s": 0.1561225830228068,
+        "cpu_s": 0.012025000000000396
+      }
+    },
+    "modes": {
+      "times": [
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.139646959,
+          "wall_s": 14.538302333967295,
+          "cpu_s": 0.27048400000000017
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.143891075,
+          "wall_s": 14.446307124977466,
+          "cpu_s": 0.2727789999999999
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.150843721,
+          "wall_s": 15.980932583974209,
+          "cpu_s": 0.2661579999999999
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.131517804,
+          "wall_s": 14.444099875050597,
+          "cpu_s": 0.2583680000000008
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.140326793,
+          "wall_s": 13.471470583986957,
+          "cpu_s": 0.25142300000000084
+        }
+      ],
+      "setup": {
+        "rss_peak_bytes": 107397120,
+        "footprint_peak_bytes": 109871656,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.376946803,
+        "wall_s": 36.86207904102048,
+        "cpu_s": 0.6684559999999999
+      },
+      "max_against_pencil": 1.1471398830842361e-10,
+      "max_against_surface": 2.632784407152755e-10,
+      "maximum_power": 0.2547405365822921,
+      "location": [
+        25.859375,
+        0.0
+      ],
+      "matched": true,
+      "median": {
+        "wall_s": 14.446307124977466,
+        "cpu_s": 0.2661579999999999
+      }
+    },
+    "chebyshev": {
+      "times": [
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.002957834047265351,
+          "cpu_s": 0.0029569999999994323
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.0015843749861232936,
+          "cpu_s": 0.0015849999999995035
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.000543987,
+          "wall_s": 0.013033915951382369,
+          "cpu_s": 0.0023919999999995056
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.00047546,
+          "wall_s": 0.0028477089945226908,
+          "cpu_s": 0.002546999999999855
+        },
+        {
+          "rss_peak_bytes": 107397120,
+          "footprint_peak_bytes": 117719616,
+          "host_ram_bytes": 34359738368,
+          "cpus": 10,
+          "thermal": 0,
+          "process_energy_j": 0.0,
+          "wall_s": 0.0021037919796071947,
+          "cpu_s": 0.002104000000000106
+        }
+      ],
+      "setup": {
+        "rss_peak_bytes": 107397120,
+        "footprint_peak_bytes": 109871656,
+        "host_ram_bytes": 34359738368,
+        "cpus": 10,
+        "thermal": 0,
+        "process_energy_j": 0.368133127,
+        "wall_s": 33.14615241700085,
+        "cpu_s": 0.6768749999999999
+      },
+      "max_against_pencil": 1.6200697079042994e-06,
+      "max_against_surface": 1.6875763872645222e-06,
+      "maximum_power": 0.25474053678846187,
+      "location": [
+        25.859375,
+        0.0
+      ],
+      "matched": false,
+      "median": {
+        "wall_s": 0.0028477089945226908,
+        "cpu_s": 0.0023919999999995056
+      }
+    }
+  }
+}

@@ -105,6 +105,18 @@ python3 tools/verify.py results/switches-proof.json --world examples/switches.js
 
 The last experiment covers 4,096 switch settings with 49 independently checked classes. [Every fresh solve](results/spin-controls.json) produced the same bracket as its class. A connected-component and reflection baseline required 171 solves and took 125.39 seconds, compared with 40.13 seconds for the classes. Independent replay is a separate cost.
 
+## Explore an entire band from a 9.8 KB file
+
+On main after 0.2.0, open **Materials → Band map**. Move over the material and frequency map, select a point, then export it for a fresh field solve. With the native engine built, try the same model from a terminal.
+
+```sh
+./lc sweep results/cosine.json --ghz 27.125 --strength 0.3
+./lc sweep results/cosine.json --frequencies 4097 --edits 4097 --stream
+python3 tools/audit_spectra.py
+```
+
+A [24-solve compilation](papers/10-pencil.md) retains field data only on the edges affected by an edit, plus port readings and mass overlaps. The resulting [9,794-byte model](results/cosine.json) answered **10,000,200,001 projected queries** in one native scan at 80.9 MB peak process footprint. [A separate continuous proof](papers/11-surface.md) found a tighter answer between samples. The guaranteed compression error is below 8.25 × 10⁻¹⁰ of incident power relative to the stored projection. Error against the full field depends on the design and resolution.
+
 ## How precise does the material need to be?
 
 On the source branch after 0.2.0, two meshes give different answers for the same antenna. Set a power ceiling and ask what range of materials can meet it on both reduced models. This calculation needs only Python.
@@ -134,6 +146,8 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 7. [What must be fixed to predict when a quantum spin loses memory?](papers/07-spin.md)
 8. [How much of a dielectric improvement survives a finer grid?](papers/08-grid.md)
 9. [Choosing a dielectric when the grids disagree](papers/09-robust.md)
+10. [A frequency sweep that remembers where the material can change](papers/10-pencil.md)
+11. [Ten billion evaluations, or one continuous decision?](papers/11-surface.md)
 
 ## Scope and contributions
 

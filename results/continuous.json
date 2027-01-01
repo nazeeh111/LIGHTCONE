@@ -1,0 +1,68 @@
+{
+  "status": "estimate",
+  "schema": "lightcone.band-design/1",
+  "bindings": {
+    "nominal": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988"
+  },
+  "request": {
+    "band_ghz": [
+      "25",
+      "35"
+    ],
+    "center": "251919711/781250000",
+    "allowance": "0",
+    "lower": "5688981/100000000",
+    "upper": "2844493/50000000",
+    "witnesses": [
+      {
+        "grid": "nominal",
+        "ghz": "25",
+        "sign": 1,
+        "offset_magnitude": "0"
+      },
+      {
+        "grid": "nominal",
+        "ghz": "3102247217/100000000",
+        "sign": 1,
+        "offset_magnitude": "0"
+      },
+      {
+        "grid": "nominal",
+        "ghz": "52407787/2000000",
+        "sign": 1,
+        "offset_magnitude": "0"
+      }
+    ]
+  },
+  "worst_estimate": 0.05688983541354203,
+  "nominal_strength": 0.32245723008,
+  "grid_samples": 1001,
+  "counterexamples": [
+    {
+      "center": "8/125",
+      "prior_worst": 0.053560377734529284,
+      "new_worst": 0.19707641844221782
+    }
+  ],
+  "interior_peaks": 1,
+  "proposal_cost": {
+    "rss_peak_bytes": 100810752,
+    "footprint_peak_bytes": 95076880,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.179026637,
+    "wall_s": 19.110046833986416,
+    "cpu_s": 0.377437
+  },
+  "verification_cost": {
+    "rss_peak_bytes": 100810752,
+    "footprint_peak_bytes": 95076880,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 6.978761728,
+    "wall_s": 1027.377640458988,
+    "cpu_s": 18.166297
+  }
+}

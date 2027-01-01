@@ -50,6 +50,22 @@ The first checker matches the question, material masks, grids and stored project
 
 The Lean build separately checks the rational sign implication and closed-interval coverage for the converted data, including both endpoints. A damaged leading coefficient must fail. Neither the conversion from the physical problem nor the continuum electromagnetic field is verified by Lean. The [tolerance study](../papers/09-robust.md) identifies those boundaries. The exact polynomial calculation treats the binary64 coefficients as inputs, independent of how accurately they represent the field.
 
+## Check a spectrum without trusting the optimizer
+
+```sh
+python3 tools/audit_spectra.py
+python3 tools/verify_band.py results/band-proof.json --models results/pencil.json
+python3 tools/verify_surface.py results/pencil.json results/cosine.json --point 25 0 --point 30.8652093 0.2790514534
+```
+
+The first command is an aggregate replay. The others select individual claims. Given the stored matrices, the exact routines reconstruct an integer rational transfer and test a continuous frequency and material domain. The material setting is an absolute fraction from the starting dielectric toward air. `--point` accepts ordinary decimals or rational strings. The output encloses the projected power for those rational inputs. Only after a successful check can the displayed uniform bound be used for the exact compressed expression. A plotted double-precision value is still an estimate.
+
+For an edited output, pass the changed study, the new surface and the intended question together. The checker needs both the study identity and the recomputed error bound. The compressed model on its own cannot validate its source. The [Lean result](../proofs/Ratio.lean) proves rational implications for the perturbation of a ratio, a series norm and extrema. The conversion into polynomial coefficients and from a field solve to a reciprocal pencil, as well as the C++, Python, JavaScript and GPU runtimes, remain outside that proof.
+
+The ten-billion-pair scan produces a sampled maximum per material and publishes 14 row witnesses. The aggregate checker establishes those maxima on the exact integer cosine quotient and proves the global sampled winner on the projection by charging both sides of the compression allowance. Only a fresh run compares the floating outputs for every reported location. The performance counters are observations, with internal plausibility checks only. An independent continuous minimax proof covers the coefficient model. It cannot upgrade sampled errors against the real-space field calculation to uniform bounds.
+
+For a rapid standalone check of a decision on the cosine quotient run `python3 tools/replay_cosine.py results/band-proof.json results/cosine.json`. Append `--models results/pencil.json` to check the source binding, independently establish the error allowance and recover the decision on the stored matrix projection.
+
 ## Check an inverse decision
 
 ```sh

@@ -99,7 +99,98 @@ function ExperimentModels(data) {
       },
     };
   }
-  return { power, experiment, crossing, response, real, lookup };
+  // Clenshaw recurrence on [-1,1]. The two coefficient tables have
+  // the same omitted power of two. It cancels in their ratio.
+  function spectrum(grid = 'nominal') {
+    const source = material.spectra[grid];
+    if (
+      !source ||
+      source.schema !== 'lightcone.cosine-surface/1' ||
+      source.grid !== grid ||
+      source.band_ghz.join(',') !== '25,35'
+    )
+      throw Error('Unknown spectrum');
+    const { p, d } = source.factors;
+    if (
+      !p.length ||
+      p.length !== d.length ||
+      !p[0].length ||
+      p.length > 65 ||
+      p[0].length > 129 ||
+      [...p, ...d].some((row) => row.length !== p[0].length || !row.every(Number.isSafeInteger))
+    )
+      throw Error('Invalid spectrum');
+    function evaluate(c, x) {
+      let a = 0,
+        b = 0;
+      for (let k = c.length - 1; k >= 1; k--) {
+        const next = 2 * x * a - b + c[k];
+        b = a;
+        a = next;
+      }
+      return x * a - b + c[0];
+    }
+    function project(g) {
+      if (!Number.isFinite(g) || g < 25 || g > 35) throw RangeError('Frequency outside 25–35 GHz');
+      const x = (g - 30) / 5,
+        left = p.map((row) => evaluate(row, x)),
+        right = d.map((row) => evaluate(row, x));
+      return function (t) {
+        if (!Number.isFinite(t) || t < 0 || t > 1) throw RangeError('Strength outside [0,1]');
+        const y = 2 * t - 1,
+          denominator = evaluate(right, y),
+          ratio = evaluate(left, y) / denominator;
+        if (!(denominator > 0) || !Number.isFinite(ratio)) throw Error('Unresolved reflection');
+        return ratio;
+      };
+    }
+    const decibels = (p) => 10 * Math.log10(Math.max(1e-10, p));
+    function sweep(n) {
+      if (!Number.isInteger(n) || n < 2 || n > 4097) throw RangeError('Invalid frequency count');
+      const axis = Array.from({ length: n }, (_, i) => 25 + (10 * i) / (n - 1));
+      const nodes = axis.map(project);
+      return {
+        slice(t) {
+          return nodes.map((f, i) => [axis[i], decibels(f(t))]);
+        },
+        raster(buffer, h) {
+          if (!Number.isInteger(h) || h < 2 || buffer.length !== n * h * 4)
+            throw RangeError('Incorrect image dimensions');
+          const stops = [
+            [19, 25, 50],
+            [41, 55, 121],
+            [19, 121, 148],
+            [85, 200, 197],
+            [235, 164, 88],
+            [237, 96, 80],
+          ];
+          for (let j = 0; j < h; j++) {
+            const t = j / (h - 1);
+            for (let i = 0; i < n; i++) {
+              const v = Math.max(0, Math.min(5, (decibels(nodes[i](t)) + 30) / 5));
+              const k = Math.min(4, Math.floor(v)),
+                w = v - k,
+                a = 4 * (j * n + i);
+              for (let q = 0; q < 3; q++)
+                buffer[a + q] = Math.round(stops[k][q] * (1 - w) + stops[k + 1][q] * w);
+              buffer[a + 3] = 255;
+            }
+          }
+        },
+      };
+    }
+    return {
+      grid,
+      project,
+      sweep,
+      decibels,
+      experiment(g, t) {
+        project(g)(t);
+        return { ...experiment(t), ghz: g, grid };
+      },
+    };
+  }
+  return { power, experiment, crossing, response, real, lookup, spectrum };
 }
 
 function ExperimentPanels(data) {
@@ -260,17 +351,109 @@ function ExperimentPanels(data) {
       drawing,
     );
   }
+  let spectrumGrid = 'nominal',
+    mapStrength = selected.strength,
+    mapGHz = selected.ghz;
+  let axis, chart, plotStrength;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  function showSpectrum() {
+    const pixels = el('surfacePixels'),
+      wrap = el('surfaceWrap');
+    if (!chart || chart.grid !== spectrumGrid) {
+      chart = model.spectrum(spectrumGrid);
+      axis = chart.sweep(pixels.width);
+      const context = pixels.getContext('2d');
+      if (!context) throw Error('Canvas unavailable');
+      const raster = context.createImageData(pixels.width, pixels.height);
+      axis.raster(raster.data, pixels.height);
+      context.putImageData(raster, 0, 0);
+      plotStrength = null;
+    }
+    if (plotStrength !== mapStrength) {
+      plotStrength = mapStrength;
+      showSpectrum.curve = axis.slice(mapStrength);
+    }
+    const current = chart.project(mapGHz)(mapStrength);
+    const value = chart.decibels(current);
+    const eps = 3.5 - 2.5 * mapStrength;
+    const peak = showSpectrum.curve.reduce((a, b) => (a[1] >= b[1] ? a : b));
+    el('mapReflection').textContent = number(value) + ' dB';
+    el('mapPower').textContent = number(100 * current, 4) + '%';
+    el('mapFLabel').textContent = number(mapGHz, 5) + ' GHz';
+    el('mapELabel').textContent = number(eps, 5);
+    el('mapGHz').value = mapGHz;
+    el('mapEps').value = eps;
+    el('surfaceMarker').style.left = (mapGHz - 25) * 10 + '%';
+    el('surfaceMarker').style.top = mapStrength * 100 + '%';
+    el('spectrumMeshes').hidden = !m.spectra.all;
+    el('referenceMesh').setAttribute('aria-pressed', String(spectrumGrid === 'nominal'));
+    el('fineMesh').setAttribute('aria-pressed', String(spectrumGrid === 'all'));
+    el('mapFinding').textContent =
+      'Highest reflection in ' +
+      pixels.width +
+      ' samples is ' +
+      number(peak[1]) +
+      ' dB at ' +
+      number(peak[0], 3) +
+      ' GHz. ' +
+      (spectrumGrid === 'nominal' && mapStrength === model.real(m.band_proof.request.center)
+        ? 'The separate band proof covers this reference design with ±0.1 variation in relative permittivity.'
+        : 'A new field solve checks one point.');
+    const floor = Math.max(
+      -100,
+      Math.min(-30, Math.floor(Math.min(...showSpectrum.curve.map((v) => v[1]), value) / 10) * 10),
+    );
+    const ys = Array.from({ length: 1 - floor / 10 }, (_, i) => floor + i * 10);
+    el('materialPlot').innerHTML = compare({
+      label: 'Predicted reflection along the highlighted material slice',
+      xs: [25, 27, 29, 31, 33, 35],
+      ys,
+      series: [[showSpectrum.curve, cyan]],
+      reference: -10,
+      mark: [mapGHz, value],
+    });
+    el('mapWorst').onclick = () => {
+      mapGHz = peak[0];
+      showSpectrum();
+    };
+    function point(event) {
+      const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      mapStrength = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+      mapGHz = 25 + 10 * clamp((event.clientX - rect.left) / rect.width, 0, 1);
+      showSpectrum();
+    }
+    wrap.onpointerdown = (event) => {
+      wrap.setPointerCapture(event.pointerId);
+      point(event);
+    };
+    wrap.onpointermove = (event) => {
+      if (wrap.hasPointerCapture(event.pointerId)) point(event);
+    };
+  }
   function material() {
-    const band = materialView === 'band';
-    el('pathControls').hidden = band;
+    const band = materialView === 'band',
+      map = materialView === 'map';
+    el('mapView').hidden = !map;
+    el('mapControls').hidden = !map;
+    el('materialBoard').hidden = map;
+    el('boardRotation').hidden = map;
+    el('pathControls').hidden = band || map;
     el('bandControls').hidden = !band;
-    el('materialHeadline').textContent = band ? 'Checked sweep' : 'Projected reflection';
-    el('materialUnit').textContent = band
-      ? 'Reflection (dB) by frequency (GHz)'
-      : 'Reflection (dB) by edit strength';
+    el('materialHeadline').textContent = map
+      ? 'Frequency and material'
+      : band
+        ? 'Checked sweep'
+        : 'Projected reflection';
+    el('materialUnit').textContent = map
+      ? 'Reflection (dB) at selected material · GHz'
+      : band
+        ? 'Reflection (dB) by frequency (GHz)'
+        : 'Reflection (dB) by edit strength';
     el('materialBandLegend').hidden = !band;
     for (const b of document.querySelectorAll('[data-material-view]'))
       b.setAttribute('aria-pressed', String(b.dataset.materialView === materialView));
+    if (map) return showSpectrum();
     if (!band) {
       el('materialPlot').innerHTML = compare({
         label: 'Predicted reflection at 25.85693 GHz',
@@ -479,6 +662,34 @@ function ExperimentPanels(data) {
       strength = 0;
       material();
     };
+    el('mapGHz').oninput = (e) => {
+      mapGHz = clamp(e.target.valueAsNumber, 25, 35);
+      showSpectrum();
+    };
+    el('mapEps').oninput = (e) => {
+      mapStrength = clamp((3.5 - e.target.valueAsNumber) / 2.5, 0, 1);
+      showSpectrum();
+    };
+    el('mapReset').onclick = () => {
+      mapStrength = 0;
+      mapGHz = selected.ghz;
+      showSpectrum();
+    };
+    el('mapOptimum').onclick = () => {
+      mapStrength = model.real(m.band_proof.request.center);
+      mapGHz = model.real(m.band_proof.request.witnesses[0].ghz);
+      showSpectrum();
+    };
+    el('referenceMesh').onclick = () => {
+      spectrumGrid = 'nominal';
+      showSpectrum();
+    };
+    el('fineMesh').onclick = () => {
+      if (m.spectra.all) {
+        spectrumGrid = 'all';
+        showSpectrum();
+      }
+    };
     el('boardTurn').oninput = (e) => {
       angle = e.target.valueAsNumber;
       drawBoard();
@@ -500,7 +711,9 @@ function ExperimentPanels(data) {
     quantum,
     exportView: (page) =>
       page === 'material'
-        ? model.experiment(materialView === 'band' ? selected.strength : strength)
+        ? materialView === 'map'
+          ? chart.experiment(mapGHz, mapStrength)
+          : model.experiment(materialView === 'band' ? selected.strength : strength)
         : model.crossing(code),
   };
 }

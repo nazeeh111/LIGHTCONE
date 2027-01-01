@@ -219,6 +219,36 @@ python3 tools/verify_tolerance.py --refined build/fine.json --power 1/20 59/1000
 
 With an intact basis and decision record, the same runner reloads completed measurements before continuing and checks them against the inputs. An interrupted basis expansion cannot be recovered from its diagnostic summary. Choose a fresh output for that basis. The separate `make proofs` target converts the checked-in polynomial signs into Lean tables in `build/proofs` and requires a corrupted record to fail.
 
+## Continuous band and compressed surfaces
+
+Start with a build of the native engine and a source checkout after 0.2.0. The [frequency study](../papers/10-pencil.md) and [compression study](../papers/11-surface.md) use layout 1802. The compact replay is `python3 tools/audit_spectra.py`. It needs no external packages or saved field arrays. It reuses determinant interpolation for the identical stored system inside one process. On a heavily shared machine the proof can still take minutes.
+
+For a new run, use an unused output directory. The first command after directory creation performs 24 fresh three-dimensional field solves. It saves edge vectors for restart. Use the same cache if continuing an interruption. The other commands operate on small arrays or independently checked observations.
+
+```sh
+mkdir -p build/sweep
+python -m tools.pencil_study --count 24 --output build/sweep/pencil.json --cache build/sweep/traces
+python -m tools.pencil_controls build/sweep/pencil.json --save build/sweep/controls.json
+python -m tools.compile_surface build/sweep/pencil.json build/sweep/surface.json --cost build/sweep/cost.json
+python -m tools.compile_surface build/sweep/pencil.json build/sweep/cosine.json --basis cosine --cost build/sweep/cost-cosine.json
+python3 tools/verify_surface.py build/sweep/pencil.json build/sweep/cosine.json --point 30.8652093 0.2790514534
+python -m tools.band_study --pair build/sweep/pencil.json build/sweep/surface.json --design build/sweep/design.json --proof build/sweep/proof.json
+python -m tools.band_controls build/sweep/pencil.json build/sweep/surface.json build/sweep/proof.json build/sweep/fields.json
+python -m tools.band_study --pair build/sweep/pencil.json build/sweep/cosine.json --allowance 0 --places 8 --design build/sweep/ideal.json --proof build/sweep/ideal-proof.json
+```
+
+A new training run can differ in numerical rounding and timing. Keep the resulting inputs, surface and verification data together. The machine-independent replay uses the checked-in coefficients exactly. The diagnostic node costs include time counters, so an otherwise numerically identical study can also have a different binding. The training cache is dispensable once the projection has been checked and no further samples are planned.
+
+For the post-training benchmarks use the following commands. The final command takes the long route and scans over ten billion projected pairs. Use `--count 4097` for a smaller check. All commands refuse to replace a completed benchmark path.
+
+```sh
+python -m tools.surface_bench results/pencil.json results/surface.json --degree 40 --save build/fixed40.json
+python -m tools.surface_bench results/pencil.json results/surface.json --degree 96 --save build/fixed96.json
+python -m tools.retarget results/pencil.json results/surface.json --save build/five-grids.json
+python -m tools.retarget results/pencil.json results/surface.json --cosine results/cosine.json --save build/six-grids.json
+python -m tools.peak_study results/pencil.json results/cosine.json --count 100001 --save build/peaks.json
+```
+
 ## Other tests and examples
 
 ```sh

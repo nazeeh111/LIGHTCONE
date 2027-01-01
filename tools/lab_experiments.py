@@ -25,6 +25,30 @@ def tables():
         or physical["layout"] != model["tiles"]
     ):
         raise ArithmeticError("incompatible material records")
+    from tools.verify_robust import digest
+
+    spectra = {}
+    for grid, suffix in [("nominal", ""), ("all", "-all")]:
+        name = Path(f"results/cosine{suffix}.json")
+        if grid == "all" and not name.exists():
+            continue
+        chart = load(name)
+        pencil = load(f"results/pencil{suffix}.json")
+        keys = ("question", "grid", "grid_parameters", "nodes", "model")
+        if (
+            pencil["question"] != physical
+            or pencil["grid"] != chart["grid"]
+            or grid != chart["grid"]
+            or not pencil["complete"]
+            or chart["schema"] != "lightcone.cosine-surface/1"
+            or chart["binding"] != pencil["binding"]
+            or chart["binding"] != digest({key: pencil[key] for key in keys})
+        ):
+            raise ValueError("incompatible joint model")
+        spectra[grid] = chart
+    band_proof = load("results/band-proof.json")
+    if band_proof["bindings"]["nominal"] != spectra["nominal"]["binding"]:
+        raise ValueError("wrong broadband proof")
     switches = load("results/switches-proof.json")
     verify_family(load("examples/switches.json"), switches)
     first = load("results/first-crossing.json")
@@ -34,6 +58,8 @@ def tables():
     return dict(
         material=dict(
             physical=physical,
+            spectra=spectra,
+            band_proof=band_proof,
             projection=optimum,
             baseline=model["baseline"],
             edited=model["checks"][0]["metrics"],

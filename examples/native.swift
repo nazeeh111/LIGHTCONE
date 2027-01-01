@@ -34,3 +34,16 @@ func experiment() {
 }
 
 experiment()
+
+// P = 4 + X + 2Y, D = 10 with X and Y shifted from [0,1] to [-1,1].
+let coefficients: [Double] = [4, 1, 2, 0]
+let denominator: [Double] = [10, 0, 0, 0]
+let x: [Double] = [0, 0.25, 1, 0.75]
+let y: [Double] = [0, 0.5, 1]
+var powers = [Double](repeating: 0, count: y.count)
+var positions = [Int32](repeating: -1, count: y.count)
+let result = lc_spectral_peaks(2, 2, coefficients, denominator, Int32(x.count), x,
+                                Int32(y.count), y, &powers, &positions)
+precondition(result == 0 && positions == [2, 2, 2])
+precondition(powers == [0.3, 0.5, 0.7])
+print("Worst reflected power in the example", powers)
