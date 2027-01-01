@@ -9,11 +9,13 @@ import numpy as np
 from .antenna import FREQUENCIES, Board
 from .compile import Archive
 from .inverse import InverseSession
+from .linewidth import resolve_linewidth
 from .meter import Meter
 from .ports import LinearWorld
 from .spectral import SpectralSession
 from .spin import SpinSession, first_crossing
 from .spin_family import solve_spin_family
+from .spin_spectrum import Spectroscopy
 from .thermal import read_patch, solve_heat
 from .validate import full_check
 from .wave import WaveWorld
@@ -22,6 +24,14 @@ LAWS = {
     "spin_family": (
         "first Pauli correlation threshold across binary Hamiltonian edits",
         "split assignments only on terms meeting the noncommuting moment prefix",
+    ),
+    "spin_resolution": (
+        "inf eta > 0 with max_w (sum_k |p_k(w+i eta)|^2/h_k)^(-1) <= tolerance",
+        "search linewidth, verify an adverse frequency below and an entire band above",
+    ),
+    "spin_spectrum": (
+        "R(w) = integral eta^2 / ((lambda-w)^2+eta^2) d mu(lambda)",
+        "integer Pauli commutators, orthogonal resolvent bounds and continuous peak isolation",
     ),
     "spin_crossing": (
         "first t > 0 with Tr(O(t) O) / 2^N = threshold",
@@ -226,6 +236,7 @@ class Laboratory:
         self.volume = None
         self.spectral = SpectralSession()
         self.spin = SpinSession()
+        self.spectroscopy = Spectroscopy()
         self.inverse = InverseSession()
 
     def run(self, doc):
@@ -237,6 +248,12 @@ class Laboratory:
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "spin_crossing":
             receipt = first_crossing(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "spin_resolution":
+            receipt = resolve_linewidth(doc, self.spectroscopy)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "spin_spectrum":
+            receipt = self.spectroscopy.run(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "spin_chain":
             receipt = self.spin.run(doc)

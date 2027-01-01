@@ -16,7 +16,7 @@ else
 RPATH = -Wl,-rpath,'$$ORIGIN'
 endif
 
-.PHONY: all engine test native-test swift-test web-test proofs check wheel lab sdist check-spectra
+.PHONY: all engine test native-test swift-test web-test proofs check wheel lab sdist check-spectra check-instrument
 all: engine $(VERIFIERS)
 engine: $(ENGINE)
 
@@ -32,7 +32,7 @@ build/relax.so: src/relax.cpp include/lightcone/relax.hpp | build
 build/wave.so: src/wave.cpp include/lightcone/wave.hpp | build
 	$(CXX) $(NATIVE_FLAGS) -shared $< -o $@
 
-build/spin.so: src/spin.cpp include/lightcone/spin.hpp | build
+build/spin.so: src/spin.cpp include/lightcone/spin.hpp include/lightcone/spin_orbits.hpp | build
 	$(CXX) $(CHECK_FLAGS) -shared $< -o $@
 
 build/defect.so: src/defect.cpp | build
@@ -82,6 +82,9 @@ test: all
 
 proofs:
 	sh proofs/check.sh
+
+check-instrument:
+	$(PYTHON) -B tools/audit_instrument.py
 
 check-spectra:
 	$(PYTHON) -B tools/audit_spectra.py

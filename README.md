@@ -105,6 +105,8 @@ python3 tools/verify.py results/switches-proof.json --world examples/switches.js
 
 The last experiment covers 4,096 switch settings with 49 independently checked classes. [Every fresh solve](results/spin-controls.json) produced the same bracket as its class. A connected-component and reflection baseline required 171 solves and took 125.39 seconds, compared with 40.13 seconds for the classes. Independent replay is a separate cost.
 
+On main after 0.2.0, in **Quantum → Spectrum**, narrow a Lorentzian probe until the 25 ppm accuracy target fails. Four more commutators restore it. The [frequency study](papers/12-spectroscopy.md) explains why 23 protected sites suffice in that model and why order 21 misses the target. Run `python3 tools/audit_instrument.py` to check all three settings without the simulation package.
+
 ## Explore an entire band from a 9.8 KB file
 
 On main after 0.2.0, open **Materials → Band map**. Move over the material and frequency map, select a point, then export it for a fresh field solve. With the native engine built, try the same model from a terminal.
@@ -148,6 +150,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 9. [Choosing a dielectric when the grids disagree](papers/09-robust.md)
 10. [A frequency sweep that remembers where the material can change](papers/10-pencil.md)
 11. [Ten billion evaluations, or one continuous decision?](papers/11-surface.md)
+12. [How narrow a spectral line can a local calculation resolve?](papers/12-spectroscopy.md)
 
 ## Scope and contributions
 

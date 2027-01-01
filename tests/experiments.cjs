@@ -4,6 +4,31 @@ const { ExperimentModels, ExperimentPanels } = require('../lightcone/web/experim
 const source = fs.readFileSync('lightcone/web/experiments-data.js', 'utf8').trim();
 const data = JSON.parse(source.slice(source.indexOf('=') + 1, -1));
 const model = ExperimentModels(data);
+const analysis = JSON.parse(fs.readFileSync('results/quantum-line.json'));
+const lines = [
+  JSON.parse(fs.readFileSync('results/spectroscopy.json')),
+  JSON.parse(fs.readFileSync('results/narrow-line.json')),
+  analysis.evidence,
+];
+assert.deepEqual(data.lines, lines);
+for (const i of [0, 1, 2]) {
+  const instrument = model.instrument(i);
+  assert.equal(instrument.samples.length, 1025);
+  assert.equal(instrument.order, i === 2 ? 22 : 18);
+  assert.equal(instrument.claim.status, i === 1 ? 'unresolved' : 'certified');
+  assert.equal(instrument.at(96).span > 25, i === 1);
+  for (const v of instrument.samples) {
+    assert(v.left >= 0 && v.left <= v.right && v.right <= 1e10);
+    assert(v.span <= model.real(instrument.claim.uniform_width) * 1e6 + 0.00011);
+  }
+  for (const v of [-1, 1.1, 1025, '3', Infinity]) assert.throws(() => instrument.at(v));
+}
+for (const [f, a, b] of analysis.display) {
+  const x = model.instrument(2).at(f * 128);
+  assert(x.left / 1e10 <= a && x.right / 1e10 >= b);
+  assert(a - x.left / 1e10 <= 1e-10 && x.right / 1e10 - b <= 1e-10);
+}
+for (const i of [-1, 2.5, 3, '1', null]) assert.throws(() => model.instrument(i));
 const surface = model.spectrum();
 assert.deepEqual(data.material.spectra.nominal, JSON.parse(fs.readFileSync('results/cosine.json')));
 const controls = JSON.parse(fs.readFileSync('results/band-fields.json'));
@@ -199,6 +224,27 @@ const max = Number(elements.get('spinCross').textContent);
 assert(min < 0.775 && max > 0.7937);
 buttons.find((b) => b.dataset.spinView === 'classes').onclick();
 assert.equal(elements.get('spinPlot').innerHTML.match(/<circle/g).length, 51);
+const last = panels.exportView('quantum');
+buttons.find((b) => b.dataset.spinView === 'spectrum').onclick();
+assert.equal(elements.get('spinControls').hidden, true);
+assert.equal(elements.get('lineControls').hidden, false);
+for (const [i, id] of ['lineBroad', 'lineNarrow', 'lineDeep'].entries()) {
+  elements.get(id).onclick();
+  assert.equal(elements.get('lineDecision').textContent, i === 1 ? 'Unresolved' : 'Certified');
+  assert.equal(elements.get('lineSites').textContent, i === 2 ? '23' : '19');
+  assert.deepEqual(panels.exportView('quantum'), lines[i]);
+  elements.get('lineWitness').onclick();
+  assert.equal(elements.get('lineFrequency').textContent, '0.750000');
+  elements.get('lineMaximum').onclick();
+  assert(Math.abs(Number(elements.get('lineFrequency').textContent) - 1) < 0.05);
+}
+elements.get('lineTick').oninput({ target: { valueAsNumber: 128 } });
+assert.equal(elements.get('lineFrequency').textContent, '1.000000');
+assert.equal(elements.get('lineWidth').textContent, '24.64 ppm');
+buttons.find((b) => b.dataset.spinView === 'signal').onclick();
+assert.deepEqual(panels.exportView('quantum'), last);
+assert.equal(elements.get('spinControls').hidden, false);
+assert.equal(elements.get('lineControls').hidden, true);
 for (const [id, item] of elements) assert(!/NaN|Infinity|undefined/.test(item.innerHTML), id);
 console.log({
   powers: exposure.length,

@@ -11,6 +11,22 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def lines():
+    from tools.verify_spectroscopy import same
+
+    trial = load("results/quantum-line.json")
+    check = load("results/instrument-check.json")
+    same(check["response"], trial["evidence"]["claim"])
+    same(check["resolution"], trial["resolution"]["claim"])
+    examples = ("spectroscopy", "narrow-line", "quantum-line")
+    receipts = [load(f"results/{x}.json") for x in examples[:2]] + [trial["evidence"]]
+    for name, receipt in zip(examples, receipts, strict=True):
+        same(receipt["world"], load(f"examples/{name}.json"))
+        if receipt["schema"] != "lightcone.spin-spectrum/1":
+            raise ValueError("wrong observation")
+    return receipts
+
+
 def tables():
     model = load("results/material.json")
     optimum = verify(model, load("results/path-proof.json"))
@@ -66,6 +82,7 @@ def tables():
             band=[[r["ghz"], r["original_db"], r["new_db"]] for r in rows],
         ),
         switches=switches,
+        lines=lines(),
     )
 
 

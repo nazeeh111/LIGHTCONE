@@ -1,0 +1,3 @@
+'Lightcone.Spectroscopy.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Spectroscopy.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Spectroscopy.locate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,6 +30,8 @@ Every description below uses `"schema": "lightcone/1"` and a named law. Arrays a
 | [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
 | [spin_chain](../examples/spin.json) | Translated Pauli terms and local coefficient replacements | Infinite-temperature correlation of one local Pauli probe over a finite time interval |
 | [spin_crossing](../examples/memory.json) | A spin chain, threshold and desired time width | First downward passage within a verified interval of strict decrease |
+| [spin_spectrum](../examples/quantum-line.json) | Pauli Hamiltonian, band, Lorentzian half-width, response and peak tolerances | Rational response functions and an interval for every band maximum |
+| [spin_resolution](../examples/spectral-resolution.json) | Same chain with a width target and bracket precision | Infimum half-width supported by this moment test |
 | [spin_family](../examples/switches.json) | Binary changes to a spin-crossing experiment | All first crossings covered by a disjoint partition of switching patterns |
 | [patterned_substrate](../examples/patterned.json) | Frequency, mirrored mask and permittivities of vertical dielectric columns | Impedance, reflection, directivity, derivative of reflected power and full volume checks |
 | [substrate_antenna](../examples/antenna.json) | Saved or literal tile map, symmetric group toggles or [individual toggles](../examples/off-axis.json) | Reflection, impedance, directivity and field checks at selected frequencies |
@@ -101,6 +103,25 @@ print([float(Fraction(t)) for t in answer["interval"]])
 For `spin_crossing`, the inner tolerance controls correlation error up to the shorter certified horizon. The outer tolerance sets the allowed full width of the first time bracket. The returned `protected_sites` list means that changes acting **entirely outside** those sites preserve the reported bracket. Any interaction touching a protected site requires a new argument. In the lab, choose **Quantum** and select the bonds and fields. Turn an interaction off to set its bit in the displayed integer code. Export gives a self-contained witness for that selected member.
 
 For `spin_family`, switch zero is the least significant bit and applying a switch replaces the matching background coefficient. A record covers a code `c` exactly when `((c ^ representative) & fixed) == 0`. Each class has a checked first-crossing interval. The top-level interval encloses the union, so its width can exceed the tolerance for individual events. Exhausting `max_solves` returns unresolved.
+
+## Resolve a spin line
+
+```python
+import json
+from pathlib import Path
+from lightcone import Spectroscopy, resolve_linewidth
+
+instrument = Spectroscopy()
+doc = json.loads(Path("examples/quantum-line.json").read_text())
+evidence = instrument.run(doc)
+lower, upper = instrument.response.at("3/4")
+print(evidence["claim"]["peak_band"], float(upper - lower))
+query = dict(doc, law="spin_resolution", precision="1/1000000")
+del query["linewidth"], query["peak_width"]
+print(resolve_linewidth(query, instrument)["claim"]["interval"])
+```
+
+Frequencies, widths and tolerances are integers or nonnegative rational strings. `linewidth` is the half-width of a unit-height Lorentzian. `tolerance` bounds the width of the response interval everywhere and at the peak. `peak_width` limits the span of all possible maximizing frequencies. The inverse decision uses only the uniform width test. The instrument reuses a prefix across frequency and linewidth changes and can reuse it after edits invisible to that prefix. [The analysis](../papers/12-spectroscopy.md) gives the temperature and interaction assumptions.
 
 ## Tune a three-dimensional dielectric
 

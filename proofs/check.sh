@@ -12,6 +12,7 @@ LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Spectral.olean proofs/Spectral.le
 LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Inverse.olean proofs/Inverse.lean
 LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Spin.olean proofs/Spin.lean
 LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Ratio.olean proofs/Ratio.lean
+LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Spectroscopy.olean proofs/Spectroscopy.lean
 sh proofs/decisions.sh
 LEAN_PATH=build/proofs "$LEAN" -o build/proofs/Robust.olean proofs/Robust.lean
 LEAN="$LEAN" "${PYTHON:-python3}" -B tools/robust_proof.py

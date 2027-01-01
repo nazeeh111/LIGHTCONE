@@ -14,6 +14,7 @@ if __package__:
         verify_inverse,
         verify_lattice,
         verify_spectral,
+        verify_spectroscopy,
         verify_spin,
     )
 else:
@@ -22,9 +23,12 @@ else:
     import verify_inverse
     import verify_lattice
     import verify_spectral
+    import verify_spectroscopy
     import verify_spin
 
 HANDLERS = {
+    "lightcone.spin-resolution/1": verify_spectroscopy.verify_resolution,
+    "lightcone.spin-spectrum/1": verify_spectroscopy.verify,
     "lightcone.spin-family/1": verify_spin.verify_family,
     "lightcone.spin-crossing/1": verify_spin.verify_crossing,
     "lightcone.spin-evidence/1": verify_spin.verify,
@@ -64,6 +68,7 @@ def replay(receipt, world=None):
         in (
             "lightcone.inverse-evidence/1",
             "lightcone.spin-evidence/1",
+            "lightcone.spin-resolution/1",
             "lightcone.spin-crossing/1",
             "lightcone.spin-family/1",
         )

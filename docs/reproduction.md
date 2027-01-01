@@ -269,3 +269,25 @@ All timings are observations on one Mac. Work ran concurrently with other tasks.
 ## Regenerate the figures and reports
 
 Use `python -m pip install ".[paper]"` for the rendering dependencies. Then run `python tools/figures.py` to instantiate font weights and reconstruct the three scientific figures from the supplied numerical arrays. Run `python tools/report.py` for [Volume I](../papers/LIGHTCONE.pdf), then `python tools/fieldguide.py` for [Volume II](../papers/LIGHTCONE-II.pdf). The second volume draws the charts from the checked-in records for the material sweep, grid study, inverse problem and quantum experiments. Its source links pin each study to the revision that contains its data. The appendix articles and machine-readable records provide the full derivations and comparison inputs. Generating a PDF needs no Green matrix or browser.
+
+## Check the quantum frequency decision
+
+From the project root, the first two commands need only Python's standard library. The second also checks that the saved spectra match the exact witnesses distributed inside the three laboratory panels.
+
+```sh
+python3 tools/check_instrument.py examples/quantum-line.json results/quantum-line.json --at 0 0.75 1.02 5 8
+python3 tools/audit_instrument.py
+python3 tools/verify.py results/narrow-line.json --world examples/narrow-line.json
+```
+
+The last command intentionally returns exit 2. A narrower line exceeds the requested uncertainty at order 18. To generate new results with the native library, use fresh paths.
+
+```sh
+make engine
+./lc run examples/quantum-line.json --evidence-only -o build/line.json
+python3 tools/verify.py build/line.json --world examples/quantum-line.json
+python -m tools.spectroscopy_study examples/quantum-line.json --save build/line-study.json
+python -m tools.remote_spin --save build/exterior.json
+```
+
+The paired benchmark includes separate independent replay costs. See [the report](../papers/12-spectroscopy.md) for the precise scope of the result.

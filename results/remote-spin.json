@@ -1,0 +1,272 @@
+{
+  "schema": "lightcone.remote-control/1",
+  "outside": [
+    {
+      "coefficient": 4.0,
+      "sites": {
+        "0": "X",
+        "6": "Y",
+        "7": "Z"
+      }
+    },
+    {
+      "coefficient": -1.5,
+      "sites": {
+        "0": "Z",
+        "7": "X"
+      }
+    },
+    {
+      "coefficient": 12.0,
+      "sites": {
+        "6": "X"
+      }
+    }
+  ],
+  "inside": {
+    "coefficient": 8,
+    "sites": {
+      "3": "X"
+    }
+  },
+  "checks": [
+    {
+      "linewidth": "1/5",
+      "evidence": {
+        "schema": "lightcone.spin-spectrum/1",
+        "world": {
+          "schema": "lightcone/1",
+          "law": "spin_spectrum",
+          "chain": {
+            "sites": 8,
+            "scale": 4,
+            "couplings": {
+              "X": 3,
+              "ZZ": 4,
+              "Z": 1
+            },
+            "edits": [],
+            "probe": {
+              "site": 3,
+              "axis": "Y"
+            },
+            "max_order": 4,
+            "max_words": 20000
+          },
+          "band": [
+            0,
+            8
+          ],
+          "linewidth": "1/5",
+          "tolerance": "1/50",
+          "peak_width": 8
+        },
+        "steps": {
+          "reused_moments": true,
+          "stop": "order",
+          "leaves": 16,
+          "reflection": false,
+          "representatives": [
+            1,
+            4,
+            6,
+            16,
+            25
+          ]
+        },
+        "witness": {
+          "moments": [
+            "1",
+            "42",
+            "3204",
+            "326856",
+            "40182864"
+          ],
+          "words": [
+            1,
+            4,
+            6,
+            16,
+            25
+          ],
+          "curve": {
+            "low": [
+              "334883651160616",
+              "60485471971200",
+              "-12653171520000",
+              "2308224000000",
+              "0"
+            ],
+            "denominator": [
+              "14136935549426041",
+              "-6774819471883400",
+              "3982353722760000",
+              "-768452664000000",
+              "57705600000000"
+            ],
+            "gap": "3733738285312500"
+          }
+        },
+        "claim": {
+          "status": "unresolved",
+          "scope": "unit-height Lorentzian response of the normalized infinite-temperature Pauli spectrum",
+          "uniform_width": "355149793904507/1000000000000000",
+          "peak_band": [
+            "0",
+            "13/4"
+          ],
+          "peak_response": [
+            "38118087871319/1000000000000000",
+            "392798253151931/1000000000000000"
+          ],
+          "witness_frequency": "86685537759/68719476736",
+          "protected_sites": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "grid_count": 513,
+      "difference": 0.004213284702650852,
+      "at_frequency": 2.09375,
+      "original": 0.09728308458879698,
+      "outside": 0.10149636929144783,
+      "inside": 0.00014895654145949595,
+      "interval": [
+        0.031430309943803435,
+        0.2442823167740733
+      ],
+      "original_excess": 0.0,
+      "outside_excess": 0.0,
+      "inside_excess": 0.037970336876874726,
+      "width": "355149793904507/1000000000000000"
+    },
+    {
+      "linewidth": "3",
+      "evidence": {
+        "schema": "lightcone.spin-spectrum/1",
+        "world": {
+          "schema": "lightcone/1",
+          "law": "spin_spectrum",
+          "chain": {
+            "sites": 8,
+            "scale": 4,
+            "couplings": {
+              "X": 3,
+              "ZZ": 4,
+              "Z": 1
+            },
+            "edits": [],
+            "probe": {
+              "site": 3,
+              "axis": "Y"
+            },
+            "max_order": 4,
+            "max_words": 20000
+          },
+          "band": [
+            0,
+            8
+          ],
+          "linewidth": "3",
+          "tolerance": "1/50",
+          "peak_width": 8
+        },
+        "steps": {
+          "reused_moments": true,
+          "stop": "order",
+          "leaves": 4,
+          "reflection": false,
+          "representatives": [
+            1,
+            4,
+            6,
+            16,
+            25
+          ]
+        },
+        "witness": {
+          "moments": [
+            "1",
+            "42",
+            "3204",
+            "326856",
+            "40182864"
+          ],
+          "words": [
+            1,
+            4,
+            6,
+            16,
+            25
+          ],
+          "curve": {
+            "low": [
+              "20527668280008",
+              "2485239334272",
+              "142248642048",
+              "6647685120",
+              "0"
+            ],
+            "denominator": [
+              "25643365025277",
+              "3971076004952",
+              "363303997504",
+              "16636365312",
+              "738631680"
+            ],
+            "gap": "47791850052"
+          }
+        },
+        "claim": {
+          "status": "certified",
+          "scope": "unit-height Lorentzian response of the normalized infinite-temperature Pauli spectrum",
+          "uniform_width": "116482007151/62500000000000",
+          "peak_band": [
+            "0",
+            "1"
+          ],
+          "peak_response": [
+            "200126506990927/250000000000000",
+            "401184870039063/500000000000000"
+          ],
+          "witness_frequency": "0",
+          "protected_sites": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "grid_count": 513,
+      "difference": 1.3311195667942144e-07,
+      "at_frequency": 1.09375,
+      "original": 0.7668685082717906,
+      "outside": 0.7668686413837473,
+      "inside": 0.031240278545428313,
+      "interval": [
+        0.7664105643517048,
+        0.7679550348454823
+      ],
+      "original_excess": 0.0,
+      "outside_excess": 0.0,
+      "inside_excess": 0.7696315997960483,
+      "width": "116482007151/62500000000000"
+    }
+  ],
+  "cost": {
+    "rss_peak_bytes": 92372992,
+    "footprint_peak_bytes": 89211432,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.445884087,
+    "wall_s": 32.09406624996336,
+    "cpu_s": 0.7280229999999999
+  }
+}

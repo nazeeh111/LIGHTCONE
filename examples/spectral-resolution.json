@@ -1,0 +1,26 @@
+{
+  "schema": "lightcone/1",
+  "law": "spin_resolution",
+  "chain": {
+    "sites": 1000000000001,
+    "scale": 4,
+    "couplings": {
+      "ZZ": 1,
+      "X": 4,
+      "Z": 1
+    },
+    "edits": [],
+    "probe": {
+      "site": 500000000000,
+      "axis": "Y"
+    },
+    "max_order": 18,
+    "max_words": 350000
+  },
+  "band": [
+    0,
+    8
+  ],
+  "tolerance": "1/40000",
+  "precision": "1/1000000"
+}

@@ -11,6 +11,7 @@ from .frequency import FrequencyModel, antenna_model, predicted_reflection
 from .heat import Heat
 from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
+from .linewidth import resolve_linewidth
 from .pencil import PortBuilder, PortPencil
 from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
@@ -19,6 +20,7 @@ from .search import Experiment, Pivots, search
 from .spectral import SineLaw, SpectralSession, solve_spectral
 from .spin import SpinResponse, SpinSession, first_crossing, solve_spin
 from .spin_family import solve_spin_family
+from .spin_spectrum import Spectroscopy, Spectrum, spin_spectrum
 from .stream import compile_family, family_plan
 from .surface import CosineSurface, PowerSurface
 from .volume import VolumeResult, VolumeSolver
@@ -50,6 +52,8 @@ __all__ = [
     "SharedBoard",
     "SineLaw",
     "SpectralSession",
+    "Spectroscopy",
+    "Spectrum",
     "SpinResponse",
     "SpinSession",
     "SplitCompiler",
@@ -70,6 +74,7 @@ __all__ = [
     "patterned_world",
     "plan",
     "predicted_reflection",
+    "resolve_linewidth",
     "robust_design",
     "robust_edit",
     "run",
@@ -80,4 +85,5 @@ __all__ = [
     "solve_spectral",
     "solve_spin",
     "solve_spin_family",
+    "spin_spectrum",
 ]

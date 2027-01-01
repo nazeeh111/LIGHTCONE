@@ -440,15 +440,21 @@ sheet(0)</textarea>
       <section id="quantum" class="workspace science" hidden>
         <div class="panel chart-lab">
           <div class="panel-title">
-            <h2>Local spin memory</h2>
+            <h2 id="spinTitle">Local spin memory</h2>
             <div class="switch" aria-label="Quantum display">
               <button data-spin-view="signal" aria-pressed="true">Signal</button>
               <button data-spin-view="classes" aria-pressed="false">49 classes</button>
+              <button data-spin-view="spectrum" aria-pressed="false">Spectrum</button>
             </div>
           </div>
-          <p class="explain">
+          <p class="explain" id="spinIntro">
             Center of a 1,000,000,000,001-site chain. Cyan marks the sites to protect. Terms
             entirely outside them can change freely for this bound.
+          </p>
+          <p class="explain" id="lineIntro" hidden>
+            Response at the center of the original trillion-site chain by angular frequency. The
+            curve shows the midpoint of the allowed interval. The switches in Signal are inactive
+            here.
           </p>
           <div id="spinChain" class="layer-diagram"></div>
           <div class="experiment-caption">
@@ -456,12 +462,17 @@ sheet(0)</textarea>
             <span id="spinLegend"><i>Original</i> <b>Selected</b></span>
           </div>
           <div id="spinPlot" class="experiment-plot"></div>
-          <p class="explain">
+          <p class="explain" id="spinDescription">
             Dimensionless time · infinite-temperature trace. Curves show estimated centers. Export
             includes the exact interval evidence.
           </p>
+          <p class="explain" id="lineDescription" hidden>
+            The dashed line marks the 25 ppm target. Both plots sample the same bound on a
+            unit-height Lorentzian response at infinite temperature. The proof covers every
+            frequency from 0 to 8.
+          </p>
         </div>
-        <aside class="panel controls-lab">
+        <aside class="panel controls-lab" id="spinControls">
           <div class="panel-title">
             <h2>First crossing of ½</h2>
             <button id="spinDefault" class="text-button">Reset</button>
@@ -491,6 +502,40 @@ sheet(0)</textarea>
           </div>
           <p class="explain">
             Check the export with <code>python3 tools/verify.py lightcone-quantum.json</code>.
+          </p>
+        </aside>
+        <aside class="panel controls-lab" id="lineControls" hidden>
+          <div class="panel-title"><h2>Resolve the peak</h2></div>
+          <div class="hero-measure">
+            <strong id="lineDecision" aria-live="polite"></strong> <span>25 ppm target</span>
+          </div>
+          <div
+            class="spin-flags"
+            role="group"
+            aria-label="Lorentzian half-width and commutator order"
+          >
+            <button id="lineBroad" aria-pressed="false">1.00<br />Order 18</button>
+            <button id="lineNarrow" aria-pressed="false">0.85<br />Order 18</button>
+            <button id="lineDeep" aria-pressed="true">0.85<br />Order 22</button>
+          </div>
+          <p class="explain inset" id="lineNote"></p>
+          <div class="stat"><span>Width bound</span><strong id="lineWidth"></strong></div>
+          <div class="stat"><span>Peak frequency</span><strong id="linePeak"></strong></div>
+          <div class="stat"><span>Protected sites</span><strong id="lineSites"></strong></div>
+          <div class="stat"><span>Commutator order</span><strong id="lineOrder"></strong></div>
+          <label class="slider-heading" for="lineTick"
+            >Angular frequency <output id="lineFrequency" for="lineTick"></output
+          ></label>
+          <input id="lineTick" type="range" min="0" max="1024" step="1" value="131" />
+          <h3>Response interval</h3>
+          <div class="bound-strip" id="lineInterval" aria-live="polite"></div>
+          <div class="experiment-actions">
+            <button id="lineWitness" class="button">Test 0.75</button>
+            <button id="lineMaximum" class="button">Near peak</button>
+          </div>
+          <p class="explain">
+            Keep all interactions touching the protected sites fixed. Export the full band and run
+            <code>python3 tools/verify.py lightcone-quantum.json</code>.
           </p>
         </aside>
       </section>

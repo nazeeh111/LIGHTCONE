@@ -1185,6 +1185,20 @@ nav button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
 }
+#lineControls .spin-flags {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#lineControls .spin-flags button {
+  font-size: 12px;
+  line-height: 1.55;
+}
+#quantum .panel-title {
+  flex-wrap: wrap;
+}
+#quantum .switch {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
 .spin-flags button {
   border: 1px solid #52515e;
   border-radius: 4px;

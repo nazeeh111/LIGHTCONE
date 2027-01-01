@@ -190,7 +190,57 @@ function ExperimentModels(data) {
       },
     };
   }
-  return { power, experiment, crossing, response, real, lookup, spectrum };
+  const instruments = [];
+  function instrument(index) {
+    if (!Number.isInteger(index) || index < 0 || index > 2)
+      throw RangeError('Unknown spectrum experiment');
+    if (instruments[index]) return instruments[index];
+    const receipt = data.lines[index];
+    const { world, witness, claim } = receipt;
+    const { low, denominator, gap } = witness.curve;
+    if (
+      receipt.schema !== 'lightcone.spin-spectrum/1' ||
+      world.band.join(',') !== '0,8' ||
+      low.length !== denominator.length ||
+      !low.length ||
+      low.length > 32 ||
+      real(world.tolerance) !== 0.000025
+    )
+      throw Error('Invalid spin spectrum');
+    const p = low.map(BigInt),
+      d = denominator.map(BigInt),
+      g = BigInt(gap);
+    // Rational Horner evaluation at w=k/128. Both polynomials share
+    // the same denominator. Expand to decimal endpoints only at the end.
+    const unit = 10000000000n;
+    function at(k) {
+      if (!Number.isInteger(k) || k < 0 || k > 1024) throw RangeError('Unknown frequency');
+      const square = BigInt(k * k);
+      let a = p.at(-1),
+        b = d.at(-1),
+        base = 1n;
+      for (let i = p.length - 2; i >= 0; i--) {
+        base *= 16384n;
+        a = a * square + p[i] * base;
+        b = b * square + d[i] * base;
+      }
+      if (b <= 0n || g < 0n || a > b || a + base * g < 0n) throw Error('Invalid spectral envelope');
+      const lower = a < 0n ? 0n : a;
+      const upper = a + base * g > b ? b : a + base * g;
+      const left = Number((lower * unit) / b);
+      const right = Number((upper * unit + b - 1n) / b);
+      return {
+        omega: k / 128,
+        left,
+        right,
+        center: (left + right) / 2e10,
+        span: Number((g * base * unit + b - 1n) / b) / 1e4,
+      };
+    }
+    const samples = Array.from({ length: 1025 }, (_, i) => at(i));
+    return (instruments[index] = { receipt, claim, samples, at, order: witness.words.length - 1 });
+  }
+  return { power, experiment, crossing, response, real, lookup, spectrum, instrument };
 }
 
 function ExperimentPanels(data) {
@@ -547,7 +597,69 @@ function ExperimentPanels(data) {
   const classes = reps
     .map((r) => model.response(Number(r.code)))
     .sort((a, b) => middle(a) - middle(b));
+  let lineCase = 2,
+    lineTick = 131;
+  function showLine() {
+    const trial = model.instrument(lineCase);
+    const { claim, samples, order } = trial;
+    const reading = trial.at(lineTick);
+    const ok = claim.status === 'certified';
+    const visible = samples.filter((_, i) => !(i % 2));
+    const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    el('spinChain').innerHTML = compare({
+      label: 'Midpoint of the Lorentzian response by angular frequency',
+      xs,
+      ys: [0, 0.2, 0.4, 0.6],
+      series: [[visible.map((r) => [r.omega, r.center]), cyan]],
+      mark: [reading.omega, reading.center],
+    });
+    el('spinLegend').hidden = true;
+    el('spinChartTitle').textContent = 'Interval width · parts per million of full scale';
+    el('spinPlot').innerHTML = compare({
+      label: 'Moment uncertainty by frequency. The dashed threshold is 25 parts per million.',
+      xs,
+      ys: [0, 25, 50, 75],
+      series: [[visible.map((r) => [r.omega, r.span]), ok ? cyan : copper]],
+      reference: 25,
+      mark: [reading.omega, reading.span],
+    });
+    el('lineTick').value = lineTick;
+    el('lineTick').setAttribute('aria-valuetext', String(reading.omega));
+    el('lineFrequency').textContent = number(reading.omega, 6);
+    el('lineInterval').textContent =
+      '[' + number(reading.left / 1e10, 10) + ', ' + number(reading.right / 1e10, 10) + ']';
+    el('lineDecision').textContent = ok ? 'Certified' : 'Unresolved';
+    el('lineDecision').style.color = ok ? cyan : copper;
+    el('lineWidth').textContent =
+      number(Math.ceil(model.real(claim.uniform_width) * 1e8) / 100, 2) + ' ppm';
+    el('lineSites').textContent = String(claim.protected_sites.length);
+    el('lineOrder').textContent = String(order);
+    const [a, b] = claim.peak_band.map(model.real);
+    el('linePeak').textContent = ok
+      ? '[' +
+        number(Math.floor(a * 1e5) / 1e5, 5) +
+        ', ' +
+        number(Math.ceil(b * 1e5) / 1e5, 5) +
+        ']'
+      : 'Unresolved';
+    el('lineNote').textContent = [
+      'At a half-width of 1, order 18 suffices to locate every peak of maximum height across the band.',
+      'Narrow the half-width to 0.85. The same moments leave a gap above 25 ppm near the first peak.',
+      'Four more commutators restore the target at 0.85. Order 21 still misses it at frequency 0.75.',
+    ][lineCase];
+    for (const [i, id] of ['lineBroad', 'lineNarrow', 'lineDeep'].entries())
+      el(id).setAttribute('aria-pressed', String(lineCase === i));
+  }
   function quantum() {
+    const viewingLine = spinView === 'spectrum';
+    for (const b of document.querySelectorAll('[data-spin-view]'))
+      b.setAttribute('aria-pressed', String(b.dataset.spinView === spinView));
+    el('spinControls').hidden = viewingLine;
+    el('lineControls').hidden = !viewingLine;
+    el('spinIntro').hidden = el('spinDescription').hidden = viewingLine;
+    el('lineIntro').hidden = el('lineDescription').hidden = !viewingLine;
+    el('spinTitle').textContent = viewingLine ? 'Local spectrum' : 'Local spin memory';
+    if (viewingLine) return showLine();
     const s = model.response(code);
     const span = s.times[1] - s.times[0];
     const groups = Array.from(model.lookup).filter((k) => k === s.index).length;
@@ -563,8 +675,6 @@ function ExperimentPanels(data) {
     el('spinWords').textContent = s.words.toLocaleString('en-US');
     el('spinPrecision').textContent = (span * 1e9).toFixed(2) + ' × 10⁻⁹';
     el('spinSteps').textContent = String(s.order);
-    for (const b of document.querySelectorAll('[data-spin-view]'))
-      b.setAttribute('aria-pressed', String(b.dataset.spinView === spinView));
     for (const b of document.querySelectorAll('[data-switch-bit]')) {
       const mask = 1 << Number(b.dataset.switchBit);
       const enabled = !(code & mask);
@@ -650,6 +760,23 @@ function ExperimentPanels(data) {
       code = 0;
       quantum();
     };
+    for (const [i, id] of ['lineBroad', 'lineNarrow', 'lineDeep'].entries())
+      el(id).onclick = () => {
+        lineCase = i;
+        showLine();
+      };
+    el('lineTick').oninput = (e) => {
+      lineTick = e.target.valueAsNumber;
+      showLine();
+    };
+    el('lineWitness').onclick = () => {
+      lineTick = 96;
+      showLine();
+    };
+    el('lineMaximum').onclick = () => {
+      lineTick = Math.round(model.real(model.instrument(lineCase).claim.witness_frequency) * 128);
+      showLine();
+    };
     el('materialStrength').oninput = (e) => {
       strength = e.target.valueAsNumber / 4096;
       material();
@@ -714,7 +841,9 @@ function ExperimentPanels(data) {
         ? materialView === 'map'
           ? chart.experiment(mapGHz, mapStrength)
           : model.experiment(materialView === 'band' ? selected.strength : strength)
-        : model.crossing(code),
+        : spinView === 'spectrum'
+          ? model.instrument(lineCase).receipt
+          : model.crossing(code),
   };
 }
 if (typeof module !== 'undefined') module.exports = { ExperimentModels, ExperimentPanels };

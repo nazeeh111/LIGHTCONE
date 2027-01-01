@@ -94,14 +94,18 @@ def _problem(doc):
 
 
 @lru_cache(1)
-def _kernel():
+def _library():
     path = Path(__file__).resolve().parents[1] / "build" / "spin.so"
     if not path.exists():
         path = next(Path(__file__).parent.glob("_spin*.so"), None)
         if path is None:
             raise RuntimeError("build the spin kernel with make")
-    lib = ct.CDLL(str(path))
-    f = lib.lc_spin_moments
+    return ct.CDLL(str(path))
+
+
+@lru_cache(1)
+def _kernel():
+    f = _library().lc_spin_moments
     i, p = ct.c_int, ct.c_void_p
     f.argtypes = [p, i, i, i, p, p, ct.POINTER(i)]
     f.restype = i
