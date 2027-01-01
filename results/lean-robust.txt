@@ -1,0 +1,8 @@
+Robust Lean input SHA-256 9cd09d83d760f794da62a95886ba13cf2bcf81a478adbed492b2d0d19a5517d3
+upper0 1 closed intervals on [0, 4294967296 ] with 1 admissible rows
+upper1 1 closed intervals on [0, 4294967296 ] with 1 admissible rows
+lower 25 closed intervals on [0, 4294967296 ] with 4 admissible rows
+'upper0Covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upper1Covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lowerCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel rejected the changed leading coefficient.

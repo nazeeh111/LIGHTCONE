@@ -147,6 +147,32 @@ On main after 0.2.0, a `patterned_substrate` input accepts an optional `grid` na
 
 This prints the cell spacings and 9,200,340 electric components without performing the new field solve. Use `./lc run examples/refined.json` to solve the edited medium at that resolution. A grid change invalidates the material session. See [the paired observations](../papers/08-grid.md) before interpreting the decimal precision of a single solve.
 
+### Design for uncertain material on two meshes
+
+The source after 0.2.0 can use the nominal and all-axis projections together. At 25.85693 GHz the previous design gives a different answer on the finer mesh. To minimize the larger reflected power when the material varies, specify an absolute half-width in strength units. The strength runs from 0 to 1 and changes relative permittivity from 3.5 to 1.0 in the marked columns. The assumed `1/25` half-width therefore allows ±0.1 in relative permittivity. Use a quoted fraction or ordinary decimal for the uncertainty.
+
+```sh
+./lc robust results/material.json results/refined.json --allowance 1/25 -o build/two-grids.json
+python3 tools/verify_robust.py build/two-grids.json
+python3 tools/verify_tolerance.py --power 1/20 3/50 1/10
+```
+
+The first command proposes a material and includes two ready-to-run worlds in `experiments`. The status is `estimate`. The second uses only the standard library to check a continuous worst-case decision on the supplied projections. The last turns power ceilings into inner and outer sets of acceptable strengths and the corresponding maximum tolerance. For example, `3/50` means at most 6% of incident power reflected. The `inside` intervals are usable for that projected specification. A point in `outside_bound` alone may still violate it. Use the paired values in `decimal_setting` when specifying five decimal places. Rounding the center and width independently can push an endpoint outside the interval. A null entry means no positive half-width was established at that precision. See [the derivation and field checks](../papers/09-robust.md).
+
+```python
+import json
+from pathlib import Path
+from lightcone import plan, robust_design
+
+base, fine = [json.loads(Path(f"results/{name}.json").read_text())
+              for name in ("material", "refined")]
+choice = robust_design(base, fine, "1/25")
+print(choice["nominal_eps"], choice["tolerance_eps"])
+print([plan(world)["grid"]["electric_components"] for world in choice["experiments"]])
+```
+
+For a persistent agent, run `./lc agent --material-pair results/material.json results/refined.json`. Send `{"op":"robust","allowance":"1/25"}` and try a different allowance on the next line. The file pair stays fixed for that process. Proposals never start an expensive field solve. Use `run` with a returned world to check its center. Additional endpoint or interior checks are separate experiments.
+
 ## Estimate one material coefficient
 
 Use [the inverse example](../examples/identify.json) on main. Its nested `world` specifies a fixed continuous diffusion problem. Add `t` times the product of cosines with the spatial frequencies in `harmonic`. The unknown `t` runs from minus `half_range` to plus `half_range`. Its background value can already be present in the fixed world. The output measures the change from that value.

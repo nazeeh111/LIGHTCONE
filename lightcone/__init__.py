@@ -12,6 +12,7 @@ from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
 from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
+from .robust import bilinear_power, robust_design, robust_edit
 from .search import Experiment, Pivots, search
 from .spectral import SineLaw, SpectralSession, solve_spectral
 from .spin import SpinResponse, SpinSession, first_crossing, solve_spin
@@ -49,6 +50,7 @@ __all__ = [
     "VolumeSolver",
     "WaveWorld",
     "antenna_model",
+    "bilinear_power",
     "compile_family",
     "compile_inverse",
     "compile_material",
@@ -60,6 +62,8 @@ __all__ = [
     "patterned_world",
     "plan",
     "predicted_reflection",
+    "robust_design",
+    "robust_edit",
     "run",
     "screen",
     "search",

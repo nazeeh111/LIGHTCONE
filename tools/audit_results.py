@@ -67,6 +67,35 @@ def inverse_check():
     return [float(lo), float(hi)]
 
 
+def robust_check():
+    if __package__:
+        from . import verify_robust, verify_tolerance
+    else:
+        import verify_robust
+        import verify_tolerance
+
+    doc = json.loads((ROOT / "examples/patterned.json").read_text())
+    base, fine = read("material"), read("refined")
+    result = verify_robust.verify_study(read("robust"), doc, base, fine, read("mesh"))
+    frontier = verify_tolerance.verify(doc, base, fine, read("tolerance"))
+    rows = result["saved_field_consistency"]
+    old = max(v["previous_max"] for v in rows.values())
+    new = max(v["proposed_max"] for v in rows.values())
+    require(
+        len(rows) == 2
+        and new < 0.06 < old
+        and rows["nominal"]["proposed_max"] > rows["nominal"]["previous_max"],
+        "two-grid decision",
+    )
+    levels = {Q(r["ceiling"]): r for r in frontier["levels"]}
+    require(
+        levels[Q(1, 20)]["status"] == "excluded"
+        and Q(levels[Q(3, 50)]["maximum_tolerance_eps"][0]) > Q("0.11484"),
+        "tolerance study",
+    )
+    return dict(previous=old, proposed=new, checks=sum(v["count"] for v in rows.values()))
+
+
 def material_check():
     if __package__:
         from . import verify_path
@@ -296,6 +325,7 @@ def audit():
         cooling_first=cooling["winner"],
         inverse=inverse_check(),
         material=material_check(),
+        robust=robust_check(),
     )
 
 

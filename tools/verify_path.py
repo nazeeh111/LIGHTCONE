@@ -246,7 +246,7 @@ def derive(model):
     return claim
 
 
-def decision(study):
+def check_input(study):
     require(study.get("complete") is True and study["schema"] == "lightcone.material-study/1")
     require(study["ghz"] == study["model"]["ghz"])
     require(type(study["depth_cells"]) is int and study["depth_cells"] == 25, "unsupported depth")
@@ -278,6 +278,10 @@ def decision(study):
     }
     packed = json.dumps(payload, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
     require(study["binding"] == hashlib.sha256(packed).hexdigest(), "material inputs changed")
+
+
+def decision(study):
+    check_input(study)
     return dict(**derive(study["model"]), study_sha256=study["binding"])
 
 

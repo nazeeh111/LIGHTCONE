@@ -39,6 +39,8 @@ python3 tools/verify_budget.py examples/bulk.json results/cooling.json
 python3 tools/verify_spectral.py examples/crystal.json results/crystal-proof.json
 python3 tools/verify.py results/inverse-proof.json --world examples/identify.json
 python3 tools/verify.py results/first-crossing.json --world examples/memory.json
+python3 tools/verify_robust.py results/robust.json
+python3 tools/verify_tolerance.py --verify results/tolerance.json
 ```
 
 The [heat experiment](papers/03-lattice.md) uses a box a million sites wide in each direction. It bounds one probe without storing the box. Of 64 ways to split 65 units of cooling, **45 and 20** wins even if an entire distant slab has unknown nonnegative losses. The [continuous diffusion example](papers/04-spectral.md) bounds every omitted sine mode.
@@ -103,6 +105,16 @@ python3 tools/verify.py results/switches-proof.json --world examples/switches.js
 
 The last experiment covers 4,096 switch settings with 49 independently checked classes. [Every fresh solve](results/spin-controls.json) produced the same bracket as its class. A connected-component and reflection baseline required 171 solves and took 125.39 seconds, compared with 40.13 seconds for the classes. Independent replay is a separate cost.
 
+## How precise does the material need to be?
+
+On the source branch after 0.2.0, two meshes give different answers for the same antenna. Set a power ceiling and ask what range of materials can meet it on both reduced models. This calculation needs only Python.
+
+```sh
+python3 tools/verify_tolerance.py --power 1/20 3/50
+```
+
+At the problem frequency no mixture meets 5% in both projections. At 6%, they allow a relative permittivity of 2.83625 with a half-width of 0.11484. [Ten new full-field tests](papers/09-robust.md) check a related design with assumed variation of ±0.1. The worst of six field samples falls from 6.36% to 5.96% reflected power, while the original mesh alone favors the earlier design. Continuous guarantees cover the stored projections.
+
 ## Evidence and limitations
 
 The [published substrate case](https://github.com/ACME-Lab-Stanford/PNGF/tree/a3864e2841919cad9fcea1dc5478779111ff9de1) reports roughly 50 GB for the reference precomputation. On an M4 MacBook Air the LIGHTCONE process peaked at 1.12 GB of physical footprint. It reproduced the exact tile map in 1,051 proposals. The full run took 46 minutes including imports, setup, search and reconstructed-field checks. This is a new solution of the released discrete workload. The reference factorization was not timed locally.
@@ -121,6 +133,7 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 6. [Changing a substrate without rebuilding the antenna](papers/06-material.md)
 7. [What must be fixed to predict when a quantum spin loses memory?](papers/07-spin.md)
 8. [How much of a dielectric improvement survives a finer grid?](papers/08-grid.md)
+9. [Choosing a dielectric when the grids disagree](papers/09-robust.md)
 
 ## Scope and contributions
 

@@ -197,6 +197,28 @@ python tools/broadband.py --output build/new-broadband.json
 
 The check of the original 36 additional frequencies compares the same two layouts without retraining. The next study uses the original 41 outputs in development and ten additional test frequencies. Times in [the atlas](../results/atlas.json) and [broadband study](../results/broadband.json) include explicitly labeled training, evaluation and verification stages. Read [the study](../papers/02-futures.md) for the distinctions.
 
+## Two-grid material tolerance
+
+These commands require the source after 0.2.0. They consume the small stored material paths. The first two need only Python 3.11 or later. The third runs the proposal search at a chosen allowance.
+
+```sh
+python3 tools/verify_robust.py results/robust.json
+python3 tools/verify_tolerance.py --verify results/tolerance.json
+./lc robust results/material.json results/refined.json --allowance 1/25 -o build/candidate.json
+python3 tools/verify_robust.py build/candidate.json
+python3 tools/verify_tolerance.py --allowance 1/25
+```
+
+To regenerate the fine basis, the proposal and ten independent full field observations, use unused destinations in `build`. The solver reads `examples/patterned.json`, the released nominal model from `results/material.json` and the two frozen center controls in `results/mesh.json`. Each new field is checked in memory. This run can take several hours. It needs no large projection archive.
+
+```sh
+python -m tools.robust_study --model build/fine.json --record build/decision.json
+python3 tools/verify_robust.py build/decision.json --refined build/fine.json
+python3 tools/verify_tolerance.py --refined build/fine.json --power 1/20 59/1000 3/50 63/1000 7/100 1/10 1/8 1/4 --save build/limits.json
+```
+
+With an intact basis and decision record, the same runner reloads completed measurements before continuing and checks them against the inputs. An interrupted basis expansion cannot be recovered from its diagnostic summary. Choose a fresh output for that basis. The separate `make proofs` target converts the checked-in polynomial signs into Lean tables in `build/proofs` and requires a corrupted record to fail.
+
 ## Other tests and examples
 
 ```sh

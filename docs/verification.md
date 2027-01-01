@@ -39,6 +39,17 @@ The verifier recomputes integer Pauli moments and an exact rational moment facto
 
 A different Hamiltonian may have different later moments and a different exact signal. For a time-independent perturbation supported entirely outside the protected set, both signals satisfy the same earlier interval guarantee. This is an error-bounded observation, not an assertion that interactions propagate at a sharp finite velocity.
 
+## Check a robust material choice
+
+```sh
+python3 tools/verify_robust.py results/robust.json
+python3 tools/verify_tolerance.py --verify results/tolerance.json
+```
+
+The first checker matches the question, material masks, grids and stored projections, reconstructs power ratios by exact arithmetic and tests a minimax enclosure. It then checks the consistency of ten reported field solves with their impedance, reflection, derived power, projected estimates and residual summaries. Reproducing the curl residuals requires fresh field arrays. The second checker recomputes feasible material intervals for each ceiling, including cells whose sign is unresolved at the requested depth.
+
+The Lean build separately checks the rational sign implication and closed-interval coverage for the converted data, including both endpoints. A damaged leading coefficient must fail. Neither the conversion from the physical problem nor the continuum electromagnetic field is verified by Lean. The [tolerance study](../papers/09-robust.md) identifies those boundaries. The exact polynomial calculation treats the binary64 coefficients as inputs, independent of how accurately they represent the field.
+
 ## Check an inverse decision
 
 ```sh

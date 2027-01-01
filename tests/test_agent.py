@@ -64,3 +64,24 @@ def test_family_commands_and_malformed_input():
     assert abs(rows[1]["result"]["reflection_db"] + 5.93898026) < 1e-7
     assert rows[1]["result"]["status"] == "estimate"
     assert rows[4]["result"]["observations"][0]["residual"] < 1e-10
+
+
+def test_robust_query_is_bound_to_an_installed_pair():
+    req = dict(op="robust", allowance="1/25")
+    rows = run(
+        [
+            req,
+            dict(req, allowance=0.04),
+            dict(req, points=False),
+            dict(req, study="missing"),
+            dict(req, allowance="1/50"),
+        ],
+        "--material-pair",
+        "results/material.json",
+        "results/refined.json",
+    )
+    assert [r["ok"] for r in rows] == [True, False, False, False, True]
+    assert rows[0]["result"]["status"] == "estimate"
+    assert abs(rows[0]["result"]["nominal_eps"] - 2.83930249) < 1e-7
+    assert rows[4]["result"]["tolerance_eps"] == 0.05
+    assert run([req])[0]["ok"] is False

@@ -82,6 +82,18 @@ def parser():
     options.add_argument("--strength", type=float)
     cmd.add_argument("--check", action="store_true", help="solve Maxwell at the selected parameter")
     _options(cmd)
+    cmd = subs.add_parser(
+        "robust", help="propose a dielectric change across two grids with a bounded setting error"
+    )
+    cmd.add_argument("study", type=Path)
+    cmd.add_argument("refined", type=Path)
+    cmd.add_argument(
+        "--allowance",
+        required=True,
+        help="absolute strength error, given as a decimal or a fraction",
+    )
+    cmd.add_argument("--points", type=int, default=1025)
+    _options(cmd)
     cmd = subs.add_parser("family", help="solve or optimize a portable multi-frequency operator")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--code", type=int)
@@ -105,6 +117,13 @@ def parser():
     cmd.add_argument("file")
     cmd.add_argument("measurements", type=Path)
     cmd = subs.add_parser("agent", help="read and write one JSON object per line")
+    cmd.add_argument(
+        "--material-pair",
+        type=Path,
+        nargs=2,
+        metavar=("STUDY", "REFINED"),
+        help="use a preselected pair of material projections for robust proposals",
+    )
     cmd.add_argument(
         "--family", type=Path, help="load a single compact operator for repeated calls"
     )
@@ -145,11 +164,12 @@ def doctor():
     )
 
 
-def agent(archive, family_path=None):
+def agent(archive, family_path=None, material_pair=None):
     from .family import CompiledFamily
     from .frequency import antenna_model, predicted_reflection
 
     session = Laboratory(archive)
+    pair = [_load(p) for p in material_pair] if material_pair else None
     family = CompiledFamily(family_path) if family_path else None
     model = None
     for line in sys.stdin:
@@ -167,6 +187,7 @@ def agent(archive, family_path=None):
                 "estimate": {"code", "sheet", "ghz"},
                 "optimize": {"weight", "target", "ceiling_db", "adaptive"},
                 "discover": {"world", "radius"},
+                "robust": {"allowance", "points"},
             }
             if op not in expected or set(request) - {"op"} - expected[op]:
                 raise ValueError("unknown operation or argument")
@@ -188,6 +209,14 @@ def agent(archive, family_path=None):
                 )
             elif op == "optimize":
                 result = family.optimize(**{k: v for k, v in request.items() if k != "op"})
+            elif op == "robust":
+                from .robust import robust_design
+
+                if pair is None:
+                    raise ValueError("start lc agent with --material-pair STUDY REFINED")
+                result = robust_design(
+                    *pair, request["allowance"], points=request.get("points", 1025)
+                )
             elif op == "discover":
                 doc = request["world"]
                 result = discover(
@@ -288,6 +317,10 @@ def execute(a):
                 f"{m['ghz']:g} GHz, gap {m['max_error']:.3g}", file=sys.stderr, flush=True
             ),
         )
+    if a.command == "robust":
+        from .robust import robust_design
+
+        return robust_design(_load(a.study), _load(a.refined), a.allowance, points=a.points)
     if a.command == "material":
         from .dielectric import screen
 
@@ -342,7 +375,7 @@ def execute(a):
             counters=meter.read(),
         )
     if a.command == "agent":
-        agent(a.archive, a.family)
+        agent(a.archive, a.family, a.material_pair)
     if a.command == "lab":
         from .lab import serve
 
