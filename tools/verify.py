@@ -13,6 +13,7 @@ if __package__:
         verify_heat,
         verify_inverse,
         verify_lattice,
+        verify_periodic,
         verify_spectral,
         verify_spectroscopy,
         verify_spin,
@@ -22,11 +23,13 @@ else:
     import verify_heat
     import verify_inverse
     import verify_lattice
+    import verify_periodic
     import verify_spectral
     import verify_spectroscopy
     import verify_spin
 
 HANDLERS = {
+    "lightcone.periodic-pair/1": verify_periodic.verify,
     "lightcone.spin-resolution/1": verify_spectroscopy.verify_resolution,
     "lightcone.spin-spectrum/1": verify_spectroscopy.verify,
     "lightcone.spin-family/1": verify_spin.verify_family,

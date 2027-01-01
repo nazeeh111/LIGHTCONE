@@ -15,6 +15,7 @@ from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
 from .linewidth import resolve_linewidth
 from .pencil import PortBuilder, PortPencil
+from .periodic import PeriodicPair, compare_periodic
 from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
 from .robust import bilinear_power, robust_design, robust_edit
@@ -47,6 +48,7 @@ __all__ = [
     "Lattice",
     "LinearWorld",
     "MaterialPath",
+    "PeriodicPair",
     "Pivots",
     "PortBuilder",
     "PortPencil",
@@ -66,6 +68,7 @@ __all__ = [
     "antenna_model",
     "band_design",
     "bilinear_power",
+    "compare_periodic",
     "compare_reflection",
     "compile_family",
     "compile_inverse",

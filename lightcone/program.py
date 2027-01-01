@@ -11,6 +11,7 @@ from .compile import Archive
 from .inverse import InverseSession
 from .linewidth import resolve_linewidth
 from .meter import Meter
+from .periodic import PeriodicPair, compare_periodic
 from .ports import LinearWorld
 from .spectral import SpectralSession
 from .spin import SpinSession, first_crossing
@@ -21,6 +22,10 @@ from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "periodic_maxwell": (
+        "(curl curl - permittivity + i loss) E = b on the 3D torus",
+        "compare dissipated powers by complementary real trials and exact Fourier residuals",
+    ),
     "spin_family": (
         "first Pauli correlation threshold across binary Hamiltonian edits",
         "split assignments only on terms meeting the noncommuting moment prefix",
@@ -209,6 +214,16 @@ def plan(doc):
         raise ValueError("expected a lightcone/1 world with a supported law")
     law = doc["law"]
     equation, method = LAWS[law]
+    if law == "periodic_maxwell":
+        pair = PeriodicPair.read(doc)
+        return dict(
+            law=law,
+            equation=equation,
+            method=method,
+            trial_mode_budget=pair.limit,
+            cutoff=pair.cutoff if pair.cutoff is not None else "continuum",
+            observation="dissipated power difference at fixed impressed drive",
+        )
     if law == "wave" and doc["sweep"]["count"] <= len(doc["ports"]):
         method = "direct grid, fewer experiments than impulse columns"
     if law == "substrate_antenna" and doc.get("mirror", True) is False:
@@ -243,7 +258,10 @@ class Laboratory:
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "spin_family":
+        if law == "periodic_maxwell":
+            receipt = compare_periodic(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "spin_family":
             receipt = solve_spin_family(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "spin_crossing":

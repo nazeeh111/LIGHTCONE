@@ -1,0 +1,5 @@
+'Lightcone.Periodic.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Periodic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Periodic.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Periodic.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Periodic.decide' depends on axioms: [propext, Classical.choice, Quot.sound]
