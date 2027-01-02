@@ -1,0 +1,89 @@
+{
+  "schema": "lightcone/1",
+  "law": "periodic_measurements",
+  "world": {
+    "schema": "lightcone/1",
+    "law": "periodic_maxwell",
+    "loss": "0.24",
+    "drive": [
+      [
+        1,
+        2,
+        0,
+        3,
+        "-3/2",
+        "1/4"
+      ],
+      [
+        2,
+        0,
+        1,
+        "1/4",
+        1,
+        "-1/2"
+      ]
+    ],
+    "left": {
+      "constant": "2461/500",
+      "cosines": [
+        [
+          1,
+          0,
+          -1,
+          "0.18"
+        ],
+        [
+          0,
+          1,
+          1,
+          "0.13"
+        ]
+      ]
+    },
+    "right": {
+      "constant": "2413/500",
+      "cosines": [
+        [
+          1,
+          0,
+          -1,
+          "0.18"
+        ],
+        [
+          0,
+          1,
+          1,
+          "0.13"
+        ]
+      ]
+    },
+    "shared": 0,
+    "independent": 0,
+    "margin": 0,
+    "max_modes": 1024,
+    "bits": 60
+  },
+  "alternatives": [
+    {
+      "name": "YZ",
+      "left": [
+        [
+          2,
+          881,
+          1,
+          "1.86"
+        ]
+      ],
+      "right": [
+        [
+          2,
+          -1,
+          881,
+          "1.86"
+        ]
+      ]
+    }
+  ],
+  "noise": "0.46",
+  "limit": 441
+}
