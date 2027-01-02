@@ -92,7 +92,13 @@ def build(dest=None):
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     version = project["version"]
     package = project["name"].replace("-", "_") + "-" + version
-    files = {"engine": "liblightcone.so", "wave": "wave.so", "spin": "spin.so", "cpu": "relax.so"}
+    files = {
+        "engine": "liblightcone.so",
+        "wave": "wave.so",
+        "spin": "spin.so",
+        "cpu": "relax.so",
+        "yee": "yee.so",
+    }
     if platform.system() == "Darwin":
         files.update(meter="meter.dylib", metal="metal.dylib")
         target = []

@@ -6,7 +6,7 @@ CPPFLAGS += -Iinclude
 CXXFLAGS ?= -O3
 NATIVE_FLAGS = $(CPPFLAGS) $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic -fPIC -pthread
 CHECK_FLAGS = $(NATIVE_FLAGS) -fno-fast-math -ffp-contract=off
-ENGINE = build/liblightcone.so build/relax.so build/wave.so build/spin.so
+ENGINE = build/liblightcone.so build/relax.so build/wave.so build/spin.so build/yee.so
 VERIFIERS = build/defect.so build/product.so
 ifeq ($(shell uname -s),Darwin)
 LIBS += -framework Accelerate
@@ -33,6 +33,9 @@ build/wave.so: src/wave.cpp include/lightcone/wave.hpp | build
 	$(CXX) $(NATIVE_FLAGS) -shared $< -o $@
 
 build/spin.so: src/spin.cpp include/lightcone/spin.hpp include/lightcone/spin_orbits.hpp | build
+	$(CXX) $(CHECK_FLAGS) -shared $< -o $@
+
+build/yee.so: src/yee.cpp | build
 	$(CXX) $(CHECK_FLAGS) -shared $< -o $@
 
 build/defect.so: src/defect.cpp | build
