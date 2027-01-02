@@ -206,6 +206,13 @@ assert(Math.abs(panels.exportView('material').ghz - 25.85693) < 0.01);
 if (data.material.spectra.all) {
   elements.get('fineMesh').onclick();
   assert.equal(panels.exportView('material').grid, 'all');
+  elements.get('mapEdge').onclick();
+  assert.equal(elements.get('mapReflection').textContent, '−9.56 dB');
+  assert.equal(elements.get('mapOtherDB').textContent, '−12.49 dB');
+  assert.equal(panels.exportView('material').ghz, 25);
+  elements.get('mapJoint').onclick();
+  assert.equal(panels.exportView('material').strength, 0.26446944875);
+  assert.match(elements.get('mapFinding').textContent, /no material/);
   elements.get('referenceMesh').onclick();
 }
 buttons.find((b) => b.dataset.materialView === 'path').onclick();
@@ -245,6 +252,96 @@ buttons.find((b) => b.dataset.spinView === 'signal').onclick();
 assert.deepEqual(panels.exportView('quantum'), last);
 assert.equal(elements.get('spinControls').hidden, false);
 assert.equal(elements.get('lineControls').hidden, true);
+const periodicFields = JSON.parse(fs.readFileSync('results/periodic-fields.json'));
+const order = ['left', 'right', 'left', 'right', 'right'];
+const responseExports = [];
+const modePictures = new Map();
+for (const id of ['modeLeft', 'modeRight']) {
+  const layer = elements.get(id);
+  layer.width = 320;
+  layer.height = 200;
+  layer.getContext = (kind) => {
+    assert.equal(kind, '2d');
+    return {
+      createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }),
+      putImageData: (raster) => modePictures.set(id, raster),
+    };
+  };
+}
+panels.resolution();
+assert.equal(elements.get('lossGap').textContent, '+0.012486');
+assert.equal(elements.get('modeSlots').textContent, (3 * 225 ** 3).toLocaleString('en-US'));
+const beforeSlice = modePictures.get('modeLeft');
+elements.get('modePhase').oninput({ target: { valueAsNumber: -42 } });
+assert.notDeepEqual(modePictures.get('modeLeft').data, beforeSlice.data);
+assert.equal(elements.get('phaseReadout').textContent, '−0.42 π');
+for (const [i, btn] of ['cut111', 'cut112', 'cut113', 'cut114', 'cutExact'].entries()) {
+  elements.get(btn).onclick();
+  for (const [j, name] of ['modeNominal', 'modeUniform', 'modeSpatial'].entries()) {
+    elements.get(name).onclick();
+    const result = panels.exportView('resolution');
+    assert.equal(result.world.cutoff ?? 'continuum', periodicFields.checks[i].cutoff);
+    assert.equal(
+      result.claim.winner ?? 'varies',
+      j === 2 && (i === 1 || i === 2) ? 'unresolved' : j === 1 && i === 1 ? 'varies' : order[i],
+    );
+    responseExports.push(result);
+  }
+  const view = model.modeRecord(i, 'nominal');
+  const record = periodicFields.checks[i];
+  assert.equal(view.left, record.left.power);
+  assert.equal(view.right, record.right.power);
+  for (const [side, part] of ['left', 'right'].entries()) {
+    assert.deepEqual(data.resolution[i].fields[side].rows, record[part].rows);
+    const pixels = new Uint8ClampedArray(81 * 51 * 4);
+    const z = Math.PI * 0.12,
+      densities = model.slice(i, side, z, pixels, 81, 51);
+    assert(pixels.every((v, p) => p % 4 !== 3 || v === 255));
+    for (const [x, y] of [
+      [0, 0],
+      [80, 50],
+      [40, 25],
+      [7, 19],
+    ]) {
+      let amp = Array(6).fill(0);
+      for (const [k, l, m, ...values] of record[part].rows) {
+        const arg = k * ((x + 0.5) / 81 - 0.5) + l * (0.5 - (y + 0.5) / 51) * 0.625 + m * z;
+        amp = amp.map(
+          (v, j) => v + (Number(values[j]) * Math.cos(arg) * (k || l || m ? 2 : 1)) / 2 ** 58,
+        );
+      }
+      const direct = amp.reduce((s, a) => s + 0.18 * a * a, 0);
+      assert(Math.abs(direct - densities[81 * y + x]) < 1e-9);
+    }
+  }
+}
+assert.equal(elements.get('modeSlots').textContent, 'Unbounded');
+assert.throws(() => model.modeRecord(9, 'nominal'));
+assert.throws(() => model.modeRecord(0, 'bands'));
+assert.throws(() => model.slice(1, 0, 12, new Uint8ClampedArray(4), 1, 1));
+if (process.argv.includes('--cutoffs')) {
+  for (const row of responseExports) console.log(JSON.stringify(row));
+  return;
+}
+if (process.argv.includes('--graphics')) {
+  const figure = () => ({
+    left: Buffer.from(modePictures.get('modeLeft').data).toString('base64'),
+    right: Buffer.from(modePictures.get('modeRight').data).toString('base64'),
+    gap: elements.get('resolutionGraph').innerHTML,
+    label: ['lossLeft', 'lossRight', 'modeAnswer', 'modeLead', 'lossGap'].map(
+      (id) => elements.get(id).textContent,
+    ),
+  });
+  const out = [];
+  elements.get('modePhase').oninput({ target: { valueAsNumber: 0 } });
+  elements.get('modeNominal').onclick();
+  for (const id of ['cut111', 'cut112', 'cut113', 'cut114', 'cutExact']) {
+    elements.get(id).onclick();
+    out.push(figure());
+  }
+  console.log(JSON.stringify(out));
+  return;
+}
 for (const [id, item] of elements) assert(!/NaN|Infinity|undefined/.test(item.innerHTML), id);
 console.log({
   powers: exposure.length,

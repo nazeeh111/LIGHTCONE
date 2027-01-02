@@ -72,6 +72,7 @@ web-test:
 	node tests/lab-program.cjs
 	node tests/experiments.cjs
 	node tests/experiments.cjs --export | PYTHONPATH=. $(PYTHON) -B tests/check_experiments.py
+	node tests/experiments.cjs --cutoffs | PYTHONPATH=. $(PYTHON) -B tests/check_cutoffs.py
 	node tests/browser-solver.cjs
 	node tests/cooling.cjs
 	node tests/cooling.cjs --export | PYTHONPATH=. $(PYTHON) -B tests/check_exports.py

@@ -95,6 +95,10 @@ The second experiment checks three independent inputs against one shared respons
 
 ## Can 110 grid sizes agree on the wrong design?
 
+![Periodic electromagnetic loss maps at five resolutions and the signed power gap](docs/resolution.png)
+
+Open **Resolution** on the source branch. Choose 112, then switch between exact, constant and spatially varying material assumptions. Export the comparison and replay it with `python3 tools/verify.py lightcone-resolution.json`. The maps use the nominal material in all three views.
+
 [Two periodic dielectrics](papers/14-periodic.md) give the same winner on every Fourier cutoff from 2 to 111. The winner switches at 112, switches back at 113 and switches again at 114. Two real trial functions bound the continuous three-dimensional Maxwell decision, including every omitted mode. A [separate complex-field calculation](papers/16-field-challenge.md) confirmed all three changes. The loss, periodic boundary and material error model are essential. This proof does not apply to the open antenna.
 
 ```sh
@@ -103,6 +107,12 @@ python3 tools/verify_oracle.py examples/periodic.json results/periodic-fields.js
 ```
 
 [An open-antenna challenge](papers/13-protocol.md) separately tests a prediction made before the new field solves. [Its second forecast](papers/15-transfer.md) uses just the first completed seven-cell reading to calibrate 15 pending points and four fresh geometries.
+
+[Twenty small certificates](papers/18-any-scale.md) cover a family with arbitrarily fine spatial structure. They show why a long run of apparently stable grids can choose the wrong material. [Nine predictions](papers/19-scale-challenge.md) were committed before a separate computation checked them. To query the case with pattern 4019, run
+
+```sh
+python3 tools/verify_family_scale.py examples/periodic.json results/period-family.json --pattern 4019 --cutoff 4018
+```
 
 ## Which spins have to stay fixed?
 
@@ -166,6 +176,9 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 14. [When 110 successive electromagnetic grids pick the wrong design](papers/14-periodic.md)
 15. [Can one expensive calibration rescue a mesh prediction?](papers/15-transfer.md)
 16. [Separating a missing calculation from an undecidable preference](papers/16-field-challenge.md)
+17. [A tolerance limit for the original antenna pattern](papers/17-material-limit.md)
+18. [How long can successive grids agree on the wrong design?](papers/18-any-scale.md)
+19. [Nine independent checks across the change of sign](papers/19-scale-challenge.md)
 
 ## Scope and contributions
 

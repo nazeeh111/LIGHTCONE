@@ -1405,3 +1405,140 @@ nav button {
     font-size: 11px;
   }
 }
+
+/* Nominal fields share a spatial scale and the same density transfer function. */
+#resolution .panel-title {
+  column-gap: 12px;
+  flex-wrap: wrap;
+}
+.mode-legend,
+.loss-caption,
+.mode-phase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 9px;
+  color: var(--muted);
+}
+.mode-legend {
+  font: 12px var(--mono);
+}
+.mode-legend i {
+  width: 112px;
+  height: 7px;
+  background: linear-gradient(to right, #101925, #224870, #218eaa, #82dbd5, #f7df9d);
+  border-radius: 3px;
+}
+.loss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 20px);
+  margin: 16px 0;
+}
+.loss-caption {
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+.loss-caption strong,
+#lossGap,
+.mode-phase output {
+  font: 13px var(--mono);
+  color: var(--ink);
+}
+.loss-grid canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+.mode-phase {
+  gap: 16px;
+  white-space: nowrap;
+}
+.mode-phase input {
+  min-width: 0;
+}
+.mode-phase output {
+  min-width: 5.8em;
+  text-align: right;
+}
+#modeAnswer {
+  font-size: clamp(24px, 2.5vw, 34px);
+}
+.mode-select {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.mode-select + p {
+  margin: 12px 0 16px;
+}
+#modeControls .mode-select[aria-label='Material errors'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#modeControls .inset {
+  margin: 16px 0;
+}
+#resolutionGraph {
+  margin-top: 6px;
+}
+#modeCount,
+#modeSlots {
+  font-family: var(--mono);
+}
+#meshComparison .experiment-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 1280px) {
+  header {
+    gap: 22px;
+  }
+  nav {
+    gap: clamp(12px, 1.45vw, 20px);
+  }
+  #mode {
+    display: none;
+  }
+}
+@media (max-width: 1010px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 14px;
+    gap: 7px;
+  }
+  header #mode {
+    display: block;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 42px;
+    justify-content: space-between;
+    overflow-x: auto;
+    gap: 18px;
+  }
+}
+@media (max-width: 620px) {
+  .loss-caption,
+  .mode-legend,
+  .mode-phase {
+    font-size: 12px;
+  }
+  .loss-caption strong {
+    font-size: 12px;
+  }
+  .mode-legend i {
+    width: 60px;
+  }
+  #resolutionGraph text {
+    font-size: 23px;
+  }
+  #resolution .experiment-caption {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .loss-caption {
+    display: grid;
+    gap: 4px;
+  }
+}

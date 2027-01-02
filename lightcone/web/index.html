@@ -30,6 +30,7 @@
         <button data-page="bulk">Heat probe</button>
         <button data-page="material">Materials</button>
         <button data-page="quantum">Quantum</button>
+        <button data-page="resolution">Resolution</button>
         <button data-page="proof">Verification</button>
       </nav>
       <span id="mode" class="muted">Local dataset</span>
@@ -409,6 +410,15 @@ sheet(0)</textarea>
               <button id="mapOptimum" class="text-button">Band design</button>
               <button id="mapWorst" class="button">Find peak</button>
             </div>
+            <div id="meshComparison" hidden>
+              <div class="stat">
+                <span id="mapOtherName">Other mesh</span><strong id="mapOtherDB"></strong>
+              </div>
+              <div class="experiment-actions">
+                <button id="mapEdge" class="text-button">Check 25 GHz</button>
+                <button id="mapJoint" class="text-button">Two-grid design</button>
+              </div>
+            </div>
             <p class="explain inset" id="mapFinding" aria-live="polite"></p>
             <p class="explain">
               This map estimates the reduced model. Export a point to check it with a new field
@@ -539,12 +549,97 @@ sheet(0)</textarea>
           </p>
         </aside>
       </section>
+      <section id="resolution" class="workspace science" hidden>
+        <div class="panel chart-lab">
+          <div class="panel-title">
+            <h2>Loss density</h2>
+            <div class="mode-legend"><span>0</span><i></i><span>32+</span></div>
+          </div>
+          <div class="loss-grid">
+            <div>
+              <div class="loss-caption">
+                <span>Left dielectric</span><strong id="lossLeft"></strong>
+              </div>
+              <canvas
+                id="modeLeft"
+                width="320"
+                height="200"
+                role="img"
+                aria-label="Nominal dissipated power density on a section through the left material"
+              ></canvas>
+            </div>
+            <div>
+              <div class="loss-caption">
+                <span>Right dielectric</span><strong id="lossRight"></strong>
+              </div>
+              <canvas
+                id="modeRight"
+                width="320"
+                height="200"
+                role="img"
+                aria-label="Nominal dissipated power density on a section through the right material"
+              ></canvas>
+            </div>
+          </div>
+          <label for="modePhase" class="mode-phase"
+            >Slice depth<input
+              type="range"
+              id="modePhase"
+              value="0"
+              min="-100"
+              max="100"
+              step="1" /><output id="phaseReadout" for="modePhase"></output
+          ></label>
+          <p class="explain">
+            Same slice and color scale in both cells. Each number gives the volume average. The maps
+            show a 1 × 0.625 radian region from the nominal field calculation.
+          </p>
+          <div class="experiment-caption">
+            <span>Power difference by cutoff</span><span id="lossGap"></span>
+          </div>
+          <div id="resolutionGraph" class="experiment-plot"></div>
+          <p class="explain">
+            Right minus left in normalized power units. The chart shows the independent calculation
+            at nominal values. The decision tests the selected material assumptions.
+          </p>
+        </div>
+        <aside class="panel controls-lab" id="modeControls">
+          <div class="panel-title"><h2>Which absorbs more?</h2></div>
+          <div class="hero-measure"><strong id="modeAnswer" aria-live="polite"></strong></div>
+          <div class="bound-strip" id="modeLead"></div>
+          <h3>Fourier cutoff</h3>
+          <div
+            class="spin-flags mode-select"
+            role="group"
+            aria-label="Maximum wave number per axis"
+          >
+            <button id="cut111">111</button><button id="cut112">112</button>
+            <button id="cut113">113</button><button id="cut114">114</button>
+            <button id="cutExact" aria-label="Continuum" title="Continuum">∞</button>
+          </div>
+          <p class="explain" id="modeDescription"></p>
+          <h3>Permittivity uncertainty</h3>
+          <div class="spin-flags mode-select" role="group" aria-label="Material errors">
+            <button id="modeNominal">None</button>
+            <button id="modeUniform">Constant</button>
+            <button id="modeSpatial">Spatial</button>
+          </div>
+          <p class="explain" id="modeBudget"></p>
+          <p class="explain inset" id="modeInterpret"></p>
+          <div class="stat"><span>Trial wave vectors</span><strong id="modeCount"></strong></div>
+          <div class="stat"><span>Full component slots</span><strong id="modeSlots"></strong></div>
+          <p class="explain">
+            Export the comparison and run
+            <code>python3 tools/verify.py lightcone-resolution.json</code>.
+          </p>
+        </aside>
+      </section>
       <section id="proof" hidden>
         <div id="audit"></div>
       </section>
     </main>
     <footer class="source-link">
-      <span>LIGHTCONE 0.2.0 · Simulated observations</span>
+      <span>LIGHTCONE · Simulated observations</span>
       <a href="https://github.com/nazeeh111/LIGHTCONE" target="_blank" rel="noopener noreferrer"
         >Source and verification tools ↗</a
       >

@@ -22,6 +22,10 @@ The finite numerical solution alone cannot validate the continuum claim. For eac
 
 All five intervals exclude zero. The [field evidence](../results/periodic-fields.json) contains signed coefficients and measured solve costs. The truncated complex residual and the agreement of heating with input power are floating-point checks. The enclosures use exact arithmetic after quantizing the trials. A reciprocal-lattice solve is an effective competitor for this particular three-cosine model. It obtains much more accurate individual powers than the first comparison needed. No general speed advantage is claimed.
 
+![The two nominal loss density slices and the power gap through all three switches](../docs/resolution.png)
+
+The fields show a one by 0.625 radian patch of each periodic cell at zero depth coordinate. Color encodes local loss density. The numbers compare volume averages from the independent calculation. The continuum row uses its finite trial field for visualization. The decision covers the full equations.
+
 ## Did uncertainty defeat the algorithm?
 
 For arbitrary spatial material errors, the first test left two cutoffs unresolved. Here we ask a narrower physical question. Suppose the offset is constant in space for each material, with a common process error $0.02a$ and independent contributions $0.001d_A,0.001d_B$. Each of $a,d_A,d_B$ lies in $[-t,t]$. Full tolerance is $t=1$.

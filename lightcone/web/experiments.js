@@ -240,7 +240,114 @@ function ExperimentModels(data) {
     const samples = Array.from({ length: 1025 }, (_, i) => at(i));
     return (instruments[index] = { receipt, claim, samples, at, order: witness.words.length - 1 });
   }
-  return { power, experiment, crossing, response, real, lookup, spectrum, instrument };
+  const fieldCache = new Map();
+  function modeRecord(i, assumption) {
+    if (
+      !Number.isInteger(i) ||
+      i < 0 ||
+      i >= 5 ||
+      !['nominal', 'uniform', 'spatial'].includes(assumption)
+    )
+      throw RangeError('Unknown resolution test');
+    const row = data.resolution[i];
+    if (row.cutoff !== [111, 112, 113, 114, 'continuum'][i]) throw Error('Incorrect cutoff');
+    const evidence = row[assumption] || row.spatial;
+    const claim = evidence.claim;
+    if ((evidence.world.cutoff ?? 'continuum') !== row.cutoff) throw Error('Incorrect comparison');
+    return {
+      cutoff: row.cutoff,
+      evidence,
+      claim,
+      left: row.fields[0].power,
+      right: row.fields[1].power,
+    };
+  }
+  const palette = [
+    [16, 25, 37],
+    [34, 72, 112],
+    [33, 142, 170],
+    [130, 219, 213],
+    [247, 223, 157],
+  ];
+  function slice(i, side, depth, pixels, w, h) {
+    // Reconstruct real and negative imaginary parts from signed inversion pairs.
+    // Coefficients are quantized by 2^58 in the independent field calculation.
+    if (
+      !Number.isFinite(depth) ||
+      Math.abs(depth) > Math.PI ||
+      ![0, 1].includes(side) ||
+      !Number.isInteger(w) ||
+      !Number.isInteger(h) ||
+      w <= 0 ||
+      h <= 0 ||
+      w * h > 150000 ||
+      pixels.length !== 4 * w * h
+    )
+      throw RangeError('Invalid field slice');
+    const trial = modeRecord(i, 'nominal');
+    const key = i * 2 + side;
+    if (!fieldCache.has(key)) {
+      fieldCache.set(
+        key,
+        data.resolution[i].fields[side].rows.map(([k, l, m, ...v]) => [
+          k,
+          l,
+          m,
+          ...v.map((s) => (Number(s) * (k || l || m ? 2 : 1)) / 2 ** 58),
+        ]),
+      );
+    }
+    const work = new Float64Array(6 * w * h);
+    const loss = real(trial.evidence.world.loss);
+    for (const [k, l, m, a, b, c, d, e, f] of fieldCache.get(key)) {
+      const step = k / w,
+        stepC = Math.cos(step),
+        stepS = Math.sin(step);
+      for (let y = 0; y < h; y++) {
+        const angle = k * (0.5 / w - 0.5) + l * (0.5 - (y + 0.5) / h) * 0.625 + m * depth;
+        let cos = Math.cos(angle),
+          sin = Math.sin(angle);
+        let p = 6 * y * w;
+        for (let x = 0; x < w; x++) {
+          work[p++] += a * cos;
+          work[p++] += b * cos;
+          work[p++] += c * cos;
+          work[p++] += d * cos;
+          work[p++] += e * cos;
+          work[p++] += f * cos;
+          const old = cos;
+          cos = old * stepC - sin * stepS;
+          sin = sin * stepC + old * stepS;
+        }
+      }
+    }
+    const density = new Float64Array(w * h);
+    for (let j = 0; j < w * h; j++) {
+      let v = 0;
+      for (let t = 6 * j; t < 6 * j + 6; t++) v += work[t] * work[t];
+      density[j] = loss * v;
+      const u = Math.max(0, Math.min(4, density[j] / 8)),
+        index = Math.min(3, Math.floor(u)),
+        alpha = u - index;
+      if (!Number.isFinite(u)) throw Error('Invalid field amplitude');
+      for (let k = 0; k < 3; k++)
+        pixels[4 * j + k] = (1 - alpha) * palette[index][k] + alpha * palette[index + 1][k];
+      pixels[4 * j + 3] = 255;
+    }
+    return density;
+  }
+  return {
+    power,
+    experiment,
+    crossing,
+    response,
+    real,
+    lookup,
+    spectrum,
+    instrument,
+    modeRecord,
+    slice,
+  };
 }
 
 function ExperimentPanels(data) {
@@ -438,6 +545,14 @@ function ExperimentPanels(data) {
     el('spectrumMeshes').hidden = !m.spectra.all;
     el('referenceMesh').setAttribute('aria-pressed', String(spectrumGrid === 'nominal'));
     el('fineMesh').setAttribute('aria-pressed', String(spectrumGrid === 'all'));
+    const other = spectrumGrid === 'all' ? 'nominal' : 'all';
+    el('meshComparison').hidden = !m.spectra.all;
+    if (m.spectra.all) {
+      const alternate = model.spectrum(other);
+      el('mapOtherName').textContent = other === 'all' ? 'Refined estimate' : 'Reference estimate';
+      el('mapOtherDB').textContent =
+        number(alternate.decibels(alternate.project(mapGHz)(mapStrength))) + ' dB';
+    }
     el('mapFinding').textContent =
       'Highest reflection in ' +
       pixels.width +
@@ -446,9 +561,13 @@ function ExperimentPanels(data) {
       ' dB at ' +
       number(peak[0], 3) +
       ' GHz. ' +
-      (spectrumGrid === 'nominal' && mapStrength === model.real(m.band_proof.request.center)
-        ? 'The separate band proof covers this reference design with ±0.1 variation in relative permittivity.'
-        : 'A new field solve checks one point.');
+      (mapStrength === model.real(m.joint[0].request.center)
+        ? 'Across both models, no material in this pattern meets −10 dB everywhere with ±0.1 permittivity variation.'
+        : mapStrength === selected.strength && mapGHz === 25
+          ? 'Fresh field solves confirm a change from passing to failing the −10 dB target under refinement.'
+          : spectrumGrid === 'nominal' && mapStrength === model.real(m.band_proof.request.center)
+            ? 'The separate band proof covers this reference design with ±0.1 variation in relative permittivity.'
+            : 'A new field solve checks one point.');
     const floor = Math.max(
       -100,
       Math.min(-30, Math.floor(Math.min(...showSpectrum.curve.map((v) => v[1]), value) / 10) * 10),
@@ -717,7 +836,153 @@ function ExperimentPanels(data) {
       });
     }
   }
+  const cutButtons = ['cut111', 'cut112', 'cut113', 'cut114', 'cutExact'];
+  const budgets = ['nominal', 'uniform', 'spatial'];
+  let position = 1,
+    budget = 'nominal',
+    phase = 0,
+    drawn = '';
+  const boundString = (q, n) => {
+    const [s, t = '1'] = q.split('/');
+    const v = (BigInt(s) * 10n ** BigInt(n)) / BigInt(t);
+    if (v < 0n) throw Error('Expected positive lower endpoint');
+    return (Number(v) / 10 ** n).toFixed(n);
+  };
+  function lossPlot() {
+    const key = position + '/' + phase;
+    if (drawn === key) return;
+    for (const [side, id] of ['modeLeft', 'modeRight'].entries()) {
+      const canvas = el(id),
+        context = canvas.getContext('2d');
+      const img = context.createImageData(canvas.width, canvas.height);
+      model.slice(position, side, Math.PI * (phase / 100), img.data, canvas.width, canvas.height);
+      context.putImageData(img, 0, 0);
+    }
+    el('phaseReadout').textContent = number(phase / 100, 2) + ' π';
+    drawn = key;
+  }
+  function gapChart() {
+    let out = '';
+    for (let j = 0; j < 5; j++) {
+      const state = model.modeRecord(j, 'nominal');
+      const y = 29 + j * 40,
+        delta = state.right - state.left;
+      const x = 334 + delta * 81,
+        shade = delta > 0 ? cyan : copper;
+      if (j === position)
+        out += '<rect x="2" y="' + (y - 19) + '" width="735" height="38" rx="4" fill="#222b36"/>';
+      out += title(
+        14,
+        y + 5,
+        state.cutoff === 'continuum' ? '∞' : String(state.cutoff),
+        j === position ? white : gray,
+        17,
+      );
+      out += line(73, y, 595, y, '#354453');
+      out += line(334, y, x, y, shade, 10) + dot(x, y, shade, 5.5);
+      out += title(727, y + 5, (delta > 0 ? '+' : '') + number(delta, 5), shade, 17, 'end');
+    }
+    out += line(334, 5, 334, 210, '#83909c', 1, '3 4');
+    out +=
+      title(73, 227, 'Left leads', copper, 15) + title(595, 227, 'Right leads', cyan, 15, 'end');
+    return svg(
+      740,
+      236,
+      'Nominal right minus left power for five Fourier cutoffs. The winner switches three times.',
+      out,
+    );
+  }
+  function resolution() {
+    const item = model.modeRecord(position, budget),
+      claim = item.claim;
+    const rev = claim.kind === 'preference changes',
+      open = claim.status === 'unresolved';
+    for (const [i, id] of cutButtons.entries())
+      el(id).setAttribute('aria-pressed', String(i === position));
+    for (const [j, id] of ['modeNominal', 'modeUniform', 'modeSpatial'].entries())
+      el(id).setAttribute('aria-pressed', String(budgets[j] === budget));
+    el('lossLeft').textContent = number(item.left, 6);
+    el('lossRight').textContent = number(item.right, 6);
+    el('lossGap').textContent =
+      (item.right > item.left ? '+' : '') + number(item.right - item.left, 6);
+    el('resolutionGraph').innerHTML = gapChart();
+    el('modeAnswer').textContent = rev
+      ? 'Either can win'
+      : open
+        ? 'Unresolved'
+        : claim.winner === 'right'
+          ? 'Right leads'
+          : 'Left leads';
+    el('modeAnswer').style.color = rev || open ? white : claim.winner === 'right' ? cyan : copper;
+    el('modeLead').textContent = rev
+      ? 'Reversal threshold · 9.28% to 9.29% of budget'
+      : open
+        ? 'The proof cannot establish a 0.1 lead.'
+        : 'Guaranteed lead ≥ ' + boundString(claim.lower, 5);
+    el('modeDescription').textContent =
+      position === 4
+        ? 'Continuum includes every spatial mode in the periodic equations.'
+        : 'Each wave-vector coordinate has magnitude at most ' +
+          item.cutoff +
+          '. The drive remains fixed.';
+    el('modeBudget').textContent =
+      budget === 'nominal'
+        ? 'Use the exact material law. Any strict lead counts.'
+        : 'Allow ±0.02 shared and ±0.001 per design. Require a lead over 0.1. Errors ' +
+          (budget === 'spatial'
+            ? 'can vary across the entire volume.'
+            : 'are constant throughout each sample.');
+    el('modeInterpret').textContent = rev
+      ? 'Both preferences are possible. The threshold brackets a change of sign, without requiring a lead of 0.1.'
+      : open
+        ? position === 1
+          ? 'Even constant errors can change the winner. Choose Constant to check two competing settings.'
+          : 'Constant errors still allow a robust decision at this cutoff. Spatial errors require a stronger bound.'
+        : position === 4
+          ? 'The right material wins even after the omitted modes are accounted for. This result requires positive loss and periodic boundaries.'
+          : position === 0
+            ? 'Every cutoff from 2 to 111 selects the left material. The untruncated equations select the right.'
+            : position === 3
+              ? 'The right material leads here and on every finer grid, including the continuous model.'
+              : position === 2
+                ? 'This choice disagrees with the continuous model. Increasing the cutoff by just one changes the answer.'
+                : 'This small lead disappears at the next cutoff. Choose Constant to see how little material error it takes to reverse it.';
+    const proof = item.evidence.witness;
+    const rows = Array.isArray(proof) ? proof[0].rows : proof.rows || proof.safe_rows;
+    el('modeCount').textContent =
+      String(rows.reduce((n, t) => n + (t[0] || t[1] || t[2] ? 2 : 1), 0)) +
+      (Array.isArray(proof) || rev ? ' per test' : '');
+    el('modeSlots').textContent =
+      position === 4 ? 'Unbounded' : (3 * (2 * item.cutoff + 1) ** 3).toLocaleString('en-US');
+    lossPlot();
+  }
   function setup() {
+    for (const [i, id] of cutButtons.entries())
+      el(id).onclick = () => {
+        position = i;
+        resolution();
+      };
+    for (const [j, id] of ['modeNominal', 'modeUniform', 'modeSpatial'].entries())
+      el(id).onclick = () => {
+        budget = budgets[j];
+        resolution();
+      };
+    el('modePhase').oninput = (e) => {
+      phase = e.target.valueAsNumber;
+      lossPlot();
+    };
+    el('mapEdge').onclick = () => {
+      mapGHz = 25;
+      mapStrength = selected.strength;
+      showSpectrum();
+    };
+    el('mapJoint').onclick = () => {
+      spectrumGrid = 'all';
+      mapStrength = model.real(m.joint[0].request.center);
+      mapGHz = 25;
+      showSpectrum();
+    };
+
     const switchNames = [
       '−2 / −1',
       '−3 / −2',
@@ -803,6 +1068,7 @@ function ExperimentPanels(data) {
       showSpectrum();
     };
     el('mapOptimum').onclick = () => {
+      spectrumGrid = 'nominal';
       mapStrength = model.real(m.band_proof.request.center);
       mapGHz = model.real(m.band_proof.request.witnesses[0].ghz);
       showSpectrum();
@@ -836,14 +1102,17 @@ function ExperimentPanels(data) {
   return {
     material,
     quantum,
+    resolution,
     exportView: (page) =>
-      page === 'material'
-        ? materialView === 'map'
-          ? chart.experiment(mapGHz, mapStrength)
-          : model.experiment(materialView === 'band' ? selected.strength : strength)
-        : spinView === 'spectrum'
-          ? model.instrument(lineCase).receipt
-          : model.crossing(code),
+      page === 'resolution'
+        ? model.modeRecord(position, budget).evidence
+        : page === 'material'
+          ? materialView === 'map'
+            ? chart.experiment(mapGHz, mapStrength)
+            : model.experiment(materialView === 'band' ? selected.strength : strength)
+          : spinView === 'spectrum'
+            ? model.instrument(lineCase).receipt
+            : model.crossing(code),
   };
 }
 if (typeof module !== 'undefined') module.exports = { ExperimentModels, ExperimentPanels };

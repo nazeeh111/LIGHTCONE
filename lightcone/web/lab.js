@@ -43,7 +43,8 @@
     bulk: ['Sparse heat / 04', 'Cooling a lattice'],
     material: ['Electromagnetics / 05', 'Dielectric design'],
     quantum: ['Quantum dynamics / 06', 'A trillion-spin chain'],
-    proof: ['Reproduction / 07', 'Verification'],
+    resolution: ['Periodic Maxwell / 07', 'Mesh sensitivity'],
+    proof: ['Reproduction / 08', 'Verification'],
   };
   function setPage(p) {
     page = p;
@@ -56,7 +57,7 @@
     $('presets').hidden = p !== 'field' && p !== 'proof';
     if (p === 'bulk') drawCooling();
     if (p === 'proof') audit();
-    if (p === 'material' || p === 'quantum') extended[p]();
+    if (p === 'material' || p === 'quantum' || p === 'resolution') extended[p]();
     if (p === 'field') render();
     if (p === 'space') select(selection);
     if (p === 'coupling') feedback();
@@ -745,7 +746,7 @@
   function download() {
     const evidence = page === 'proof' && !current.key ? saved('challenger') : current;
     const doc =
-      page === 'material' || page === 'quantum'
+      page === 'material' || page === 'quantum' || page === 'resolution'
         ? extended.exportView(page)
         : page === 'space'
           ? {

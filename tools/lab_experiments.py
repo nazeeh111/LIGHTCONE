@@ -27,6 +27,45 @@ def lines():
     return receipts
 
 
+def resolution():
+    from tools.verify_cutoffs import check
+    from tools.verify_offsets import verify as offsets
+    from tools.verify_oracle import check as challenge
+
+    doc = load("examples/periodic.json")
+    study = load("results/cutoffs.json")
+    solved = load("results/periodic-fields.json")
+    check(doc, study)
+    answers = challenge(doc, solved)
+    points = []
+    for row, verified in zip(solved["checks"], answers, strict=True):
+        cutoff = row["cutoff"]
+
+        def extract(label, cutoff=cutoff):
+            records = study["records"][label]
+            return next(r for r in records if r["claim"]["cutoffs"][1] == cutoff)
+
+        nominal = extract("nominal")
+        all_errors = extract("tolerance")
+        if (
+            nominal["claim"]["winner"] != verified["winner"]
+            or nominal["claim"]["status"] != "certified"
+        ):
+            raise ArithmeticError("the two Maxwell methods disagree")
+        item = dict(
+            cutoff=cutoff,
+            nominal=nominal,
+            spatial=all_errors,
+            fields=[dict(power=row[s]["power"], rows=row[s]["rows"]) for s in ("left", "right")],
+        )
+        if all_errors["claim"]["status"] != "certified":
+            other = load(f"results/bias-{cutoff}.json")
+            offsets(all_errors["world"], other)
+            item["uniform"] = other
+        points.append(item)
+    return points
+
+
 def tables():
     model = load("results/material.json")
     optimum = verify(model, load("results/path-proof.json"))
@@ -65,6 +104,9 @@ def tables():
     band_proof = load("results/band-proof.json")
     if band_proof["bindings"]["nominal"] != spectra["nominal"]["binding"]:
         raise ValueError("wrong broadband proof")
+    joint = [load(f"results/{label}-proof.json") for label in ("joint", "joint-zero")]
+    if any(r["bindings"] != {k: v["binding"] for k, v in spectra.items()} for r in joint):
+        raise ValueError("mismatched mesh proof")
     switches = load("results/switches-proof.json")
     verify_family(load("examples/switches.json"), switches)
     first = load("results/first-crossing.json")
@@ -76,6 +118,7 @@ def tables():
             physical=physical,
             spectra=spectra,
             band_proof=band_proof,
+            joint=joint,
             projection=optimum,
             baseline=model["baseline"],
             edited=model["checks"][0]["metrics"],
@@ -83,6 +126,7 @@ def tables():
         ),
         switches=switches,
         lines=lines(),
+        resolution=resolution(),
     )
 
 

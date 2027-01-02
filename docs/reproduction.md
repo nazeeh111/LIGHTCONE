@@ -291,3 +291,41 @@ python -m tools.remote_spin --save build/exterior.json
 ```
 
 The paired benchmark includes separate independent replay costs. See [the report](../papers/12-spectroscopy.md) for the precise scope of the result.
+
+## Check mesh sensitivity
+
+Use the [interval proof](../papers/14-periodic.md) and [independent calculation](../papers/16-field-challenge.md) to distinguish an error in a numerical solve from a genuinely unstable choice. From the project root these checks require Python 3.11 or later, with no numerical packages.
+
+```sh
+python3 tools/verify_cutoffs.py examples/periodic.json results/cutoffs.json
+python3 tools/verify_oracle.py examples/periodic.json results/periodic-fields.json
+python3 tools/verify.py results/bias-112.json
+python3 tools/verify.py results/bias-113.json
+```
+
+The [test file](../tests/test_offsets.py) repeats the offset checks with independently loaded worlds. To generate new field coefficients and verify all laboratory exports, use the normal numerical environment and Node.
+
+```sh
+mkdir -p build
+python -m tools.periodic_study examples/periodic.json --save build/cutoffs.json
+python -m tools.periodic_oracle examples/periodic.json --radius 6 --save build/periodic-fields.json
+python -m tools.offset_study examples/periodic.json build/cutoffs.json --output build
+make web-test
+```
+
+The optional figure renderer uses Sharp 0.35.6 to arrange the actual nominal laboratory pixels. If that package is available, use `node tests/experiments.cjs --graphics | node tools/resolution_figure.cjs build/resolution.png`. Rendering never enters the proof.
+
+## Rebuild the two-grid comparison
+
+For the large runs use new result names and retain their trace directories until the column tables have been checked. Repeating each pencil command on its own output validates and resumes a partial run. The measured per-process costs are in [report 17](../papers/17-material-limit.md).
+
+```sh
+python -m tools.pencil_study --grid nominal --count 24 --output build/base.json --cache build/base-traces
+python -m tools.pencil_study --grid all --count 24 --output build/fine.json --cache build/fine-traces
+python -m tools.column_study build/base.json build/base-traces --save build/columns.json
+python -m tools.column_study build/fine.json build/fine-traces --save build/columns-all.json --history build/subsets.json
+python -m tools.compile_surface build/fine.json build/fine-surface.json --basis cosine --cost build/fine-cost.json
+python -m tools.shape_fields examples/subset.json --output build/subset-checks.json --cache build/subset-traces --point 25 0.783 --point 27.575 0.703
+```
+
+For the reference subset controls, make a copy of the subset input with `grid` set to `nominal` and use a different output and cache. Append `--point 31 0.703 --point 31.5 0.783 --point 32.25 0.783 --point 35 0.703 --point 26.09 0.703 --point 25.85693 0.743` after the two points above. The exact files include timing metadata, so bindings from independent rebuilds can differ. Compare scientific values separately. For the published models, `make check-spectra` rebuilds the polynomial proofs and checks the field summaries.
