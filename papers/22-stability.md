@@ -146,3 +146,22 @@ python3 tools/verify_yee.py build/fresh-run.json --plan build/plan.json --draw b
 ```
 
 A repeated draw or a changed operator is a separate experiment. The bound for the original registry alone does not cover selected results from repeated draws.
+
+## 8. A verified reversal on two finite grids
+
+[Layout 24 loses to 98 on the five-cell grid](../results/yee-all.json). The two grid-specific rankings remain disjoint after the allowances of section 5. The probability statement in section 2 covers these four fixed operators jointly with the other six registered operators.
+
+| Grid | Layout 24 reflected power | Layout 98 reflected power | Lower power |
+|---|---|---|---|
+| Three cells per tile | [0.0371128723402, 0.0371128724222] | [0.0438165281885, 0.0438165282808] | 24 by at least 0.0067036557663 |
+| Five cells per tile | [0.0849161683915, 0.0849161688157] | [0.0754501336725, 0.0754501340840] | 98 by at least 0.0094660343075 |
+
+The five-cell inverse norm ceilings exceed 493 million. Nevertheless a squared signal defect below $4\times10^{-20}$ makes the port error small. The four five-cell field proposals took 162.13 process CPU seconds. All four independent integer stencil evaluations took 1.60 CPU seconds together. Initialization, the 30.76 CPU seconds of common setup, individual assemblies and separate replays are additional costs. The stability solve matters at least as much as field verification when budgeting a computation.
+
+```sh
+python3 tools/verify_yee.py results/yee-all.json
+python -m tools.yee_study all --save build/yee-all.json
+python3 tools/verify_yee.py build/yee-all.json
+```
+
+This is a difference between two controlled finite electromagnetic models of the same nominal geometry. A solver residual alone could not rule out a numerical artifact. This test bounds that mechanism under explicit assumptions. Radiation truncation, constitutive uncertainty, actual manufacture and the continuum ranking require additional evidence.

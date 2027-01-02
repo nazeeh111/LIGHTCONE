@@ -114,6 +114,8 @@ python3 tools/verify_oracle.py examples/periodic.json results/periodic-fields.js
 python3 tools/verify_family_scale.py examples/periodic.json results/period-family.json --pattern 4019 --cutoff 4018
 ```
 
+[A numerical check on the open antenna](papers/22-stability.md) uses an extra random excitation, a reciprocal port correction and an independent fixed-point curl. It bounds a reversal between 24 and 98 on two finite Yee meshes under an explicit probability budget. Run `python3 tools/verify_yee.py results/yee-all.json` to replay the matrix, forcing and arithmetic from the recorded integer totals. The paper gives commands to regenerate the fields and totals.
+
 ## What information can every coarse grid miss?
 
 [Two worlds](papers/21-twins.md) have **identical coarse Maxwell matrices and opposite continuous winners**. The missing information is the orientation of a fine material grating. The automatic search obtained the entire decision map without supplied transitions. A separate complex solver confirmed all 60 precommitted checks on three new material pairs. Holding the coarse choice fixed missed 12.
