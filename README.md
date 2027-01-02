@@ -125,6 +125,18 @@ python3 tools/verify_atlas.py examples/twin-a.json results/twin-a.json --pattern
 
 [Try the search on your own periodic pair](docs/api.md#predict-the-mesh-cutoffs-where-a-decision-changes). The proof applies to the driven, lossy periodic model with specified real permittivity errors.
 
+## Which measurement would settle the choice?
+
+For [nine possible combinations of gratings](papers/24-which-bit.md), the planner found a policy that needs at most two yes-or-no observations. Identifying the full configuration takes four. In an earlier design the material allowance itself could reverse the answer. The engine produces two opposite examples and isolates the ambiguous case.
+
+```sh
+python3 tools/verify_sensor.py examples/revised.json results/revised.json --bits 10
+python3 tools/verify_sensor.py examples/triage.json results/triage.json --bits 011
+python3 tools/audit_sensors.py
+```
+
+The measurements are mathematical observations of Fourier coefficients with a specified error. [Run the planner](docs/api.md#ask-for-only-the-observations-needed-to-decide) on another finite list of periodic materials.
+
 ## Which spins have to stay fixed?
 
 For a [trillion-site quantum chain](papers/07-spin.md), the central spin's infinite-temperature autocorrelation first falls to one half between **0.793371474 and 0.793371482** in model time. The first nine commutators identify nine sites to protect. Arbitrary time-independent Hermitian changes acting wholly outside them preserve this bracket. This is one local observation. The full state is never materialized.

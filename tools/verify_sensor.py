@@ -41,7 +41,9 @@ SCOPE = "minimum observation cutoff then worst-case threshold bits in the declar
 
 def expand(doc):
     need(
-        set(doc) == {"world", "schema", "law", "alternatives", "noise", "limit"}
+        set(doc) - {"explain_reversals"}
+        == {"world", "schema", "law", "alternatives", "noise", "limit"}
+        and type(doc.get("explain_reversals", False)) is bool
         and doc["schema"] == "lightcone/1"
         and doc["law"] == "periodic_measurements"
         and type(doc["limit"]) is int
@@ -141,7 +143,7 @@ def inspect(tree, channels, winners, active):
             set(tree) == {"winner", "possible"}
             and tree["possible"] == active
             and active
-            and tree["winner"] in LABELS
+            and tree["winner"] in (*LABELS, "reversible")
             and all(winners[n] == tree["winner"] for n in active),
             "incorrect sensing decision",
         )
@@ -175,6 +177,26 @@ def inspect(tree, channels, winners, active):
     return max(cost, left, r), 1 + max(d, e)
 
 
+def reversal(base, entries):
+    need(set(entries) == set(LABELS), "opposing demonstrations")
+    for tag in LABELS:
+        case = entries[tag]
+        factors = case["signs"]
+        need(
+            type(factors) is list
+            and len(factors) == 3
+            and all(type(q) is int and -1 <= q <= 1 for q in factors),
+            "bias outside allowance",
+        )
+        common = number(base["shared"]) * factors[0]
+        candidate = dict(base, shared=0, independent=0, margin=0)
+        for name, q in zip(LABELS, factors[1:], strict=True):
+            value = number(base[name]["constant"]) + common + q * number(base["independent"])
+            candidate[name] = dict(base[name], constant=str(value))
+        verified = periodic(candidate, case["proof"])
+        need(verified["winner"] == tag, "no sign reversal")
+
+
 def verify(doc, receipt):
     need(receipt["schema"] == "lightcone.measurements/1", "sensor receipt")
     identical(doc, receipt["world"], "different survey input")
@@ -182,6 +204,13 @@ def verify(doc, receipt):
     comparisons = receipt["comparisons"]
     need(set(comparisons) == set(worlds), "missing alternative")
     winners = {name: periodic(w, comparisons[name])["winner"] for name, w in worlds.items()}
+    if doc.get("explain_reversals"):
+        for name, proofs in receipt["counterexamples"].items():
+            need(name in worlds and winners[name] == "unresolved", "unexpected counterexample")
+            reversal(worlds[name], proofs)
+            winners[name] = "reversible"
+    else:
+        need("counterexamples" not in receipt, "unrequested counterexamples")
     channels = {key: (n, t) for key, n, t in effects(doc, worlds)}
     cap, depth = lower_bounds(winners, channels)
     if cap is None:
@@ -212,6 +241,12 @@ def query(receipt, sequence):
         return dict(status="unresolved")
     if "test" in node:
         return dict(status="measurement_required", test=node["test"])
+    if node["winner"] == "reversible":
+        return dict(
+            status="ambiguous",
+            possible=node["possible"],
+            reason="opposite choices under permitted biases",
+        )
     return dict(status="certified", **node)
 
 

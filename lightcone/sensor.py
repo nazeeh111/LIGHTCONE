@@ -3,7 +3,7 @@
 from copy import deepcopy
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import pairwise
+from itertools import pairwise, product
 
 from .periodic import NAMES, ZERO, PeriodicPair, _number, compare_periodic
 
@@ -14,7 +14,9 @@ SCOPE = "minimum observation cutoff then worst-case threshold bits in the declar
 def scenarios(doc):
     if (
         type(doc) is not dict
-        or set(doc) != {"schema", "law", "world", "alternatives", "noise", "limit"}
+        or set(doc) - {"explain_reversals"}
+        != {"schema", "law", "world", "alternatives", "noise", "limit"}
+        or type(doc.get("explain_reversals", False)) is not bool
         or doc["schema"] != "lightcone/1"
         or doc["law"] != "periodic_measurements"
         or type(doc["alternatives"]) is not list
@@ -138,11 +140,47 @@ def optimize(doc, worlds, winners):
     return limits[lo], depth, tree
 
 
+def _opposite(world):
+    """Try a center and corners of the common and individual bias box.
+
+    Two opposing certificates prove genuine ambiguity of the preference
+    under the material assumptions. A failed search never proves stability.
+    """
+    a, d = map(_number, (world["shared"], world["independent"]))
+    if not a and not d:
+        return None
+    seen = set()
+    evidence = {}
+    for c, f, g in [(0, 0, 0), *product((1, -1), (-1, 1), (1, -1))]:
+        deltas = (c * a + f * d, c * a + g * d)
+        if deltas in seen:
+            continue
+        seen.add(deltas)
+        item = dict(world, shared=0, independent=0, margin=0)
+        for key, offset in zip(NAMES, deltas, strict=True):
+            item[key] = dict(world[key], constant=str(_number(world[key]["constant"]) + offset))
+        test = compare_periodic(item)
+        who = test["claim"]["winner"]
+        if who in NAMES:
+            evidence.setdefault(who, dict(signs=[c, f, g], proof=test))
+        if len(evidence) == 2:
+            return evidence
+    return None
+
+
 def design_measurements(doc):
     """Build a policy and a checkable all-mode trial comparison for each scenario."""
     worlds = scenarios(doc)
     proofs = {key: compare_periodic(w) for key, w in worlds.items()}
     winners = {n: r["claim"]["winner"] for n, r in proofs.items()}
+    conflicts = {}
+    if doc.get("explain_reversals"):
+        for n, world in worlds.items():
+            if winners[n] == "unresolved":
+                example = _opposite(world)
+                if example is not None:
+                    conflicts[n] = example
+                    winners[n] = "reversible"
     result = optimize(doc, worlds, winners)
     cap, depth, tree = result if result else (None, None, None)
     claim = dict(
@@ -154,6 +192,7 @@ def design_measurements(doc):
     )
     return dict(
         schema="lightcone.measurements/1",
+        **({"counterexamples": conflicts} if doc.get("explain_reversals") else {}),
         world=deepcopy(doc),
         comparisons=proofs,
         tree=tree,
@@ -175,5 +214,11 @@ def next_measurement(receipt, bits=""):
             raise ValueError("observation after terminal decision")
         node = node["at_least" if v == "1" else "below"]
     if "winner" in node:
+        if node["winner"] == "reversible":
+            return dict(
+                status="ambiguous",
+                possible=list(node["possible"]),
+                reason="opposite choices under permitted biases",
+            )
         return dict(status="certified", winner=node["winner"], possible=list(node["possible"]))
     return dict(status="measurement_required", test=deepcopy(node["test"]))

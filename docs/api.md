@@ -429,3 +429,20 @@ python3 tools/verify_atlas.py examples/twin-a.json build/twin-a.json --pattern 3
 ```
 
 Omit the cutoff to ask the verifier for the continuous case. Omit both arguments to view the complete map. Endpoints of `ranges_at_113` are integer labels. To decode a label m at a new K use `a = (m + 56) // 113` and `m + a * (K - 113)`. A null upper endpoint includes the continuum. The [twin experiment](../papers/21-twins.md) explains what information a coarse calculation may be missing.
+
+## Ask for only the observations needed to decide
+
+A [periodic_measurements program](../examples/revised.json) attaches up to 12 named alternatives to a common `periodic_maxwell` comparison. Each alternative adds two lists of cosine terms. `limit` bounds the observation cutoff. `noise` is the absolute additive measurement error before thresholding. The program compiles a decision tree and an independent power certificate per alternative. Setting `explain_reversals` to true also looks for opposite winners inside the permitted material uncertainties.
+
+```python
+from pathlib import Path
+import json
+from lightcone import design_measurements, next_measurement
+
+policy = design_measurements(json.loads(Path("examples/revised.json").read_text()))
+print(next_measurement(policy))
+print(next_measurement(policy, "1"))
+print(next_measurement(policy, "10"))
+```
+
+Use the real Fourier coefficient at the requested harmonic. A 1 means the measured value was at least the threshold. A 0 means it was smaller. A response can request the next measurement, identify a certified winner, flag alternative classes with a known reversal as ambiguous, or report an unresolved policy. A certified tree can include an explicit ambiguity branch. The measurement class, mathematical lower bounds and limitations are in [Which bit?](../papers/24-which-bit.md). For untrusted policies run `python3 tools/verify_sensor.py examples/revised.json results/revised.json --bits 10`.
