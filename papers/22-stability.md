@@ -84,3 +84,65 @@ The registered experiment uses $\tau=0$. No estimate of material, discretization
 Each trial component is an integer multiple of $2^{-p}$ for $40\le p\le 56$. The checker rounds the first curl once, then rounds the defect once, in that same unit. If $L$ bounds the largest sum of real and imaginary absolute values of any derivative entry, at most four such entries reach a second curl component. The Euclidean rounding bound is $\sqrt{2n}(1+4L)2^{-p-1}$. The checker calculates squared norms and the unconjugated corrected port product with signed integer accumulation. Range checks reject overflow risks. A separate rational calculation rounds square roots outwards.
 
 This is a digital experiment. The proposed fields need not be trusted, but the coefficient assembly, checker implementation, random source and mathematics do. A compact log of integer sums can replay the arithmetic **conditional on those sums**. To repeat the residual check, regenerate trial fields and run the stencil again. Different linear algebra libraries may produce different trials. Matrix identifiers must match. Without this check, a digest of a field does not prove its residual.
+
+## 5. From digital coefficients to an exact-arithmetic mesh
+
+The [matrices](https://github.com/nazeeh111/LIGHTCONE/commit/aebb321992621af17d2d2ff76ddca3a3d5d2502c) and [draw](https://github.com/nazeeh111/LIGHTCONE/commit/e9f9f79c83c0c81daf5104d2521d6059312c6948) are public. The random bits occupy 952,194 bytes before base64 encoding. At the largest mesh the explicitly tested system has 4,471,824 complex unknowns. The corresponding original uncompressed Yee grid has 17,827,968 electric components. The difference comes from two exact reflection symmetries and adding explicit conductor currents.
+
+A [second assembler](../tools/verify_yee_mesh.py) uses just integer and rational arithmetic for its error bounds. It checks the three spatial differences, masks, exact cell fractions touching each edge, ground rows, feed and normalization. With a [small dictionary](../results/yee-tables.json) of rounded constants, it regenerates every byte of the ten operator fingerprints. The nominal reference uses exactly the stated decimal constants, 25.46 GHz, a reference length of 1/6000 meter, and the exterior growth factor 6/5 up to width 3 in reference units. Depth is 25/3 units. The feed sheet has width 2 units. The complex stretch at distance $d$ in grid steps from the nearest end is $1-100i\max(0,1-d/10)^{7/2}$. The mirror central edge receives its $\sqrt{2}$ factor. The integer grid sizes, padding rule, boundary treatment, materials and physical drive remain fixed.
+
+For a sign-corrected gradient coefficient $q$ and the corresponding ideal $t$, write $t^2=f/y$, with $f=1$ or 2 and $y$ the product of the two stretched cell lengths. Both $q,t$ occupy the first quadrant. Therefore
+
+$$
+ |t-q|\le \frac{|f-q^2y|}{|y|\max(\mathrm{Re}\,q,\mathrm{Im}\,q)} .
+$$
+
+The verifier bounds both stretch factors by integer square roots, and encloses $\pi$ by two alternating series in Machin's formula. At most four derivative entries occur in a row or column of the curl. Thus an entry error bounded by $d$ gives a curl norm error bounded by $4d$. The change in the curl product is bounded by $4d(2\lVert C\rVert+4d)$, to which we add the largest diagonal error. The operator norm allowances $\tau$ come to less than $1.46\times10^{-13}$, $4.80\times10^{-13}$ and $5.88\times10^{-13}$ on the three grids.
+
+Let the port and conversion scale errors be bounded by $\xi$ and $s$. With $U\ge\|u\|$, the residual bound becomes $R+\xi+\tau U$. The difference of the stationary port expression adds at most $2\xi U+\tau U^2$. Thus for $c=b^Tu+u^T\hat r$ the physical impedance on this exact-arithmetic mesh is inside the disk centered at $i\lambda c$ with radius
+
+$$
+ (\lambda+s)\left[U(e+2\xi+\tau U)
+ +\frac{M}{1-M\tau}(R+\xi+\tau U)^2\right]+s|c|.
+$$
+
+This extends the registered $\tau=0$ calculation using the same good event, without spending further probability. The open-domain limit remains unknown.
+
+The [replay](../tools/verify_yee.py) checks the probability bound with positive Taylor sums. It rebuilds the random forcing via [packed big integers](../tools/check_forcing.py) and compares the reported digest. Instead of transforming the disk a second time, it extremizes $|Z-50|^2-t|Z+50|^2$ over the impedance disk to verify a lower or upper target $t$. It checks boundary and interior extrema. The [Lean checks](../proofs/Excitation.lean) cover the scalar stability gate, a symmetric bilinear identity, continuation, a quadratic remainder implication, the circle-level identity and final risk arithmetic. They assume the relevant analytic inequalities. Probability, array code, and electromagnetic assembly have separate arguments.
+
+## 6. A discrepancy worth keeping
+
+The [first registered results](../results/yee-nominal.json) bound the three-cell digital reflected power of layout 24 between 0.0371128723787541 and 0.0371128723836833. The initial field measurement, about 0.03711287238644, lies just outside. A [diagnostic](../results/diagnostic-24.json) takes the original full electric field, reconstructs the explicit currents and checks those same unknowns in the augmented equations. This preserves the original observations.
+
+| Requested relative tolerance | Extra iterations | Uncorrected power from full fields |
+|---:|---:|---:|
+| $2\times10^{-11}$ | 32 from zero | 0.03711287238644 |
+| $2\times10^{-13}$ | 12 | 0.03711287238161 |
+| $2\times10^{-14}$ | 9 | 0.03711287238120 |
+
+Changing the representation of the uncorrected port perturbed these numbers by less than $2\times10^{-15}$. All three independently corrected intervals agree, and tightening the solve put the uncorrected result inside the registered interval. This is evidence that iteration accuracy matters even for a tiny residual. The wider interval for the exact-arithmetic mesh also includes the original estimate. A difference of a few trillionths cannot explain this experiment's observed design reversal.
+
+On the three-cell mesh, including coefficient and port allowances, layout 24 beats 98 by at least 0.00670365 in reflected power. In the second group, 189 beats 22 by at least 0.00625601. These statements use the probabilistic stability event. The challenger costs an additional volume solve per operator. The ranking prediction was already committed using small reduced models. A later check does not retroactively make that prediction free of modeling error.
+
+## 7. Reproduce the checks
+
+```sh
+python3 tools/verify_yee_mesh.py
+python3 tools/verify_yee.py results/yee-nominal.json
+make
+python -m tools.yee_study nominal --save build/yee-nominal.json
+python3 tools/verify_yee.py build/yee-nominal.json
+python -m tools.port_diagnostic 24 --save build/diagnostic.json
+```
+
+The first two commands verify the input and the conditional ledger. The next three repeat the actual numerical trials and integer checks. Every field trial stays in memory. Use an unused destination to recompute. A valid existing ledger is resumed by skipping its completed prefix. The matrix binding is strict. To work on a platform where assembly produces different last bits, fix a new local registry, generate new tables, then draw independently using the following sequence.
+
+```sh
+python -m tools.excitation_study fix --save build/plan.json
+python -m tools.yee_coefficients --plan build/plan.json --save build/tables.json
+python -m tools.excitation_study draw --plan build/plan.json --save build/draw.json
+python -m tools.yee_study nominal --plan build/plan.json --draw build/draw.json --save build/fresh-run.json
+python3 tools/verify_yee.py build/fresh-run.json --plan build/plan.json --draw build/draw.json --tables build/tables.json
+```
+
+A repeated draw or a changed operator is a separate experiment. The bound for the original registry alone does not cover selected results from repeated draws.
