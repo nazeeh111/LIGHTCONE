@@ -77,6 +77,8 @@ def checked_regions(doc, receipt):
             stack.append((node["after"], mid + 1, last, upper))
             stack.append((node["before"], first, mid, upper))
             continue
+        required = {"winner", "minimum", "lower", "witness"}
+        need(required <= set(node), "missing mesh fields")
         lower = node["lower"]
         need(
             type(lower) is int
@@ -85,11 +87,11 @@ def checked_regions(doc, receipt):
             and node["winner"] in LABELS,
             "invalid mesh strip",
         )
-        required = {"winner", "minimum", "lower", "witness"}
         if lower > start:
             # Check exact adjacency for every K, including the unbounded tail.
             need(line(lower - 1)[0] == line(lower)[0], "cutoff adjacency")
             required.add("rest")
+            need("rest" in node, "missing smaller cutoffs")
             stack.append((node["rest"], first, last, lower - 1))
         need(
             set(node) == required and set(node["witness"]) == {"rows", "majorant"},

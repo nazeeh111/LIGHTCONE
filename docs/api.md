@@ -403,3 +403,29 @@ For a portable description send `{"op":"plan","world":...}` and `{"op":"run","wo
 - Run `make swift-test` for [Swift on Apple Silicon](../examples/native.swift). Its module map imports [the same C interface](../include/lightcone/c_api.h).
 - Complex inputs contain consecutive real and imaginary binary64 components in row-major order. A handle owns its copy of the matrix. `lc_edit` with acceptance zero is speculative. An accepted operation advances the revision. Destroy a handle once and serialize its operations. The last native error is thread-local.
 - The stable interoperability surface in this release is the documented pivot and sweep ABI. Other dynamic-library entry points support the Python package. GPU execution is optional and experimental.
+
+## Predict the mesh cutoffs where a decision changes
+
+A [periodic_scales program](../examples/twin-a.json) embeds a periodic Maxwell comparison with no prescribed cutoff. In each grating wave vector, ±113 stands for ±K, the same integer K ≥ 113. The other coordinates and drive wave vectors have magnitude at most 16 per coordinate. Use at most 16 cosines per medium and at most 2,048 signed modes per real field. The search tries up to `max_nodes` regions (1–256). Enter decimal and fraction parameters as strings to specify exact values.
+
+```python
+import json
+from pathlib import Path
+from lightcone import atlas_query, discover_scales
+
+question = json.loads(Path("examples/twin-a.json").read_text())
+proof = discover_scales(question)
+for cutoff in (3251, 3252, None):
+    print(cutoff, atlas_query(proof, 3253, cutoff))
+```
+
+`None` means the continuous periodic problem. Returned minima are exact rational lower bounds for the winner's advantage. They apply throughout the containing region. A partial result can have both certified and unresolved regions. The original proof is in the `evidence` field when using `./lc run` or the JSON session. Use `atlas_query` only on locally produced or checked evidence.
+
+```sh
+./lc plan examples/twin-a.json
+./lc run examples/twin-a.json --evidence-only -o build/twin-a.json
+python3 tools/verify.py build/twin-a.json --world examples/twin-a.json
+python3 tools/verify_atlas.py examples/twin-a.json build/twin-a.json --pattern 3253 --cutoff 3252
+```
+
+Omit the cutoff to ask the verifier for the continuous case. Omit both arguments to view the complete map. Endpoints of `ranges_at_113` are integer labels. To decode a label m at a new K use `a = (m + 56) // 113` and `m + a * (K - 113)`. A null upper endpoint includes the continuum. The [twin experiment](../papers/21-twins.md) explains what information a coarse calculation may be missing.

@@ -114,6 +114,17 @@ python3 tools/verify_oracle.py examples/periodic.json results/periodic-fields.js
 python3 tools/verify_family_scale.py examples/periodic.json results/period-family.json --pattern 4019 --cutoff 4018
 ```
 
+## What information can every coarse grid miss?
+
+[Two worlds](papers/21-twins.md) have **identical coarse Maxwell matrices and opposite continuous winners**. The missing information is the orientation of a fine material grating. The automatic search obtained the entire decision map without supplied transitions. A separate complex solver confirmed all 60 precommitted checks on three new material pairs. Holding the coarse choice fixed missed 12.
+
+```sh
+python3 tools/verify_twins.py
+python3 tools/verify_atlas.py examples/twin-a.json results/twin-a.json --pattern 3253 --cutoff 3252
+```
+
+[Try the search on your own periodic pair](docs/api.md#predict-the-mesh-cutoffs-where-a-decision-changes). The proof applies to the driven, lossy periodic model with specified real permittivity errors.
+
 ## Which spins have to stay fixed?
 
 For a [trillion-site quantum chain](papers/07-spin.md), the central spin's infinite-temperature autocorrelation first falls to one half between **0.793371474 and 0.793371482** in model time. The first nine commutators identify nine sites to protect. Arbitrary time-independent Hermitian changes acting wholly outside them preserve this bracket. This is one local observation. The full state is never materialized.
