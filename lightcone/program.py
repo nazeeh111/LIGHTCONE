@@ -15,6 +15,7 @@ from .linewidth import resolve_linewidth
 from .meter import Meter
 from .periodic import PeriodicPair, compare_periodic
 from .ports import LinearWorld
+from .sensor import design_measurements, scenarios
 from .spectral import SpectralSession
 from .spin import SpinSession, first_crossing
 from .spin_family import solve_spin_family
@@ -24,6 +25,10 @@ from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "periodic_measurements": (
+        "choose the larger Maxwell power with an unknown periodic permittivity",
+        "check all worlds, then minimize observation cutoff and worst-case threshold bits",
+    ),
     "periodic_scales": (
         "(curl curl - permittivity(K) + i loss) E = b, K >= 113",
         "discover sign changes by moving Fourier supports, prove entire families by quartic bounds",
@@ -220,6 +225,14 @@ def plan(doc):
         raise ValueError("expected a lightcone/1 world with a supported law")
     law = doc["law"]
     equation, method = LAWS[law]
+    if law == "periodic_measurements":
+        return dict(
+            law=law,
+            equation=equation,
+            method=method,
+            alternatives=len(scenarios(doc)),
+            observation_cutoff_limit=doc["limit"],
+        )
     if law == "periodic_scales":
         pair = validate_scales(doc)
         return dict(
@@ -274,7 +287,10 @@ class Laboratory:
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "periodic_scales":
+        if law == "periodic_measurements":
+            receipt = design_measurements(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "periodic_scales":
             receipt = discover_scales(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "periodic_maxwell":

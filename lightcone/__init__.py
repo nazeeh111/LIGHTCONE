@@ -22,6 +22,7 @@ from .ports import LinearWorld, Response, contact
 from .program import Laboratory, plan, run
 from .robust import bilinear_power, robust_design, robust_edit
 from .search import Experiment, Pivots, search
+from .sensor import design_measurements, next_measurement
 from .spectral import SineLaw, SpectralSession, solve_spectral
 from .spin import SpinResponse, SpinSession, first_crossing, solve_spin
 from .spin_family import solve_spin_family
@@ -78,11 +79,13 @@ __all__ = [
     "compile_inverse",
     "compile_material",
     "contact",
+    "design_measurements",
     "discover_scales",
     "family_plan",
     "first_crossing",
     "green",
     "material_sequence",
+    "next_measurement",
     "patterned_world",
     "plan",
     "predicted_reflection",

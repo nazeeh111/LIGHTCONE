@@ -16,6 +16,7 @@ if __package__:
         verify_lattice,
         verify_offsets,
         verify_periodic,
+        verify_sensor,
         verify_spectral,
         verify_spectroscopy,
         verify_spin,
@@ -28,11 +29,13 @@ else:
     import verify_lattice
     import verify_offsets
     import verify_periodic
+    import verify_sensor
     import verify_spectral
     import verify_spectroscopy
     import verify_spin
 
 HANDLERS = {
+    "lightcone.measurements/1": verify_sensor.verify,
     "lightcone.scale-atlas/1": verify_atlas.verify,
     "lightcone.uniform-offsets/1": verify_offsets.verify,
     "lightcone.periodic-pair/1": verify_periodic.verify,
