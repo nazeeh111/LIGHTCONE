@@ -9,6 +9,7 @@ from pathlib import Path
 
 if __package__:
     from . import (
+        verify_atlas,
         verify_budget,
         verify_heat,
         verify_inverse,
@@ -20,6 +21,7 @@ if __package__:
         verify_spin,
     )
 else:
+    import verify_atlas
     import verify_budget
     import verify_heat
     import verify_inverse
@@ -31,6 +33,7 @@ else:
     import verify_spin
 
 HANDLERS = {
+    "lightcone.scale-atlas/1": verify_atlas.verify,
     "lightcone.uniform-offsets/1": verify_offsets.verify,
     "lightcone.periodic-pair/1": verify_periodic.verify,
     "lightcone.spin-resolution/1": verify_spectroscopy.verify_resolution,
@@ -60,10 +63,19 @@ def replay(receipt, world=None):
         status=claim.get("status", "certified"),
         checked=claim,
     )
-    if receipt["schema"]=="lightcone.uniform-offsets/1":
-        result["verification_scope"]="Spatially constant, additive real permittivity offsets. The reversal test concerns the sign alone."
-    if receipt["schema"]=="lightcone.periodic-pair/1":
-        result["verification_scope"]="Continuous periodic Maxwell model or specified Galerkin cutoffs, bounded real permittivity errors, fixed positive loss."
+    if receipt["schema"] == "lightcone.uniform-offsets/1":
+        result["verification_scope"] = (
+            "Spatially constant, additive real permittivity offsets. The reversal test concerns the sign alone."
+        )
+    if receipt["schema"] == "lightcone.scale-atlas/1":
+        result["verification_scope"] = (
+            "Only the marked regions of the moving periodic Maxwell model are certified. "
+            "The search trace records the proposal cost and is outside the proof."
+        )
+    if receipt["schema"] == "lightcone.periodic-pair/1":
+        result["verification_scope"] = (
+            "Continuous periodic Maxwell model or specified Galerkin cutoffs, bounded real permittivity errors, fixed positive loss."
+        )
     if receipt["schema"].startswith("lightcone.spin"):
         result["verification_scope"] = (
             "Moment evidence and positive bounds only. Execution history is unaudited. "

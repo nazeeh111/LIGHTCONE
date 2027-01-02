@@ -2,6 +2,7 @@
 
 from .antenna import Board
 from .asymmetric import SharedBoard
+from .atlas import atlas_query, discover_scales
 from .band import band_design, band_window
 from .box import Box, Compiler
 from .columns import ColumnModel, search_columns
@@ -67,6 +68,7 @@ __all__ = [
     "VolumeSolver",
     "WaveWorld",
     "antenna_model",
+    "atlas_query",
     "band_design",
     "band_window",
     "bilinear_power",
@@ -76,6 +78,7 @@ __all__ = [
     "compile_inverse",
     "compile_material",
     "contact",
+    "discover_scales",
     "family_plan",
     "first_crossing",
     "green",

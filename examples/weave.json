@@ -1,0 +1,27 @@
+{
+  "schema": "lightcone/1",
+  "law": "periodic_scales",
+  "world": {
+    "schema": "lightcone/1",
+    "law": "periodic_maxwell",
+    "loss": "0.23",
+    "drive": [
+      [1, 0, 2, 2, 1, -1],
+      [2, -1, 0, "1/4", "1/2", "1/2"]
+    ],
+    "left": {
+      "constant": "4.94",
+      "cosines": [[1, 1, -1, "0.17"], [1, -1, 0, "-0.14"], [113, -1, 2, "1.32"]]
+    },
+    "right": {
+      "constant": "5.06",
+      "cosines": [[1, 1, -1, "-0.16"], [1, -1, 0, "0.11"], [2, 113, -1, "1.58"]]
+    },
+    "shared": 0,
+    "independent": 0,
+    "margin": 0,
+    "max_modes": 384,
+    "bits": 56
+  },
+  "max_nodes": 96
+}

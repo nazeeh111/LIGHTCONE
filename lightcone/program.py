@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 
 from .antenna import FREQUENCIES, Board
+from .atlas import discover_scales
+from .atlas import validate as validate_scales
 from .compile import Archive
 from .inverse import InverseSession
 from .linewidth import resolve_linewidth
@@ -22,6 +24,10 @@ from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "periodic_scales": (
+        "(curl curl - permittivity(K) + i loss) E = b, K >= 113",
+        "discover sign changes by moving Fourier supports, prove entire families by quartic bounds",
+    ),
     "periodic_maxwell": (
         "(curl curl - permittivity + i loss) E = b on the 3D torus",
         "compare dissipated powers by complementary real trials and exact Fourier residuals",
@@ -214,6 +220,16 @@ def plan(doc):
         raise ValueError("expected a lightcone/1 world with a supported law")
     law = doc["law"]
     equation, method = LAWS[law]
+    if law == "periodic_scales":
+        pair = validate_scales(doc)
+        return dict(
+            law=law,
+            equation=equation,
+            method=method,
+            minimum_pattern=113,
+            trial_mode_budget=pair.limit,
+            node_budget=doc["max_nodes"],
+        )
     if law == "periodic_maxwell":
         pair = PeriodicPair.read(doc)
         return dict(
@@ -258,7 +274,10 @@ class Laboratory:
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "periodic_maxwell":
+        if law == "periodic_scales":
+            receipt = discover_scales(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "periodic_maxwell":
             receipt = compare_periodic(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "spin_family":

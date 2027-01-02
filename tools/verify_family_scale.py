@@ -38,7 +38,7 @@ def vector(k, d):
     return tuple(moving(n, d) for n in k)
 
 
-def structure(doc, active, bottom, top):
+def structure(doc, active, bottom, top, *, general=False):
     """Prove independence of the labels and constancy of every projection mask."""
     for row in doc["drive"]:
         need(all(line(x)[0] == 0 for x in row[:3]), "moving drive")
@@ -50,7 +50,8 @@ def structure(doc, active, bottom, top):
             offsets.update((k, tuple(-j for j in k)))
             if any(line(t)[0] for t in k):
                 slopes.append(k)
-        need(slopes == [(113, 1, 0) if i == 0 else (1, 113, 2)], "different fine material law")
+        if not general:
+            need(slopes == [(113, 1, 0) if i == 0 else (1, 113, 2)], "different fine material law")
     # If n_i = a_i K + b_i, 2|b_i| < BASE makes distinct labels
     # disjoint and makes their lexicographic order independent of K.
     # For each possible sum check that no offset carries between labels.
@@ -99,7 +100,7 @@ def polynomial(values):
     return result
 
 
-def control(receipt):
+def control(receipt, *, general=False):
     """Bernstein coefficients on z=(d-1)/d in [0,1] for the unscaled gap."""
     doc = receipt["world"]
     claim = receipt["claim"]
@@ -110,7 +111,7 @@ def control(receipt):
     other = LABELS[1 - LABELS.index(name)]
     bottom, top = claim["cutoffs"]
     top = None if top == "continuum" else top
-    structure(doc, set(u) | set(v), bottom, top)
+    structure(doc, set(u) | set(v), bottom, top, general=general)
     prices = None
     out = []
     for d in range(1, 7):
