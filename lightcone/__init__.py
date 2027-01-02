@@ -2,7 +2,7 @@
 
 from .antenna import Board
 from .asymmetric import SharedBoard
-from .band import band_design
+from .band import band_design, band_window
 from .box import Box, Compiler
 from .columns import ColumnModel, search_columns
 from .compile import Archive, SplitCompiler
@@ -68,6 +68,7 @@ __all__ = [
     "WaveWorld",
     "antenna_model",
     "band_design",
+    "band_window",
     "bilinear_power",
     "compare_periodic",
     "compare_reflection",

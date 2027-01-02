@@ -1,0 +1,32 @@
+{
+  "proposal": {
+    "rss_peak_bytes": 79446016,
+    "footprint_peak_bytes": 84148776,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.062770075,
+    "wall_s": 2.7914108330005547,
+    "cpu_s": 0.11929500000000015
+  },
+  "compressed_only": {
+    "rss_peak_bytes": 79446016,
+    "footprint_peak_bytes": 84148776,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.043822485,
+    "wall_s": 2.229694207999273,
+    "cpu_s": 0.08165200000000006
+  },
+  "full": {
+    "rss_peak_bytes": 79446016,
+    "footprint_peak_bytes": 84148776,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 21.463065991,
+    "wall_s": 1255.4522898330033,
+    "cpu_s": 46.916869
+  }
+}

@@ -206,3 +206,72 @@ def band_design(surfaces, allowance, *, samples=1001, places=7):
         counterexamples=missed,
         interior_peaks=len(peaks),
     )
+
+
+def band_window(surfaces, power_limit="1/10", *, digits=7):
+    """Propose one feasible strength interval and exclude its exterior with adverse frequencies.
+
+    The entire interval and both exterior covers require verification. Multiple
+    disconnected windows, near-tangencies and grid aliasing may defeat this search.
+    """
+    from scipy.optimize import brentq
+
+    if (
+        type(surfaces) not in (list, tuple)
+        or not 1 <= len(surfaces) <= 7
+        or any(not isinstance(m, PowerSurface) or tuple(m.band) != (25, 35) for m in surfaces)
+        or len({m.grid for m in surfaces}) != len(surfaces)
+        or type(power_limit) not in (Q, str, int)
+        or not 0 < Q(power_limit) < 1
+        or type(digits) is not int
+        or not 4 <= digits <= 10
+    ):
+        raise ValueError("expected a fractional ceiling on registered 25–35 GHz surfaces")
+    ceiling = Q(power_limit)
+    g = np.linspace(25.0, 35.0, 501)
+    t = np.linspace(0.0, 1.0, 1001)
+    values = np.maximum.reduce([m.sweep(g, t).max(axis=1) for m in surfaces])
+    ids = np.flatnonzero(values < float(ceiling))
+    if not len(ids) or ids[0] == 0 or ids[-1] == len(t) - 1 or np.any(np.diff(ids) > 1):
+        raise ArithmeticError("no single interior window resolved")
+
+    def worst(x):
+        return max((_peaks(m, g, x)[0], m.grid) for m in surfaces)
+
+    def boundary(j, k):
+        root = brentq(lambda x: worst(x)[0][0] - float(ceiling), t[j], t[k], xtol=1e-12)
+        return Q(round(root * 10**digits), 10**digits)
+
+    a, b = boundary(ids[0] - 1, ids[0]), boundary(ids[-1], ids[-1] + 1)
+    slack = Q(2, 10**digits)
+    if not 0 < a - slack < a + slack < b - slack < b + slack < 1:
+        raise ArithmeticError("empty or unresolved bracket")
+    witnesses = []
+    lookup = {m.grid: m for m in surfaces}
+    for left, right, start in [(0, a - slack, a - slack), (b + slack, 1, b + slack)]:
+        points = np.linspace(float(left), float(right), 2001)
+        current = np.zeros_like(points)
+        x = float(start)
+        local = []
+        for _ in range(24):
+            (_, frequency), label = worst(x)
+            exact = Q(round(frequency * 10**8), 10**8)
+            watch = dict(grid=label, ghz=str(exact))
+            if watch in local:
+                raise ArithmeticError("witness rounds too coarsely")
+            local.append(watch)
+            np.maximum(current, lookup[label].power(float(exact), points), out=current)
+            i = int(np.argmin(current))
+            if current[i] > float(ceiling):
+                break
+            x = points[i]
+        else:
+            raise ArithmeticError("no small exterior frequency cover")
+        witnesses.append(local)
+    return dict(
+        power_limit=str(ceiling),
+        band_ghz=["25", "35"],
+        inner=list(map(str, (a + slack, b - slack))),
+        outer=list(map(str, (a - slack, b + slack))),
+        exclusions=witnesses,
+    )

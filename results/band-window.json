@@ -1,0 +1,73 @@
+{
+  "schema": "lightcone.band-window/1",
+  "scope": "stored reciprocal projections only",
+  "bindings": {
+    "nominal": {
+      "model": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988",
+      "chart": "38013cd3850af5273176aa4d2523c06a30c10b4693dba2ad798dbc6ecfbedab5"
+    },
+    "all": {
+      "model": "92294736642394e85f77b998074492a94848efd2fdda163501523e1da240c831",
+      "chart": "aeb737e5e8d5055427cb6efbd638329555e443152391fad0b8f6acd0f97db27a"
+    }
+  },
+  "request": {
+    "power_limit": "1/10",
+    "band_ghz": [
+      "25",
+      "35"
+    ],
+    "inner": [
+      "2373199/10000000",
+      "2538529/10000000"
+    ],
+    "outer": [
+      "474639/2000000",
+      "2538533/10000000"
+    ],
+    "exclusions": [
+      [
+        {
+          "grid": "all",
+          "ghz": "1370911073/50000000"
+        }
+      ],
+      [
+        {
+          "grid": "all",
+          "ghz": "25"
+        }
+      ]
+    ]
+  },
+  "projection": {
+    "inside": {
+      "nominal": 1,
+      "all": 1
+    },
+    "outside": [
+      1,
+      1
+    ],
+    "strength_center": "306983/1250000",
+    "strength_half_width": [
+      "16533/2000000",
+      "82669/10000000"
+    ]
+  },
+  "compressed": {
+    "inside": {
+      "nominal": 1,
+      "all": 1
+    },
+    "outside": [
+      1,
+      1
+    ],
+    "strength_center": "306983/1250000",
+    "strength_half_width": [
+      "16533/2000000",
+      "82669/10000000"
+    ]
+  }
+}

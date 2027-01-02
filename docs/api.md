@@ -267,6 +267,21 @@ Estimates carry the binding of the training study. This identifies which study t
 
 To compile a new model, create `PortBuilder(box, metal_mask, end_cells)`, then call `add(ghz, strength)` at distinct, separated frequencies. Each call returns the fresh field. Release it before starting the next sample. Retrieve the projection with `finish()`. This builder uses a fixed rectangular grid with two lateral mirrors, positive real nondispersive media, a fixed conductor mask, the existing driven port and a single edit direction. The [study runner](../tools/pencil_study.py) shows how to retain only the affected edge samples for recovery. Changing the geometry, mesh, material endpoints, port or physics requires recompiling the affected model.
 
+### Specify a ceiling instead of the material tolerance
+
+```python
+import json
+from pathlib import Path
+from lightcone import PowerSurface, band_window
+
+models = [PowerSurface.read(json.loads(Path(path).read_text()))
+          for path in ["results/cosine.json", "results/cosine-all.json"]]
+proposal = band_window(models, power_limit="1/10")
+print(proposal["inner"], proposal["outer"])
+```
+
+The numerical proposal needs an interval proof. The [verified example](../papers/17-material-limit.md) shows the input bindings, checks and the remaining uncertainty in the projection.
+
 ## Estimate one material coefficient
 
 Use [the inverse example](../examples/identify.json) on main. Its nested `world` specifies a fixed continuous diffusion problem. Add `t` times the product of cosines with the spatial frequencies in `harmonic`. The unknown `t` runs from minus `half_range` to plus `half_range`. Its background value can already be present in the fixed world. The output measures the change from that value.

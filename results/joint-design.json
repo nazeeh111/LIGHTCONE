@@ -1,0 +1,57 @@
+{
+  "status": "estimate",
+  "schema": "lightcone.band-design/1",
+  "bindings": {
+    "nominal": "feaec58e474808779e33106413cb78181ded0337aa3ca96fa53f6308e8a19988",
+    "all": "92294736642394e85f77b998074492a94848efd2fdda163501523e1da240c831"
+  },
+  "request": {
+    "band_ghz": [
+      "25",
+      "35"
+    ],
+    "center": "211575559/800000000",
+    "allowance": "1/25",
+    "lower": "216961/2000000",
+    "upper": "108481/1000000",
+    "witnesses": [
+      {
+        "grid": "all",
+        "ghz": "25",
+        "sign": 1,
+        "offset_magnitude": "1/25"
+      },
+      {
+        "grid": "all",
+        "ghz": "2735287591/100000000",
+        "sign": -1,
+        "offset_magnitude": "1/25"
+      }
+    ]
+  },
+  "worst_estimate": 0.10848079138694984,
+  "nominal_strength": 0.26446944875,
+  "grid_samples": 1001,
+  "counterexamples": [],
+  "interior_peaks": 1,
+  "proposal_cost": {
+    "rss_peak_bytes": 119996416,
+    "footprint_peak_bytes": 99402256,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 0.753631345,
+    "wall_s": 9.823338333997526,
+    "cpu_s": 1.1315319999999998
+  },
+  "verification_cost": {
+    "rss_peak_bytes": 119996416,
+    "footprint_peak_bytes": 99402256,
+    "host_ram_bytes": 34359738368,
+    "cpus": 10,
+    "thermal": 0,
+    "process_energy_j": 20.033049767,
+    "wall_s": 675.9479338330057,
+    "cpu_s": 37.918698
+  }
+}

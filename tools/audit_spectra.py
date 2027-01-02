@@ -1,4 +1,4 @@
-"""Reconstruct all stored nominal frequency proofs, retaining one polynomial pair.
+"""Reconstruct the nominal and refined grid proofs, retaining two polynomial pairs.
 
 Exact verification concerns the stored matrices. Field summaries are consistency
 checks only. Use the separate runners to regenerate the actual field arrays.
@@ -10,7 +10,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 if __package__:
-    from . import replay_cosine, verify_band, verify_envelope, verify_surface
+    from . import replay_cosine, verify_band, verify_envelope, verify_surface, verify_window
     from .verify_path import require
     from .verify_robust import check_field, digest, near, same
 else:
@@ -18,6 +18,7 @@ else:
     import verify_band
     import verify_envelope
     import verify_surface
+    import verify_window
     from verify_path import require
     from verify_robust import check_field, digest, near, same
 
@@ -156,6 +157,51 @@ def consistent_fields(doc, study, surface, proof, single, question):
     return {name: max(row["power"] for row in rows if row["case"] == name) for name in expected}
 
 
+def grid_comparison(nominal, chart, question):
+    fine = read("pencil-all")
+    compressed = read("cosine-all")
+    models = [nominal, fine]
+    charts = [chart, compressed]
+    window = read("band-window")
+    exact = verify_window.certify(models, question, charts, window["request"])
+    same(exact, window, "material window")
+    response = {}
+    for prefix in ("joint", "joint-zero"):
+        cert = verify_band.verify(models, question, read(prefix + "-proof"))
+        candidate = read(prefix + "-design")
+        same(candidate["request"], cert["request"], "broadband request")
+        same(candidate["bindings"], cert["bindings"], "broadband input")
+        req = cert["request"]
+        require(
+            Q(req["lower"]) < Q(candidate["worst_estimate"]) < Q(req["upper"])
+            and candidate["nominal_strength"] == float(Q(req["center"])),
+            "inconsistent two-grid proposal",
+        )
+        metrics(candidate, ("proposal_cost", "verification_cost"))
+        response[prefix] = replay_cosine.decision(charts, req, with_budget=True)
+    edge = read("band-edge")
+    source = json.loads((ROOT / "examples" / "band-edge.json").read_text())
+    same(source, dict(question, ghz=25.0, grid="all"), "edge query")
+    require(
+        edge["status"] == "checked"
+        and edge["plan"]["grid"]["preset"] == "all"
+        and edge["largest_check"] == max(edge["checks"].values()),
+        "invalid refined control",
+    )
+    power = check_field(dict(edge, relative=edge["volume_residual"]), 25.0)
+    x = Q(str(question["strength"]))
+    values = [verify_surface.exact_query(m, "25", str(x))["power"] for m in charts]
+    require(
+        Q(values[0][1]) < Q(1, 10) < Q(values[1][0])
+        and power > 0.1
+        and abs(float(Q(values[1][0])) - power) < 1e-6,
+        "unconfirmed change of specification",
+    )
+    return dict(
+        decisions=response, window=window["projection"], edge_intervals=values, edge_check=power
+    )
+
+
 def audit():
     question = json.loads((ROOT / "examples/patterned.json").read_text())
     study = read("pencil")
@@ -194,6 +240,7 @@ def audit():
         optimality_gaps=[r["optimality_gap_below"] for r in proofs],
         stream=stream,
         measured_endpoint_maxima=cases,
+        grid_comparison=grid_comparison(study, two, question),
     )
 
 
