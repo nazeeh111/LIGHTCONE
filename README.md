@@ -93,6 +93,17 @@ python3 tools/verify.py build/fit.json --world examples/identify.json
 
 The second experiment checks three independent inputs against one shared response. Two are compatible and one falls outside the attainable range. One [test run](results/inverse.json) used the same approach for 4,096 separate readings.
 
+## Can 110 grid sizes agree on the wrong design?
+
+[Two periodic dielectrics](papers/14-periodic.md) give the same winner on every Fourier cutoff from 2 to 111. The winner switches at 112, switches back at 113 and switches again at 114. Two real trial functions bound the continuous three-dimensional Maxwell decision, including every omitted mode. A [separate complex-field calculation](papers/16-field-challenge.md) confirmed all three changes. The loss, periodic boundary and material error model are essential. This proof does not apply to the open antenna.
+
+```sh
+python3 tools/verify_cutoffs.py examples/periodic.json results/cutoffs.json
+python3 tools/verify_oracle.py examples/periodic.json results/periodic-fields.json
+```
+
+[An open-antenna challenge](papers/13-protocol.md) separately tests a prediction made before the new field solves. [Its second forecast](papers/15-transfer.md) uses just the first completed seven-cell reading to calibrate 15 pending points and four fresh geometries.
+
 ## Which spins have to stay fixed?
 
 For a [trillion-site quantum chain](papers/07-spin.md), the central spin's infinite-temperature autocorrelation first falls to one half between **0.793371474 and 0.793371482** in model time. The first nine commutators identify nine sites to protect. Arbitrary time-independent Hermitian changes acting wholly outside them preserve this bracket. This is one local observation. The full state is never materialized.
@@ -152,6 +163,9 @@ Read the [run record](results/antenna.json), [independent replay](results/replay
 11. [Ten billion evaluations, or one continuous decision?](papers/11-surface.md)
 12. [How narrow a spectral line can a local calculation resolve?](papers/12-spectroscopy.md)
 13. [Before the field solve, how fragile is the winner?](papers/13-protocol.md)
+14. [When 110 successive electromagnetic grids pick the wrong design](papers/14-periodic.md)
+15. [Can one expensive calibration rescue a mesh prediction?](papers/15-transfer.md)
+16. [Separating a missing calculation from an undecidable preference](papers/16-field-challenge.md)
 
 ## Scope and contributions
 

@@ -4,6 +4,8 @@ A claim needs a specified equation, input, observable and tolerance. A correct c
 
 | Claim | Evidence | What remains open |
 |---|---|---|
+| One periodic medium dissipates more power, including all omitted Fourier modes | [Complementary real trials](../papers/14-periodic.md) with [integer replay](../tools/verify_periodic.py), a separate [complex field check](../papers/16-field-challenge.md) and [conditional Lean inequalities](../proofs/Periodic.lean) | The prescribed periodic model, real error class and positive loss are assumptions. This proof does not cover a radiating antenna. |
+| A constant material offset can reverse the choice | [Exact eight-vertex comparison and attainable counterexample](../tools/verify_offsets.py) | The bracket is for constant shifts scaled jointly. Spatially varying errors may require a different allowance. |
 | The seed leads to the published tile map | [All 1,051 decisions replayed](../results/replay.json) with independent principal factorizations, then 441 tile comparisons | Entrywise or forward-norm equality to the authors' factorization |
 | The reconstructed field solves the target grid to small residual | [Independent curls, boundary, port and far-field checks](../results/field-checks.json) plus smaller sparse oracles | Near a resonance, a small backward residual may coexist with large forward error |
 | Two formulations agree on a fixed antenna | [Six full-volume checks](../results/volume.json) using an axial tridiagonal solver and a separate dielectric iteration | Direct comparison to the authors' factorization or continuum accuracy |

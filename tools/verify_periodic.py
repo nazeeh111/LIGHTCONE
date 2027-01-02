@@ -175,9 +175,7 @@ def price(table, gram):
     return sum(P[i][j] * gram[i][j] for i in range(4) for j in range(4))
 
 
-def verify(doc, evidence):
-    need(type(evidence) is dict and evidence["schema"] == "lightcone.periodic-pair/1", "record")
-    identical(doc, evidence["world"], "input")
+def inputs(doc):
     need(
         set(doc) - {"cutoff"}
         == {
@@ -212,6 +210,21 @@ def verify(doc, evidence):
         "domain",
     )
     scale = 2 ** doc["bits"]
+    need(
+        "cutoff" not in doc
+        or (
+            type(doc["cutoff"]) is int
+            and max(abs(x) for k in b for x in k) <= doc["cutoff"] <= 10**11
+        ),
+        "cutoff",
+    )
+    return loss, shared, individual, margin, b, limit, scale
+
+
+def verify(doc, evidence):
+    need(type(evidence) is dict and evidence["schema"] == "lightcone.periodic-pair/1", "record")
+    identical(doc, evidence["world"], "input")
+    loss, shared, individual, margin, b, limit, scale = inputs(doc)
     V = evidence["witness"]
     need(set(V) == {"rows", "majorant"}, "witness fields")
     u, v = field(V["rows"], limit)

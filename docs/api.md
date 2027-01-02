@@ -30,6 +30,7 @@ Every description below uses `"schema": "lightcone/1"` and a named law. Arrays a
 | [linear_ports](../examples/linear.json) | Real dense operator, forcing, actuators, optional sensors, readout and edits | Observations, implicit Jacobians and the largest relative equation residual |
 | [spin_chain](../examples/spin.json) | Translated Pauli terms and local coefficient replacements | Infinite-temperature correlation of one local Pauli probe over a finite time interval |
 | [spin_crossing](../examples/memory.json) | A spin chain, threshold and desired time width | First downward passage within a verified interval of strict decrease |
+| [periodic_maxwell](../examples/periodic.json) | Two dielectrics, uniform positive loss, vector drive, fabrication allowances and an optional Fourier cutoff | Lower bound on a normalized power difference for all permitted real additive errors |
 | [spin_spectrum](../examples/quantum-line.json) | Pauli Hamiltonian, band, Lorentzian half-width, response and peak tolerances | Rational response functions and an interval for every band maximum |
 | [spin_resolution](../examples/spectral-resolution.json) | Same chain with a width target and bracket precision | Infimum half-width supported by this moment test |
 | [spin_family](../examples/switches.json) | Binary changes to a spin-crossing experiment | All first crossings covered by a disjoint partition of switching patterns |
@@ -122,6 +123,29 @@ print(resolve_linewidth(query, instrument)["claim"]["interval"])
 ```
 
 Frequencies, widths and tolerances are integers or nonnegative rational strings. `linewidth` is the half-width of a unit-height Lorentzian. `tolerance` bounds the width of the response interval everywhere and at the peak. `peak_width` limits the span of all possible maximizing frequencies. The inverse decision uses only the uniform width test. The instrument reuses a prefix across frequency and linewidth changes and can reuse it after edits invisible to that prefix. [The analysis](../papers/12-spectroscopy.md) gives the temperature and interaction assumptions.
+
+## Ask whether the preferred dielectric survives refinement
+
+```python
+import json
+from fractions import Fraction
+from pathlib import Path
+from lightcone import compare_periodic, uniform_offsets
+
+problem = json.loads(Path("examples/periodic.json").read_text())
+result = compare_periodic(problem)
+print(result["claim"]["winner"], float(Fraction(result["claim"]["lower"])))
+coarse = dict(problem, cutoff=112)
+failed = compare_periodic(coarse)
+print(failed["claim"]["status"])
+print(uniform_offsets(coarse, failed)["claim"])
+```
+
+Use the [input example](../examples/periodic.json) as a template. Each drive row contains three integer wave-vector coordinates followed by three real cosine amplitudes. A material has a constant and rows with a wave vector and one scalar amplitude. For cosines, use the sign with the first nonzero coordinate positive. Use integers or decimal or fraction strings. The domain is the periodic cube of side 2π. The observation is normalized dissipated power at one fixed drive. Entries in `claim` other than identifiers, counts and cutoff labels use exact rational strings for numerical bounds.
+
+Omit `cutoff` for the continuous equations. An integer cutoff selects the cubic space of Fourier modes up to that coordinate in absolute value. The certificate also covers every intervening cube in `claim.cutoffs`. A signed mode and its negative count separately toward `max_modes`. `bits` controls the denominator of the real trial values, which is two raised to that power.
+
+`shared` and `independent` are nonnegative pointwise magnitudes of additive real permittivity errors. A winner must have an established advantage larger than `margin`. On an unresolved receipt, `direction` is the side tested and `winner` remains unresolved. The optional `uniform_offsets` follow-up explicitly restricts both errors to constants throughout the material. It can certify either a uniform lead or two opposite preferences within the allowed box. Its reversal bracket concerns sign, without requiring the margin.
 
 ## Tune a three-dimensional dielectric
 

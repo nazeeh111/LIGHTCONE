@@ -14,6 +14,7 @@ from .heat import Heat
 from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
 from .linewidth import resolve_linewidth
+from .offsets import uniform_offsets
 from .pencil import PortBuilder, PortPencil
 from .periodic import PeriodicPair, compare_periodic
 from .ports import LinearWorld, Response, contact
@@ -94,4 +95,5 @@ __all__ = [
     "solve_spin",
     "solve_spin_family",
     "spin_spectrum",
+    "uniform_offsets",
 ]

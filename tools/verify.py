@@ -13,6 +13,7 @@ if __package__:
         verify_heat,
         verify_inverse,
         verify_lattice,
+        verify_offsets,
         verify_periodic,
         verify_spectral,
         verify_spectroscopy,
@@ -23,12 +24,14 @@ else:
     import verify_heat
     import verify_inverse
     import verify_lattice
+    import verify_offsets
     import verify_periodic
     import verify_spectral
     import verify_spectroscopy
     import verify_spin
 
 HANDLERS = {
+    "lightcone.uniform-offsets/1": verify_offsets.verify,
     "lightcone.periodic-pair/1": verify_periodic.verify,
     "lightcone.spin-resolution/1": verify_spectroscopy.verify_resolution,
     "lightcone.spin-spectrum/1": verify_spectroscopy.verify,
@@ -57,6 +60,10 @@ def replay(receipt, world=None):
         status=claim.get("status", "certified"),
         checked=claim,
     )
+    if receipt["schema"]=="lightcone.uniform-offsets/1":
+        result["verification_scope"]="Spatially constant, additive real permittivity offsets. The reversal test concerns the sign alone."
+    if receipt["schema"]=="lightcone.periodic-pair/1":
+        result["verification_scope"]="Continuous periodic Maxwell model or specified Galerkin cutoffs, bounded real permittivity errors, fixed positive loss."
     if receipt["schema"].startswith("lightcone.spin"):
         result["verification_scope"] = (
             "Moment evidence and positive bounds only. Execution history is unaudited. "
