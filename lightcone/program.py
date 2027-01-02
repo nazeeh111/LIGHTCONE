@@ -11,6 +11,7 @@ from .atlas import discover_scales
 from .atlas import validate as validate_scales
 from .compile import Archive
 from .inverse import InverseSession
+from .layers import compare_layers, validate_binary
 from .linewidth import resolve_linewidth
 from .meter import Meter
 from .periodic import PeriodicPair, compare_periodic
@@ -25,6 +26,10 @@ from .validate import full_check
 from .wave import WaveWorld
 
 LAWS = {
+    "binary_maxwell": (
+        "(curl curl - binary permittivity + i loss) E = b exp(i q dot x)",
+        "eliminate every other wave and bound its effect from slab balance and section mixing",
+    ),
     "periodic_measurements": (
         "choose the larger Maxwell power with an unknown periodic permittivity",
         "check all worlds, then minimize observation cutoff and worst-case threshold bits",
@@ -225,6 +230,15 @@ def plan(doc):
         raise ValueError("expected a lightcone/1 world with a supported law")
     law = doc["law"]
     equation, method = LAWS[law]
+    if law == "binary_maxwell":
+        validate_binary(doc)
+        return dict(
+            law=law,
+            equation=equation,
+            method=method,
+            minimum_slabs=doc["slabs"],
+            retained_components=3,
+        )
     if law == "periodic_measurements":
         return dict(
             law=law,
@@ -287,7 +301,10 @@ class Laboratory:
         meter = Meter()
         info = plan(doc)
         law = info["law"]
-        if law == "periodic_measurements":
+        if law == "binary_maxwell":
+            receipt = compare_layers(doc)
+            result = dict(status=receipt["claim"]["status"], evidence=receipt)
+        elif law == "periodic_measurements":
             receipt = design_measurements(doc)
             result = dict(status=receipt["claim"]["status"], evidence=receipt)
         elif law == "periodic_scales":

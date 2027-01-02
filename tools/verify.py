@@ -14,6 +14,7 @@ if __package__:
         verify_heat,
         verify_inverse,
         verify_lattice,
+        verify_layers,
         verify_offsets,
         verify_periodic,
         verify_sensor,
@@ -27,6 +28,7 @@ else:
     import verify_heat
     import verify_inverse
     import verify_lattice
+    import verify_layers
     import verify_offsets
     import verify_periodic
     import verify_sensor
@@ -35,6 +37,7 @@ else:
     import verify_spin
 
 HANDLERS = {
+    "lightcone.binary-power/1": verify_layers.verify,
     "lightcone.measurements/1": verify_sensor.verify,
     "lightcone.scale-atlas/1": verify_atlas.verify,
     "lightcone.uniform-offsets/1": verify_offsets.verify,

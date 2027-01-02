@@ -1,0 +1,30 @@
+{
+  "schema": "lightcone/1",
+  "law": "binary_maxwell",
+  "loss": "0.40",
+  "wave": [
+    1,
+    2,
+    2
+  ],
+  "polarization": [
+    1,
+    "-1/4",
+    "-1/4"
+  ],
+  "slabs": 4096,
+  "mixing": "1/4000",
+  "margin": "0.05",
+  "left": {
+    "axis": "z",
+    "low": "5.94",
+    "high": "11.94",
+    "fraction": "1/2"
+  },
+  "right": {
+    "axis": "x",
+    "low": "5.75",
+    "high": "11.75",
+    "fraction": "1/2"
+  }
+}

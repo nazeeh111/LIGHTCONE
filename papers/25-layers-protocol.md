@@ -23,3 +23,11 @@ At exactly 4096 slabs test three profiles on both axes. Each slab has four equal
 Also test a three-dimensional change of the second stack. In slab 2048, counted from zero, switch to the complementary high pair on exactly half the transverse area. Use the two opposite quarters where the signs of the sines of the two other coordinates agree. This preserves the high fraction at every axial position on that slab at 1/2. Report explicitly whether this instance gets a full independent field solve or an enclosure from a nearby trial, and how much precision is lost.
 
 This study targets information requirements. It does not assume that a capable specialist solver would ever allocate a dense three-dimensional grid for a planar stack.
+
+## First computed bounds, before resolving the interfaces
+
+The [first calculation](../results/layers.json) predicts a left advantage above 0.05343 for every cubic cutoff from 2 through 96. It predicts a right advantage in [1.35488, 1.50882] in the continuous problem. Cutoff 96 is the end of this sufficient prefix. No switch at 97 is asserted. Every comparison uses only the two phase values, their volume fraction, the slab and mixing conditions, the distinguished axes, loss and excitation.
+
+As an additional negative control, exchange the two distinguished axes, leave all electrical parameters fixed and repeat all proposed tests. The [crossed family](../examples/layers-crossed.json) should [retain the left choice](../results/layers-crossed.json) on 2 through 96 and in the continuum. In the continuous problem the left advantage should be in [2.14344, 2.33460]. For each stack test the coarse cutoff at 2 and 96 at least. Use the exact projected Fourier coefficients of the jumps. Record the discrete and continuous results separately.
+
+The first bound uses the electric field at the drive wave and an error-controlled elimination of all other frequencies. An independent [arithmetic checker](../tools/verify_layers.py) verifies the small systems by applying the exact arithmetic and harmonic symbols and recomputes both bounds. The continuous reasoning behind the checker will be documented and tested separately. The hypotheses are falsifiable by any valid material instance outside these intervals.

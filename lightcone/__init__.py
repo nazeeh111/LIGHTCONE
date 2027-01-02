@@ -14,6 +14,7 @@ from .frequency import FrequencyModel, antenna_model, predicted_reflection
 from .heat import Heat
 from .inverse import Curve, InverseSession, compile_inverse, solve_inverse
 from .lattice import Lattice, green, solve_lattice
+from .layers import compare_layers
 from .linewidth import resolve_linewidth
 from .offsets import uniform_offsets
 from .pencil import PortBuilder, PortPencil
@@ -73,6 +74,7 @@ __all__ = [
     "band_design",
     "band_window",
     "bilinear_power",
+    "compare_layers",
     "compare_periodic",
     "compare_reflection",
     "compile_family",
