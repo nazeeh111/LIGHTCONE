@@ -1,0 +1,5 @@
+'Lightcone.Scale.labelOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Scale.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Scale.longitudinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Scale.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.Scale.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
